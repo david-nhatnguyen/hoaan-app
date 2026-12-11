@@ -3530,3 +3530,7 @@ html[dir="rtl"] .search input { padding: 0; padding-inline: 40px 36px; }
 
 /* ===== Company meta: "Custom manufacturer" in the same bold navy as "20+ years" and the location ===== */
 .meta-verified > span:not(.vmark) { color: var(--navy); font-weight: 700; }
+
+/* ===== Navbar search keeps a fixed width on focus (no jump); focus shows only the soft ring ===== */
+.search:focus-within { width: 240px; }
+@media (max-width: 1000px) { .search:focus-within { width: 190px; } }
