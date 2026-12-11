@@ -3534,3 +3534,42 @@ html[dir="rtl"] .search input { padding: 0; padding-inline: 40px 36px; }
 /* ===== Navbar search keeps a fixed width on focus (no jump); focus shows only the soft ring ===== */
 .search:focus-within { width: 240px; }
 @media (max-width: 1000px) { .search:focus-within { width: 190px; } }
+
+/* ===== Logo: crisp vector (logo.svg, traced from the client's original artwork), no white keyline.
+   The SVG is cropped tight to the mark, so no oversize/pull-back is needed. ===== */
+.header-logo img { width: 100%; margin: 0; filter: drop-shadow(0 2px 4px rgba(0, 35, 80, .16)); }
+.visit-logo-mark { width: 47%; aspect-ratio: 706 / 641; background-image: url("../img/logo.svg?v=1"); }
+.ft3-logo { filter: drop-shadow(0 4px 14px rgba(255, 255, 255, .85)) drop-shadow(0 2px 5px rgba(8, 40, 80, .16)); }
+@media (min-width: 1001px) {
+  .cat-hero--garden .cat-title::before { background-image: url("../img/logo.svg?v=1"); }
+}
+
+/* ===== Product category tiles + company intro block: rounded like the why-cards (14px; 12px on mobile) ===== */
+.prod-grid .tile { border-radius: 14px; }
+/* intro + why sit flush (0 gap) and read as one block: round its outer corners only */
+.intro { border-radius: 14px 14px 0 0; overflow: hidden; }
+section.why { border-radius: 0 0 14px 14px; overflow: hidden; }
+@media (max-width: 640px) {
+  .prod-grid .tile { border-radius: 12px; }
+  .intro { border-radius: 12px 12px 0 0; }
+  section.why { border-radius: 0 0 12px 12px; }
+}
+
+/* ===== Header logo a touch smaller (sharper-looking thin wordmark); it stays centred in its 150px column so nothing else moves ===== */
+@media (min-width: 1001px) {
+  .header-logo { width: 128px; justify-self: center; margin-top: 4px; }
+  .header-logo img { filter: drop-shadow(0 1px 2px rgba(0, 35, 80, .14)); }
+}
+@media (min-width: 1001px) and (max-width: 1240px) { .header-logo { width: 106px; } }
+
+/* ===== Mold shop: outer photo block + inner rows rounded like the other cards (14px; 12px/10px on mobile) ===== */
+.mold { border-radius: 14px; overflow: hidden; }
+.mold-row { border-radius: 12px; isolation: isolate; }
+@media (max-width: 640px) {
+  .mold { border-radius: 12px; }
+  .mold-row { border-radius: 10px; }
+}
+
+/* ===== Footer logo a bit smaller (~20%), kept centred in the misty halo ===== */
+.ft3-logo { width: clamp(100px, 9.2vw, 176px); top: 11%; }
+@media (max-width: 640px) { .ft3-logo { width: 92px; top: 13%; } }
