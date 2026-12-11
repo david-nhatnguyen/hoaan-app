@@ -178,7 +178,8 @@
   }
   var fitRaf = 0;
   function refit() { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fit); }
-  window.addEventListener('resize', refit);
+  var fitW = window.innerWidth; // mobile URL bar show/hide fires resize with the same width: skip the re-measure
+  window.addEventListener('resize', function () { if (window.innerWidth === fitW) return; fitW = window.innerWidth; refit(); });
 
   /* ---------- 5. Switch ---------- */
   var current = 'en', token = 0;

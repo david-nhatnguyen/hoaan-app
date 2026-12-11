@@ -2669,3 +2669,247 @@ html[dir="rtl"] .lang-check { right: auto; left: 9px; }
 .meta-loc svg { stroke: var(--navy) !important; }
 .meta-loc:hover { color: var(--deep, #064d8e); text-decoration: underline; text-decoration-color: rgba(18, 61, 115, .45); }
 .meta-loc:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+/* ===== Mobile polish (<=1000px / <=560px): balanced headings, even product grid, readable small labels, bigger tap targets ===== */
+@media (max-width: 1000px) {
+  h1, h2, h3, .hero-title, .section-title, .why-card h3 { text-wrap: balance; }
+  .hero-title .red { display: block; }                                   /* red half of the banner title on its own line, no orphans */
+  /* Main products: tall tile spans two rows, so the right column has no empty white half */
+  .prod-grid .tile.tall { grid-row: span 2; }
+  .prod-grid .tile.tall img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+  .service-sub { padding-inline: 16px; }                                 /* partner list no longer touches the screen edge */
+  .visit-type { font-size: 11px; }
+  .g-type { height: auto; padding: 3px 6px; font-size: 11px; }
+  .tour-badge { font-size: 11px; }
+  .tour-dur { font-size: 11.5px; }
+  .meta-loc { padding: 11px 0; margin: -11px 0; }                       /* 44px tap area, same visual row */
+  .ft3-bottom nav { gap: 0 20px; }
+  .ft3-bottom nav a { display: inline-block; padding: 11px 0; }
+}
+@media (max-width: 560px) {
+  .why-grid { margin: 64px 0 0; row-gap: 64px; }                        /* cards use the full panel width */
+  .cert-row { gap: 14px; padding-inline: 16px; }
+  .cert-row li { width: calc(50% - 7px); min-width: 0; }                 /* 2 per row, the 3rd centred */
+}
+@media (max-width: 1000px) {
+  /* language pill shows the short code (VI, EN…) so the nav tabs keep their room; full name stays for screen readers */
+  .lang-btn { max-width: none; padding: 0 30px 0 34px; }
+  .lang-btn-txt { font-size: 0; }
+  .lang-btn-txt::after { content: attr(data-code); font: 600 13px/1 var(--f-body); letter-spacing: .04em; }
+}
+/* RTL (ar/he): the "Verified" wordmark is Latin — keep the V icon before "erified" */
+.vmark { direction: ltr; unicode-bidi: isolate; }
+
+/* ===== Smooth scrolling on phones/tablets ===== */
+@media (max-width: 1000px) {
+  /* sticky bar: solid colour instead of a live backdrop blur (re-blurring the page under it every frame stutters on phones) */
+  .navbar.is-stuck { background: var(--navy-bar); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* horizontal strips: momentum scroll that never drags the page sideways or bounces the body */
+  .nav-links, .header-chips, .lb-thumbs { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+}
+/* no grey flash on tap, and no 300 ms tap delay on links/buttons */
+a, button, [role="button"], summary, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* ===== Mobile app-style navigation: bottom tab bar + "More" sheet (<=1000px). Desktop keeps the top nav bar. ===== */
+.mtab, .msheet { display: none; }
+@media (max-width: 1000px) {
+  .navbar { display: none; }                                   /* replaced by the bottom tab bar */
+  html { scroll-padding-top: 8px; }
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+
+  .mtab {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 6px max(6px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-right, 0px));
+    background: rgba(255, 255, 255, .97); border-top: 1px solid rgba(18, 61, 115, .1);
+    box-shadow: 0 -6px 20px -14px rgba(6, 40, 90, .45);
+    transform: translateZ(0);                                  /* own layer: never repainted by page scroll */
+  }
+  .mtab-i {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 50px;
+    margin: 0; padding: 0 2px; border: 0; background: none; color: #6b7a90; text-decoration: none; cursor: pointer;
+    font: 500 11px/1.15 var(--f-body);
+  }
+  .mtab-i .mt-ic {
+    width: 52px; height: 28px; padding: 3px 15px; box-sizing: border-box; border-radius: 999px;
+    fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .mtab-t { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mtab-i.is-on { color: var(--navy); font-weight: 700; }
+  .mtab-i.is-on .mt-ic { background: #e2f3fb; color: var(--navy); stroke-width: 2; }
+  .mtab-i:active .mt-ic { background: #eef3f9; }
+  .mtab-i:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; border-radius: 12px; }
+
+  /* sheet */
+  .msheet { position: fixed; inset: 0; z-index: 95; display: block; }
+  .msheet[hidden] { display: none; }
+  .msheet-bg { position: absolute; inset: 0; background: rgba(6, 18, 36, .45); opacity: 0; transition: opacity .25s ease; }
+  .msheet-panel {
+    position: absolute; left: 0; right: 0; bottom: 0; max-height: min(86vh, 640px); overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px 16px calc(18px + env(safe-area-inset-bottom, 0px)); background: #fff; border-radius: 20px 20px 0 0;
+    box-shadow: 0 -12px 40px -16px rgba(6, 40, 90, .5); color: var(--body);
+    transform: translateY(100%); transition: transform .28s cubic-bezier(.22, .61, .36, 1); outline: none;
+  }
+  .msheet.is-open .msheet-bg { opacity: 1; }
+  .msheet.is-open .msheet-panel { transform: none; }
+  html.msheet-lock, html.msheet-lock body { overflow: hidden; }
+  .msheet-grab { width: 40px; height: 5px; margin: 4px auto 6px; border-radius: 3px; background: #d5dde8; }
+  .msheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .msheet-title { margin: 0; font: 700 20px/1.2 var(--f-head); color: var(--navy); letter-spacing: .2px; }
+  .msheet-x {
+    display: grid; place-items: center; width: 40px; height: 40px; margin-right: -6px; border: 0; border-radius: 50%;
+    background: #f1f4f8; color: var(--navy); cursor: pointer;
+  }
+  .msheet-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .msheet-list { margin: 0 0 6px; padding: 0; list-style: none; }
+  .msheet-list a {
+    display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 4px; border-bottom: 1px solid #eef1f5;
+    color: var(--navy); text-decoration: none; font: 600 16px/1.25 var(--f-body);
+  }
+  .msheet-list li:last-child a { border-bottom: 0; }
+  .msheet-list a:active { background: #f5f8fb; }
+  .msheet-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #e2f3fb; color: var(--navy); }
+  .msheet-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .msheet-t { flex: 1; min-width: 0; }
+  .msheet-chev { flex: none; width: 18px; height: 18px; fill: none; stroke: #9aa8ba; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  html[dir="rtl"] .msheet-chev { transform: scaleX(-1); }
+  .msheet-sub { margin: 14px 0 8px; font: 600 13px/1.2 var(--f-body); color: #6b7a90; text-transform: uppercase; letter-spacing: .06em; }
+  .msheet-langs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .msheet-langs button {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #e6ebf2; border-radius: 12px;
+    background: #fff; color: var(--body); font: 400 14px/1.2 var(--f-body); text-align: start; cursor: pointer;
+  }
+  .msheet-code {
+    flex: none; display: inline-grid; place-items: center; width: 30px; height: 22px; border-radius: 6px;
+    background: #eef3f9; color: var(--navy); font: 700 10.5px/1 var(--f-body); letter-spacing: .06em;
+  }
+  .msheet-ln { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .msheet-langs [aria-selected="true"] { border-color: rgba(17, 169, 216, .55); background: #e8f4fb; color: var(--navy); font-weight: 600; }
+  .msheet-langs [aria-selected="true"] .msheet-code { background: var(--navy); color: #fff; }
+  .msheet-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .msheet-cta a {
+    display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin: 0; padding: 0 10px; border-radius: 999px;
+    font: 700 14px/1.15 var(--f-body); text-align: center; text-decoration: none;
+  }
+  .msheet-cta svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .msheet-cta .btn-contact { background: var(--navy); color: #fff; border: 0; }
+  .msheet-cta .btn-chat { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+}
+@media (max-width: 1000px) and (prefers-reduced-motion: reduce) {
+  .msheet-bg, .msheet-panel, .mtab-i .mt-ic { transition: none; }
+}
+
+/* ===== Header "Main products" chips on phones/tablets: all four visible as an even grid (no sideways scroll, no cut-off chip) ===== */
+@media (max-width: 1000px) {
+  .company-products { align-items: stretch; width: 100%; }
+  .company-products ul {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%;
+    overflow: visible; padding: 0; -webkit-mask-image: none; mask-image: none;
+  }
+  .company-products li { display: flex; min-width: 0; }
+  .company-products a {
+    flex: 1; min-width: 0; min-height: 44px; padding: 6px 10px 6px 6px; gap: 8px; border-radius: 14px;
+    white-space: normal; line-height: 1.2; font-size: 13.5px; text-wrap: balance;
+  }
+  .company-products .cp-ic { width: 30px; height: 30px; }
+  .company-products .cp-ic svg { width: 17px; height: 17px; }
+}
+@media (max-width: 560px) {
+  .company-products ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ===== "More" sheet: contact buttons stacked full width, label on one line next to its icon ===== */
+@media (max-width: 1000px) {
+  .msheet .msheet-cta { grid-template-columns: 1fr; gap: 8px; }
+  .msheet .msheet-cta a {
+    width: 100%; height: auto; min-height: 48px; padding: 0 18px; gap: 10px; border-radius: 999px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; line-height: 1.2;
+  }
+  .msheet .msheet-cta a:hover, .msheet .msheet-cta a:active { transform: none; }
+}
+@media (min-width: 561px) and (max-width: 1000px) {
+  .msheet .msheet-cta { grid-template-columns: 1fr 1fr; }   /* tablets: enough room side by side */
+}
+
+/* ===== Tab bar labels: up to two balanced lines instead of an ellipsis (long translations like "Perfil de la empresa") ===== */
+@media (max-width: 1000px) {
+  .mtab { align-items: start; }
+  .mtab-i { justify-content: flex-start; min-height: 54px; padding-top: 2px; }
+  .mtab-t {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+    white-space: normal; text-overflow: clip; text-align: center; text-wrap: balance;
+    font-size: 10.5px; line-height: 1.12; hyphens: auto; overflow-wrap: break-word;
+  }
+}
+@media (max-width: 1000px) { body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } } /* room for two-line tab labels */
+
+/* ===== Phone header (<=560px): one tidy profile card
+   logo | name + toggle            row 1
+   logo | Verified by SGS pill     row 2   (was a tab hanging off the top edge, which needed 44px of empty space)
+   meta (supplier type · years · location)
+   main products 2x2
+   [ Contact supplier (wide) ][ Chat ]
+   ===== */
+@media (max-width: 560px) {
+  .header-inner {
+    grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; row-gap: 0;
+    padding: 16px 0 16px; align-items: center;
+  }
+  .header-logo { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: 64px; }
+  .company-head { grid-column: 2 / 4; grid-row: 1; align-self: end; gap: 8px; }
+  .company-name { font-size: 18px; line-height: 1.18; text-wrap: balance; }
+  .profile-toggle { width: 40px; height: 40px; margin: 0 -4px 0 auto; }
+  .profile-toggle svg { width: 18px; height: 18px; }
+
+  .header-actions { display: contents; }
+  .sgs-tab {
+    position: static; grid-column: 2 / 4; grid-row: 2; justify-self: start; align-self: start; margin-top: 6px;
+    padding: 5px 10px 5px 9px; border-radius: 999px; background: #fff;
+    border: 1px solid rgba(18, 61, 115, .12); box-shadow: 0 1px 2px rgba(18, 61, 115, .08);
+  }
+  .sgs-mark { font-size: 13px; gap: 5px; }
+  .sgs-info { width: 13px; height: 13px; margin-left: 6px; }
+
+  .company-meta {
+    grid-column: 1 / -1; grid-row: 3; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(18, 61, 115, .1);
+    gap: 6px 14px; font-size: 13.5px;
+  }
+  .company-products { grid-column: 1 / -1; grid-row: 4; margin-top: 12px; }
+  .company-profile { grid-column: 1 / -1; grid-row: 5; margin-top: 12px; }
+  .header-actions .btn-contact { grid-column: 1 / 3; grid-row: 6; margin-top: 14px; min-width: 0; }
+  .header-actions .btn-chat { grid-column: 3 / 4; grid-row: 6; margin-top: 14px; min-width: 0; }
+  .header-actions :is(.btn-contact, .btn-chat) { height: 46px; padding-inline: 10px; overflow: hidden; text-overflow: ellipsis; }
+  .header-actions :is(.btn-contact, .btn-chat) svg { flex: none; }
+}
+@media (max-width: 560px) {
+  /* long translations (ru "Связаться с поставщиком", de "Jetzt chatten"): wrap to two centred lines instead of being cut */
+  .header-actions :is(.btn-contact, .btn-chat) {
+    height: auto; min-height: 46px; padding-block: 6px; white-space: normal; text-overflow: clip;
+    line-height: 1.15; text-align: center; text-wrap: balance; font-size: 14.5px;
+  }
+}
+
+/* ===== Phone header: supplier facts on two lines
+   line 1: Verified + supplier type
+   line 2: 20+ yrs · Bac Ninh, Vietnam
+   ===== */
+@media (max-width: 560px) {
+  .company-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; margin-top: 14px; padding-top: 0; border-top: 0; font-size: 14px; line-height: 1.3; }
+  .company-meta > li.meta-verified { flex: 0 0 100%; }                 /* line 1 on its own */
+  .company-meta > li + li::before { display: none; }
+  .company-meta > li:nth-child(3)::before {                            /* thin divider between years and location */
+    content: ""; display: block; width: 1px; height: 14px; margin: 0 12px; background: rgba(18, 61, 115, .22);
+  }
+  .meta-verified .vmark { margin-inline-end: 6px; font-size: 19px; }
+}
+
+/* RTL: "Verified By SGS Group" is a Latin wordmark line - keep its own left-to-right order */
+.sgs-mark { direction: ltr; unicode-bidi: isolate; }
+
+/* ===== Phone header: company name + SGS badge centred in the space between the logo and the red toggle ===== */
+@media (max-width: 560px) {
+  .company-head { gap: 8px; }
+  .company-name { flex: 1; text-align: center; }
+  .sgs-tab { justify-self: center; margin-inline-end: 48px; }   /* 40px toggle + 8px gap: same centre line as the name */
+}
