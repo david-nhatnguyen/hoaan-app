@@ -3557,10 +3557,10 @@ section.why { border-radius: 0 0 14px 14px; overflow: hidden; }
 
 /* ===== Header logo a touch smaller (sharper-looking thin wordmark); it stays centred in its 150px column so nothing else moves ===== */
 @media (min-width: 1001px) {
-  .header-logo { width: 128px; justify-self: center; margin-top: 4px; }
+  .header-logo { width: 112px; justify-self: center; margin-top: 6px; }
   .header-logo img { filter: drop-shadow(0 1px 2px rgba(0, 35, 80, .14)); }
 }
-@media (min-width: 1001px) and (max-width: 1240px) { .header-logo { width: 106px; } }
+@media (min-width: 1001px) and (max-width: 1240px) { .header-logo { width: 96px; } }
 
 /* ===== Mold shop: outer photo block + inner rows rounded like the other cards (14px; 12px/10px on mobile) ===== */
 .mold { border-radius: 14px; overflow: hidden; }
