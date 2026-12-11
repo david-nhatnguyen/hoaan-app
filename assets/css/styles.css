@@ -3573,3 +3573,14 @@ section.why { border-radius: 0 0 14px 14px; overflow: hidden; }
 /* ===== Footer logo a bit smaller (~20%), kept centred in the misty halo ===== */
 .ft3-logo { width: clamp(100px, 9.2vw, 176px); top: 11%; }
 @media (max-width: 640px) { .ft3-logo { width: 92px; top: 13%; } }
+
+/* ===== Header (desktop): trim dead space — buttons sit 12px under the credentials badge (badge is absolute, 69px tall),
+   slightly tighter button stack and bottom padding, so the first section is ~40px shorter ===== */
+@media (min-width: 1001px) {
+  .header-inner { padding-bottom: 18px; }
+  .header-actions { padding-top: 57px; gap: 10px; }   /* 18px under the badge = 18px above the nav bar */
+  .header-actions :is(.btn-contact, .btn-chat) { height: 42px; }
+}
+
+/* ===== Visit-grid logo tile: logo a bit smaller (47% -> 38% of the tile width) ===== */
+.visit-logo-mark { width: 38%; }
