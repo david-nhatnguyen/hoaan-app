@@ -2946,3 +2946,338 @@ a, button, [role="button"], summary, label { -webkit-tap-highlight-color: transp
   .to-top svg { width: 20px; height: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; transform: none; } }
+
+/* ===== Why choose us v2: light cards that stand apart from the cyan background.
+   Card = white -> pale cyan, navy heading, dark body text. The white-and-red icons sit in a navy badge
+   seated in the card's white tab, so their white parts stay visible. ===== */
+.why-card {
+  height: 142px;
+  background: linear-gradient(180deg, #fff 0%, #e4f4fc 100%);
+  box-shadow: 0 14px 30px -18px rgba(4, 40, 90, .55), 0 2px 6px -2px rgba(4, 40, 90, .18);
+}
+.why-card::before { background: #fff; }
+.why-icon {
+  top: -49px; width: 86px; height: 86px; margin-left: -43px; padding: 19px 12px; box-sizing: border-box;
+  object-fit: contain; border-radius: 50%; background: var(--navy-gloss); box-shadow: var(--navy-gloss-shadow);
+}
+@media (min-width: 1001px) { .why-grid { row-gap: 68px; } }
+.why-card h3 { padding-top: 46px; color: var(--navy); }
+.why-card p { margin-top: 12px; color: var(--body); }
+.why-card::after { background: linear-gradient(112deg, rgba(39,183,227,0) 38%, rgba(39,183,227,.14) 50%, rgba(39,183,227,0) 62%) 100% 0 / 250% 100% no-repeat; }
+@media (hover: hover) {
+  .why-card:hover { box-shadow: 0 22px 36px -16px rgba(0, 26, 70, .55), 0 2px 6px -2px rgba(4, 40, 90, .18); }
+  .why-grid:has(.why-card:hover) .why-card:not(:hover) { filter: none; }
+}
+@media (max-width: 1000px) {
+  .why-card { height: auto; }
+}
+
+/* ===== Mobile search (<=1000px): full-width search box in the header, same suggestions as desktop ===== */
+.msearch { display: none; }
+@media (max-width: 1000px) {
+  .msearch { display: block; grid-column: 1 / -1; margin-top: 12px; }
+  .msearch .search, .msearch .search:focus-within {
+    display: flex; width: 100%; height: 46px;
+    border: 1px solid rgba(18, 61, 115, .14); box-shadow: 0 1px 2px rgba(18, 61, 115, .08);
+  }
+  .msearch .search:focus-within { border-color: rgba(17, 169, 216, .6); box-shadow: 0 0 0 3px rgba(39, 183, 227, .22); }
+  .msearch .search input { font-size: 16px; padding-inline: 42px 40px; } /* 16px: iOS does not zoom the page on focus */
+  .msearch .search-ic { left: 15px; width: 19px; height: 19px; }
+  .msearch .search-clear { right: 8px; width: 30px; height: 30px; }
+  .msearch .search-panel { left: 0; right: 0; width: auto; z-index: 60; max-height: min(60vh, 440px); }
+  html[dir="rtl"] .msearch .search-ic { left: auto; right: 15px; }
+  html[dir="rtl"] .msearch .search-clear { right: auto; left: 8px; }
+}
+@media (max-width: 560px) {
+  .msearch { grid-row: 7; margin-top: 14px; }
+}
+
+/* ===== World map v2: clean map image + coded pins at the real markets (factory in Vietnam -> USA, Canada, Japan, Israel),
+   thin dashed export routes from the factory, and a legend under the map. ===== */
+.map-stage { position: relative; }
+.map-stage img { display: block; width: 100%; height: auto; }
+.map-routes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.map-routes > path {
+  fill: none; stroke: rgba(18, 61, 115, .55); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1 7;
+  vector-effect: non-scaling-stroke; animation: map-flow 1.4s linear infinite;
+}
+@keyframes map-flow { to { stroke-dashoffset: -16; } }
+.map-pins { list-style: none; margin: 0; padding: 0; }
+.map-pin { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; z-index: 1; }
+.map-pin--hq { z-index: 2; }
+.map-pin-ic {
+  position: absolute; left: -14px; bottom: -1px; width: 28px; height: 37px; overflow: visible;
+  filter: drop-shadow(0 3px 3px rgba(6, 40, 90, .3));
+}
+.map-pin--hq .map-pin-ic { left: -18px; width: 36px; height: 48px; }
+/* soft ground ring that breathes under each pin */
+.map-pin::before {
+  content: ""; position: absolute; left: -10px; top: -4px; width: 20px; height: 8px; border-radius: 50%;
+  background: rgba(224, 0, 0, .32); animation: map-pulse 2.6s ease-out infinite;
+}
+.map-pin--hq::before { background: rgba(17, 169, 216, .45); }
+.map-pin:nth-child(2)::before { animation-delay: .5s; } .map-pin:nth-child(3)::before { animation-delay: 1s; }
+.map-pin:nth-child(4)::before { animation-delay: 1.5s; } .map-pin:nth-child(5)::before { animation-delay: 2s; }
+@keyframes map-pulse { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+.map-tag {
+  position: absolute; left: 18px; bottom: 14px; white-space: nowrap; padding: 4px 11px; border-radius: 999px;
+  background: #fff; color: var(--navy); font: 700 13px/1.25 var(--f-body);
+  box-shadow: 0 4px 12px -4px rgba(6, 40, 90, .35), 0 0 0 1px rgba(18, 61, 115, .08);
+}
+.map-pin--l .map-tag { left: auto; right: 18px; }
+.map-pin--hq .map-tag { bottom: 19px; right: 23px; background: var(--navy); color: #fff; }
+html[dir="rtl"] .map-tag { left: auto; right: 18px; }
+html[dir="rtl"] .map-pin--l .map-tag { right: auto; left: 18px; }
+html[dir="rtl"] .map-pin--hq .map-tag { right: auto; left: 23px; }
+.map-legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; list-style: none;
+  margin: 10px auto 0; padding: 0 16px 28px; font: 400 15px/1.4 var(--f-body); color: var(--body);
+}
+.map-legend li { display: flex; align-items: center; gap: 8px; }
+.map-legend b { color: var(--navy); font-weight: 700; }
+.map-legend b::after { content: ":"; }
+.map-lg { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #e60000; box-shadow: 0 0 0 3px rgba(230, 0, 0, .16); }
+.map-lg--hq { background: var(--navy); box-shadow: 0 0 0 3px rgba(18, 61, 115, .16); }
+@media (max-width: 1000px) {
+  .map-tag { font-size: 12px; padding: 3px 9px; }
+}
+@media (max-width: 640px) {
+  .map-tag { display: none; }                                   /* too close together on a phone; the legend names them */
+  .map-pin-ic { left: -8px; width: 16px; height: 21px; }
+  .map-pin--hq .map-pin-ic { left: -12px; width: 24px; height: 32px; }
+  .map-pin::before { left: -7px; top: -3px; width: 14px; height: 6px; }
+  .map-legend { flex-direction: column; align-items: center; gap: 6px; font-size: 14px; }
+  .map-legend li { flex-wrap: wrap; justify-content: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-routes > path, .map-pin::before { animation: none; }
+}
+
+/* ===== Why choose us v3: icon tab takes the panel's own blue (translucent, so the panel shows through) —
+   no navy badge; icons sit straight on the blue like the original artwork. Card stays light. ===== */
+.why-card::before { background: rgba(255, 255, 255, .14); }
+.why-icon {
+  top: -53px; width: 100px; height: auto; margin-left: -50px; padding: 0;
+  border-radius: 0; background: none; box-shadow: none;
+}
+.why-card { height: 130px; }
+.why-card h3 { padding-top: 28px; }
+@media (max-width: 1000px) { .why-card { height: auto; } }
+
+/* ===== FAQ numbers: the site's standard red (same as the hero headline words and buttons) ===== */
+.faq-n, .faq-item[open] .faq-n, .faq-item summary:hover .faq-n { color: var(--red-head); opacity: 1; }
+
+/* ===== Why choose us v4: the icon tab is white, one piece with the card. The icons are recoloured navy + red
+   (why-icon-N-navy.webp) so their former white shapes read on white. ===== */
+.why-card::before { background: #fff; }
+
+/* ===== World map v3: refined markers — small dots with a white ring and a faint breathing halo,
+   compact labels placed clear of the routes, hairline routes. Replaces the teardrop pins of v2. ===== */
+.map-routes > path {
+  stroke: rgba(18, 61, 115, .26); stroke-width: 1.1; stroke-dasharray: 2 5; animation-duration: 3s;
+}
+.map-pin::before { display: none; }
+.map-dot {
+  position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: #e60000; box-shadow: 0 0 0 2.5px #fff, 0 2px 6px rgba(6, 40, 90, .28);
+}
+.map-dot::after {                       /* soft halo that breathes out from the dot */
+  content: ""; position: absolute; inset: -6px; border-radius: 50%; background: rgba(230, 0, 0, .22);
+  animation: map-halo 2.8s ease-out infinite;
+}
+.map-pin:nth-child(2) .map-dot::after { animation-delay: .55s; } .map-pin:nth-child(3) .map-dot::after { animation-delay: 1.1s; }
+.map-pin:nth-child(4) .map-dot::after { animation-delay: 1.65s; } .map-pin:nth-child(5) .map-dot::after { animation-delay: 2.2s; }
+@keyframes map-halo { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+.map-pin--hq .map-dot { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--navy); box-shadow: 0 0 0 3px #fff, 0 0 0 4px rgba(18, 61, 115, .18), 0 2px 8px rgba(6, 40, 90, .3); }
+.map-pin--hq .map-dot::after { inset: -8px; background: rgba(17, 169, 216, .28); }
+
+.map-tag, .map-pin--l .map-tag, .map-pin--hq .map-tag {
+  left: 14px; right: auto; top: 0; bottom: auto; transform: translateY(-50%);
+  padding: 3px 9px; border-radius: 6px; background: rgba(255, 255, 255, .94); color: var(--navy);
+  font: 600 12.5px/1.3 var(--f-body); letter-spacing: .1px;
+  box-shadow: 0 1px 2px rgba(6, 40, 90, .12), 0 4px 12px -6px rgba(6, 40, 90, .3);
+}
+.map-pin--l .map-tag { left: auto; right: 14px; }
+.map-pin--t .map-tag { left: 0; top: -14px; transform: translate(-50%, -100%); }
+.map-pin--b .map-tag { left: 0; top: 16px; transform: translateX(-50%); }
+.map-pin--hq .map-tag { background: var(--navy); color: #fff; font-weight: 700; }
+html[dir="rtl"] .map-tag { left: 14px; right: auto; }
+html[dir="rtl"] .map-pin--l .map-tag { left: auto; right: 14px; }
+html[dir="rtl"] .map-pin--hq .map-tag, html[dir="rtl"] .map-pin--t .map-tag { left: 0; right: auto; }
+
+.map-legend { gap: 8px 28px; font-size: 14px; color: #5b6676; }
+.map-legend b { font-weight: 600; }
+.map-lg { width: 9px; height: 9px; background: #e60000; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(230, 0, 0, .25); }
+.map-lg--hq { width: 11px; height: 11px; background: var(--navy); box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(18, 61, 115, .25); }
+
+@media (max-width: 1000px) { .map-tag, .map-pin--l .map-tag, .map-pin--hq .map-tag { font-size: 11.5px; padding: 2px 7px; } }
+@media (max-width: 640px) {
+  .map-tag, .map-pin--l .map-tag, .map-pin--hq .map-tag { display: none; }
+  .map-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgba(6, 40, 90, .3); }
+  .map-dot::after { inset: -4px; }
+  .map-pin--hq .map-dot { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(6, 40, 90, .3); }
+  .map-legend { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .map-dot::after { animation: none; opacity: 0; } }
+
+/* ===== Banner rhythm after the logos were removed (desktop canvas only; phones use the stacked layout).
+   The logo used to fill the top ~110 design units, so every headline sat low with an empty band above it.
+   Each group moves up (or down) to rebalance top / middle / bottom spacing. Uses `translate`, so the hover
+   `transform`s on buttons and cards keep working. Units = 1920-wide design pixels. ===== */
+@media (min-width: 1001px) {
+  /* Banner 1 (650 tall): headline block up 40, the four process circles + arrows up 16
+     -> top 96 · button-to-circles 58 · circles-to-dots 31 */
+  .hero--tooling :is(.hero-title, .hero-sub, .btn-learn) { translate: 0 calc(-40 * var(--u)); }
+  .hero--tooling :is(.steps, .pager-arrow) { translate: 0 calc(-16 * var(--u)); }
+  /* Banner 2: headline block up 36 so the button clears the product row */
+  .hero--products :is(.hero-title, .hero-sub, .btn-learn) { translate: 0 calc(-36 * var(--u)); }
+  /* Category banners (450 tall): title + button centred vertically on the banner.
+     Packaging / automotive: the button also closes up to the title (gap 61 -> 37) -> group 148-301 */
+  .cat-hero--packaging .cat-title, .cat-hero--automotive .cat-title { translate: 0 calc(-18 * var(--u)); }
+  .cat-hero--packaging .cat-btn, .cat-hero--automotive .cat-btn { translate: 0 calc(-42 * var(--u)); }
+  .cat-hero--construction :is(.cat-title, .cat-btn) { translate: 0 calc(-12 * var(--u)); }
+  /* Garden: title sat 21 from the top edge vs 49 at the bottom -> whole group down 13 */
+  .cat-hero--garden :is(.cat-title, .cat-btn, .cat-cards) { translate: 0 calc(13 * var(--u)); }
+}
+
+/* ===== World map v4 (cge-style): crisp vector map (Natural Earth, Miller projection) in page tones — markets tinted
+   navy, Vietnam tinted red. Teardrop pins: red = factory, navy = markets. Flag pills label each pin; thin dashed red
+   export arcs. Replaces the dot markers of v3. ===== */
+.map { padding: 8px clamp(12px, 3vw, 40px) 0; }
+.map-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.map-stage { width: min(1280px, 100%); margin: 0 auto; }
+.map-routes > path {
+  stroke: rgba(213, 44, 50, .62); stroke-width: 1.3; stroke-dasharray: 5 5; animation: map-flow 2.4s linear infinite;
+}
+@keyframes map-flow { to { stroke-dashoffset: -20; } }
+.map-dot { display: none; }
+.map-pin-ic {
+  position: absolute; left: -11px; bottom: 0; width: 22px; height: 29px; overflow: visible;
+  color: var(--navy); fill: currentColor; filter: drop-shadow(0 3px 3px rgba(6, 40, 90, .28));
+}
+.map-pin-ic .mp-shade, .map-sprite .mp-shade { fill: #fff; opacity: .12; }
+.map-pin--hq .map-pin-ic { left: -15px; width: 30px; height: 40px; color: var(--red); }
+.map-pin::before {                                    /* ground shadow under the tip */
+  display: block; content: ""; position: absolute; left: -7px; top: -3px; width: 14px; height: 6px; border-radius: 50%;
+  background: rgba(6, 40, 90, .22); animation: none;
+}
+.map-pin--hq::before { left: -10px; width: 20px; height: 7px; background: rgba(213, 44, 50, .28); animation: map-pulse 2.6s ease-out infinite; }
+.map-tag {
+  display: flex; align-items: center; gap: 7px; left: 15px; right: auto; top: auto; bottom: 6px; transform: none;
+  height: 26px; padding: 0 11px 0 0; border-radius: 999px; background: #fff; color: var(--navy);
+  font: 700 13px/1 var(--f-head); letter-spacing: .02em; text-transform: uppercase;
+  box-shadow: 0 6px 16px -6px rgba(6, 40, 90, .4), 0 0 0 1px rgba(18, 61, 115, .07);
+}
+.map-flag { flex: none; width: 36px; height: 26px; border-radius: 13px 3px 3px 13px; overflow: hidden; display: block;
+  outline: 1px solid rgba(18, 61, 115, .14); outline-offset: -1px; }   /* hairline edge so white flags (Japan, Israel) read on the white pill */
+.map-pin--l .map-tag { left: auto; right: 15px; }
+.map-pin--hq .map-tag { left: 50%; right: auto; bottom: auto; top: 10px; transform: translateX(-50%); background: #fff; color: var(--navy); }
+html[dir="rtl"] .map-tag { left: auto; right: 15px; }
+html[dir="rtl"] .map-pin--l .map-tag { right: auto; left: 15px; }
+html[dir="rtl"] .map-pin--hq .map-tag { right: auto; left: 50%; }
+.map-lg {
+  width: 12px; height: 12px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--navy);
+  box-shadow: none; -webkit-mask: radial-gradient(circle at 50% 50%, transparent 2.2px, #000 2.6px); mask: radial-gradient(circle at 50% 50%, transparent 2.2px, #000 2.6px);
+}
+.map-lg--hq { background: var(--red); box-shadow: none; }
+@media (max-width: 1000px) {
+  .map-tag { height: 22px; font-size: 11.5px; gap: 6px; padding-right: 9px; }
+  .map-flag { width: 30px; height: 22px; }
+}
+@media (max-width: 640px) {                            /* phone: flag chips only; the legend names the markets */
+  .map-tag, .map-pin--hq .map-tag, .map-pin--l .map-tag, .map-pin--t .map-tag, .map-pin--b .map-tag { display: flex; padding: 0; gap: 0; height: 14px; }
+  .map-tag { left: 8px; bottom: 4px; }
+  .map-tag > span { display: none; }
+  .map-flag { width: 20px; height: 14px; border-radius: 3px; }
+  .map-pin--l .map-tag { right: 8px; }
+  .map-pin--hq .map-tag { top: 5px; bottom: auto; }
+  .map-pin-ic { left: -7px; width: 14px; height: 19px; }
+  .map-pin--hq .map-pin-ic { left: -10px; width: 20px; height: 27px; }
+  .map-pin::before { left: -5px; width: 10px; height: 4px; top: -2px; }
+}
+@media (prefers-reduced-motion: reduce) { .map-pin--hq::before { animation: none; } }
+
+/* ===== Map: legend removed (the flag pills already name every pin) — keep breathing room before the visit photos ===== */
+.map-stage { margin-bottom: 28px; }
+@media (max-width: 640px) { .map-stage { margin-bottom: 20px; } }
+
+/* ===== World map v5: one label style for every pin — white pill, round flag (same 22px circle for all, like the
+   language picker), name in navy caps; the pill sits level with the pin head on the side away from its route.
+   Under each pin, coverage waves ripple out across the ground (red = factory, navy = markets). ===== */
+.map-pin-ic { z-index: 1; }
+.map-tag, .map-pin--l .map-tag, .map-pin--hq .map-tag {
+  top: -34px; bottom: auto; height: 30px; padding: 0 13px 0 4px; gap: 8px; transform: none;
+  border-radius: 999px; background: #fff; color: var(--navy); font: 700 13px/1 var(--f-head); letter-spacing: .03em;
+  box-shadow: 0 6px 16px -6px rgba(6, 40, 90, .38), 0 0 0 1px rgba(18, 61, 115, .08);
+}
+.map-tag { left: 16px; right: auto; }
+.map-pin--hq .map-tag { left: 20px; top: -44px; }
+.map-pin--l .map-tag { left: auto; right: 16px; }
+html[dir="rtl"] .map-tag { left: auto; right: 16px; }
+html[dir="rtl"] .map-pin--l .map-tag { right: auto; left: 16px; }
+html[dir="rtl"] .map-pin--hq .map-tag { right: 20px; left: auto; }
+.map-flag {
+  width: 22px; height: 22px; border-radius: 50%; outline: 0;
+  box-shadow: 0 0 0 1px rgba(18, 61, 115, .16);               /* same hairline ring on every flag */
+}
+/* coverage waves */
+.map-pin::before, .map-pin::after {
+  content: ""; display: block; position: absolute; z-index: 0; left: -22px; top: -8px; width: 44px; height: 16px;
+  border-radius: 50%; border: 1.5px solid rgba(18, 61, 115, .55); background: rgba(18, 61, 115, .10);
+  transform: scale(.15); opacity: 0; animation: map-wave 2.8s cubic-bezier(.2, .6, .35, 1) infinite;
+}
+.map-pin::after { animation-delay: 1.4s; }
+.map-pin--hq::before, .map-pin--hq::after {
+  left: -36px; top: -13px; width: 72px; height: 26px; border-color: rgba(213, 44, 50, .6); background: rgba(213, 44, 50, .12);
+}
+.map-pin:nth-child(2)::before { animation-delay: .35s; } .map-pin:nth-child(2)::after { animation-delay: 1.75s; }
+.map-pin:nth-child(3)::before { animation-delay: .7s; }  .map-pin:nth-child(3)::after { animation-delay: 2.1s; }
+.map-pin:nth-child(4)::before { animation-delay: 1.05s; } .map-pin:nth-child(4)::after { animation-delay: 2.45s; }
+.map-pin:nth-child(5)::before { animation-delay: 1.2s; } .map-pin:nth-child(5)::after { animation-delay: 2.6s; }
+@keyframes map-wave { 0% { transform: scale(.15); opacity: 0; } 12% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@media (max-width: 1000px) {
+  .map-tag, .map-pin--l .map-tag, .map-pin--hq .map-tag { height: 26px; top: -30px; font-size: 11.5px; gap: 6px; padding: 0 10px 0 3px; }
+  .map-pin--hq .map-tag { top: -40px; }
+  .map-flag { width: 20px; height: 20px; }
+}
+@media (max-width: 640px) {                                  /* phone: the round flag alone beside the pin */
+  .map-tag, .map-pin--l .map-tag, .map-pin--hq .map-tag { height: 18px; top: -20px; padding: 2px; gap: 0; }
+  .map-pin--hq .map-tag { top: -26px; left: 12px; }
+  .map-tag { left: 9px; } .map-pin--l .map-tag { right: 9px; }
+  .map-flag { width: 14px; height: 14px; }
+  .map-pin::before, .map-pin::after { left: -13px; top: -5px; width: 26px; height: 10px; }
+  .map-pin--hq::before, .map-pin--hq::after { left: -20px; top: -7px; width: 40px; height: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-pin::before, .map-pin::after { animation: none; opacity: .6; transform: scale(.6); }
+  .map-pin::after { display: none; }
+}
+/* factory label drops below the pin: every route leaves the factory upwards, so nothing crosses it */
+.map-pin--hq .map-tag { left: 14px; top: 6px; }
+html[dir="rtl"] .map-pin--hq .map-tag { left: auto; right: 14px; }
+@media (max-width: 1000px) { .map-pin--hq .map-tag { top: 5px; } }
+@media (max-width: 640px) { .map-pin--hq .map-tag { left: 8px; top: 3px; } }
+
+/* ===== Map pins v6: the soft ground shadow under each tip is back (as in v4); one small, gentle wave ripples out
+   from it instead of two wide rings. ===== */
+.map-pin::before, .map-pin--hq::before {                     /* ground shadow */
+  left: -7px; top: -3px; width: 14px; height: 6px; border: 0; border-radius: 50%;
+  background: rgba(6, 40, 90, .24); transform: none; opacity: 1; animation: none;
+}
+.map-pin--hq::before { left: -9px; top: -3.5px; width: 18px; height: 7px; background: rgba(150, 20, 26, .28); }
+.map-pin::after, .map-pin--hq::after {                       /* wave */
+  left: -14px; top: -5.5px; width: 28px; height: 11px; border: 1px solid rgba(18, 61, 115, .45);
+  background: rgba(18, 61, 115, .06); animation: map-wave 2.6s cubic-bezier(.2, .6, .35, 1) infinite;
+}
+.map-pin--hq::after { left: -19px; top: -7px; width: 38px; height: 14px; border-color: rgba(213, 44, 50, .5); background: rgba(213, 44, 50, .08); }
+.map-pin:nth-child(1)::after { animation-delay: 0s; }   .map-pin:nth-child(2)::after { animation-delay: .5s; }
+.map-pin:nth-child(3)::after { animation-delay: 1s; }   .map-pin:nth-child(4)::after { animation-delay: 1.5s; }
+.map-pin:nth-child(5)::after { animation-delay: 2s; }
+@keyframes map-wave { 0% { transform: scale(.35); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@media (max-width: 640px) {
+  .map-pin::before, .map-pin--hq::before { left: -5px; top: -2px; width: 10px; height: 4px; }
+  .map-pin--hq::before { left: -7px; width: 14px; height: 5px; top: -2.5px; }
+  .map-pin::after { left: -9px; top: -3.5px; width: 18px; height: 7px; }
+  .map-pin--hq::after { left: -13px; top: -5px; width: 26px; height: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .map-pin::after, .map-pin--hq::after { display: none; } }

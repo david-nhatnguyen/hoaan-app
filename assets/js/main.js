@@ -423,12 +423,22 @@
   }
   function clean(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
 
+  // English label behind a translated one (reverse of the active i18n dictionary), so "garden hose" also finds "Ống tưới vườn"
+  function englishMap() {
+    var sel = document.getElementById('lang-select'), dict = (window.HA_I18N || {})[sel && sel.value], rev = {};
+    if (dict) Object.keys(dict).forEach(function (en) { rev[String(dict[en]).replace(/\s+/g, ' ').trim().toLowerCase()] = en.replace(/\s+/g, ' ').trim(); });
+    return rev;
+  }
+
   function build() {
-    var out = [], seen = {};
+    var out = [], seen = {}, rev = englishMap();
     function add(item) {
       var key = item.type + '|' + item.label.toLowerCase();
       if (!item.label || !item.el || seen[key]) return;
-      seen[key] = 1; item.n = norm(item.label); out.push(item);
+      seen[key] = 1; item.n = norm(item.label);
+      var en = rev[item.label.toLowerCase()];
+      if (en && en.toLowerCase() !== item.label.toLowerCase()) item.e = norm(en).t;
+      out.push(item);
     }
     document.querySelectorAll('.nav-links a[href^="#"]').forEach(function (a) {
       add({ type: 'section', label: clean(a), sub: '', el: document.getElementById(a.getAttribute('href').slice(1)) });
@@ -454,15 +464,17 @@
     var nq = norm(q).t;
     if (!nq) return [];
     return index.map(function (it) {
-      var at = it.n.t.indexOf(nq);
+      var t = it.n.t, at = t.indexOf(nq), alt = false;
+      if (at < 0 && it.e) { t = it.e; at = t.indexOf(nq); alt = true; }   // matched the English name instead
       if (at < 0) return null;
-      var wordStart = at === 0 || /[\s,.\-/(]/.test(it.n.t[at - 1]);
-      return { it: it, at: at, score: (at === 0 ? 0 : wordStart ? 1 : 2) * 10 + (it.type === 'section' ? 0 : 1) + at / 1000 };
+      var wordStart = at === 0 || /[\s,.\-/(]/.test(t[at - 1]);
+      return { it: it, at: alt ? -1 : at, score: (at === 0 ? 0 : wordStart ? 1 : 2) * 10 + (it.type === 'section' ? 0 : 1) + (alt ? 5 : 0) + at / 1000 };
     }).filter(Boolean).sort(function (a, b) { return a.score - b.score; }).slice(0, 8);
   }
 
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function mark(it, at, len) {
+    if (at < 0) return esc(it.label);
     var s = it.label, a = it.n.map[at], b = at + len < it.n.map.length ? it.n.map[at + len] : s.length;
     return esc(s.slice(0, a)) + '<mark>' + esc(s.slice(a, b)) + '</mark>' + esc(s.slice(b));
   }
@@ -884,4 +896,23 @@
   D.addEventListener('ha:langchange', label);
   if (select) select.addEventListener('change', label);
   label(); update();
+})();
+
+/* ===== Mobile search: the top nav bar (and its search box) is hidden on <=1000px, so the same search form
+   moves into the header, under the contact buttons. One form, one id, same suggestions; it moves back on desktop. ===== */
+(function () {
+  var form = document.querySelector('.search');
+  var home = form && form.parentNode;
+  var header = document.querySelector('.header-inner');
+  if (!form || !home || !header || !window.matchMedia) return;
+  var slot = document.createElement('div');
+  slot.className = 'msearch';
+  header.appendChild(slot);
+  var small = window.matchMedia('(max-width: 1000px)');
+  function place() {
+    var target = small.matches ? slot : home;
+    if (form.parentNode !== target) target.appendChild(form);
+  }
+  if (small.addEventListener) small.addEventListener('change', place); else small.addListener(place);
+  place();
 })();
