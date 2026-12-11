@@ -3500,9 +3500,11 @@ svg.why-icon { display: block; width: 100px; height: 63px; overflow: visible; }
   .sgs-tab--2 .cred-ck { width: 18px; height: 18px; margin-inline-end: 2px; }
   .sgs-tab--2 .thd-logo { width: 17px; height: 17px; }
 }
-@media (max-width: 360px) {   /* very small phones: the badge needs the full width, so it sits on its own row under logo + name */
-  .header-logo { grid-row: 1; }
-  .sgs-tab.sgs-tab--2 { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-inline-end: 0; margin-top: 12px; }
+@media (max-width: 560px) {   /* every phone: logo + name on row 1, the credentials badge on its own full-width row under them
+                                 (beside the logo it collided with the wordmark on 361-414px screens) */
+  .header-logo { grid-row: 1; align-self: center; }
+  .company-head { align-self: center; }
+  .sgs-tab.sgs-tab--2 { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-inline-end: 0; margin-top: 12px; max-width: 100%; }
 }
 
 /* ===== Mobile search: pill shape, like the "Request a quote" / "Chat now" buttons right above it ===== */
