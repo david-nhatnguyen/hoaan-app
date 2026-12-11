@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Design comparison screenshots (local review only, not part of the site)
+compare-*.png
+
+# Vercel
+.vercel
