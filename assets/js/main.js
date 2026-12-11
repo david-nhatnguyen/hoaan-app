@@ -795,10 +795,22 @@
   function go(id) {
     var el = id === 'top' ? null : D.getElementById(id);
     var y = el ? el.getBoundingClientRect().top + window.scrollY - 8 : 0;
+    setActive(TABS.filter(function (t) { return t.ids.indexOf(id) > -1; })[0] || null);
+    lockSpy();                                   // keep the tapped tab lit while the page glides there (no hopping through the tabs in between)
     window.scrollTo({ top: Math.max(0, y), behavior: calm ? 'auto' : 'smooth' });
     if (id !== 'top' && history.replaceState) history.replaceState(null, '', '#' + id);
-    setActive(TABS.filter(function (t) { return t.ids.indexOf(id) > -1; })[0] || null);
   }
+  /* spy lock: released when the programmatic scroll settles (scrollend, or 140ms with no scroll), when the user grabs the page, or after 1.6s */
+  var locked = false, settleT = 0, capT = 0;
+  function unlock() { if (!locked) return; locked = false; clearTimeout(settleT); clearTimeout(capT); spy(); }
+  function lockSpy() {
+    locked = true; clearTimeout(settleT); clearTimeout(capT);
+    settleT = setTimeout(unlock, 400);           // in case the page is already there and no scroll event fires
+    capT = setTimeout(unlock, 1600);
+  }
+  if ('onscrollend' in window) window.addEventListener('scrollend', function () { if (locked) unlock(); });
+  window.addEventListener('scroll', function () { if (locked) { clearTimeout(settleT); settleT = setTimeout(unlock, 140); } }, { passive: true });
+  ['touchstart', 'wheel'].forEach(function (ev) { window.addEventListener(ev, function (e) { if (locked && !bar.contains(e.target)) unlock(); }, { passive: true }); });
   [].forEach.call(bar.querySelectorAll('a.mtab-i'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); go(a.getAttribute('href').slice(1)); });
   });
@@ -823,7 +835,7 @@
   }
   function spy() {
     tick = false;
-    if (!mq.matches || !marks.length) return;
+    if (locked || !mq.matches || !marks.length) return;
     var line = window.scrollY + window.innerHeight * 0.35, cur = marks[0].t;
     for (var i = 0; i < marks.length; i++) { if (marks[i].y <= line) cur = marks[i].t; else break; }
     if (window.scrollY + window.innerHeight >= D.documentElement.scrollHeight - 4) cur = marks[marks.length - 1].t;
@@ -837,4 +849,39 @@
   D.addEventListener('ha:langchange', function () { labels(); measure(); });
   if (select) select.addEventListener('change', labels);
   labels(); measure();
+})();
+
+/* ---------------- Back-to-top button (all screen sizes): shows after ~1 screen of scrolling ---------------- */
+(function () {
+  var D = document, select = D.getElementById('lang-select');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = window.matchMedia ? window.matchMedia('(max-width: 1000px)') : { matches: false };
+  var LABEL = { en: 'Back to top', de: 'Nach oben', pt: 'Voltar ao topo', es: 'Volver arriba', fr: 'Haut de page', it: 'Torna su',
+    ru: 'Наверх', ko: '맨 위로', ja: 'トップへ戻る', ar: 'العودة إلى الأعلى', th: 'กลับขึ้นด้านบน', vi: 'Lên đầu trang', tr: 'Başa dön',
+    nl: 'Naar boven', id: 'Kembali ke atas', he: 'חזרה למעלה', hi: 'ऊपर जाएँ' };
+  var btn = D.createElement('button');
+  btn.type = 'button'; btn.className = 'to-top'; btn.setAttribute('data-no-i18n', '');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M5.5 12 12 5.5 18.5 12"/></svg>';
+  D.body.appendChild(btn);
+  function label() {
+    var l = (select && select.value) || D.documentElement.lang || 'en', t = LABEL[l] || LABEL.en;
+    btn.setAttribute('aria-label', t); btn.title = t;
+  }
+  btn.addEventListener('click', function (e) {
+    if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    var home = small.matches && D.querySelector('.mtab-i[data-k="top"]');
+    if (home) home.click();                                   // mobile: same path as the Home tab (keeps the tab bar from flickering)
+    else window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    if (e.detail === 0) { var logo = D.querySelector('.header-logo'); if (logo) logo.focus({ preventScroll: true }); } // keyboard users land at the top too
+  });
+  var shown = false, tick = false;
+  function update() {
+    tick = false;
+    var on = window.scrollY > window.innerHeight * 0.9;
+    if (on !== shown) { shown = on; btn.classList.toggle('is-shown', on); }
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+  D.addEventListener('ha:langchange', label);
+  if (select) select.addEventListener('change', label);
+  label(); update();
 })();

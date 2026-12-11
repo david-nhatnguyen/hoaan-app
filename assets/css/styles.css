@@ -2920,3 +2920,29 @@ a, button, [role="button"], summary, label { -webkit-tap-highlight-color: transp
   .mtab-i.is-on .mt-ic { background: #cfe9f7; }
   .mtab-i:active .mt-ic { background: #dcebf6; }
 }
+
+/* ===== Tab bar: switching feels smooth - same label weight on/off (no text jump), pill and colour ease together ===== */
+@media (max-width: 1000px) {
+  .mtab-i, .mtab-i.is-on { font-weight: 600; transition: color .22s ease; }
+  .mtab-i .mt-ic { transition: background-color .22s ease, color .22s ease; }
+}
+
+/* ===== Back-to-top button: navy circle, bottom corner; sits above the tab bar on mobile ===== */
+.to-top {
+  position: fixed; inset-inline-end: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 85;
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--navy); color: #fff; cursor: pointer; box-shadow: 0 6px 18px -6px rgba(6, 40, 90, .5);
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity .22s ease, transform .22s ease, background-color .2s ease, visibility 0s linear .22s;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.to-top.is-shown { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.to-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.to-top:hover { background: #1b4f8f; }
+.to-top:active { background: #0e3260; }
+.to-top:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+@media (max-width: 1000px) {
+  .to-top { inset-inline-end: 14px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; }
+  .to-top svg { width: 20px; height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; transform: none; } }
