@@ -103,7 +103,13 @@
       var h = card.querySelector('h3');
       if (h) return h.textContent + (card.querySelector('p') && card.matches('.steps li') ? ' — ' + card.querySelector('p').textContent : '');
     }
-    return (img.getAttribute('alt') || '').replace(/^New:\s*/, 'New: ');
+    // a visible caption next to the photo (gallery, customer visits) is already in the reader's language
+    var li = img.closest('li'), cap = li && li.querySelector('.g-cap, .visit-cap');
+    if (cap) {
+      var parts = [].map.call(cap.children.length ? cap.children : [cap], function (n) { return n.textContent.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      if (parts.length) return parts.join(' — ');
+    }
+    return img.getAttribute('alt') || '';
   }
   function groupTitle(img) {
     var g = img.closest('[data-lightbox]');
@@ -111,8 +117,9 @@
     var t = g.getAttribute('data-lightbox');
     if (t) return t;
     var sec = img.closest('.category');
-    var banner = sec && sec.querySelector('.cat-banner');
-    return banner ? banner.getAttribute('alt') : '';
+    var head = sec && sec.querySelector('.cat-title, .cat-banner');
+    if (!head) return '';
+    return head.classList.contains('cat-banner') ? head.getAttribute('alt') : head.textContent.replace(/\s+/g, ' ').trim();
   }
   function collect(img) {
     var g = img.closest('[data-lightbox]');
@@ -212,12 +219,20 @@
   });
 
   // Make images zoomable
+  var zoomables = [];
+  // keep the "View larger: …" screen-reader label in the page language (the alt text itself is translated by i18n.js)
+  document.addEventListener('ha:langchange', function (e) {
+    var dict = (window.HA_I18N || {})[e.detail && e.detail.lang] || {};
+    var vl = dict['View larger'] || 'View larger';
+    zoomables.forEach(function (img) { img.setAttribute('aria-label', vl + ': ' + (img.getAttribute('alt') || '')); });
+  });
   document.querySelectorAll('[data-lightbox] img, img[data-zoom]').forEach(function (img) {
     if (img.closest('.lightbox')) return;
     img.classList.add('zoomable');
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
     img.setAttribute('aria-label', 'View larger: ' + (img.getAttribute('alt') || 'image'));
+    zoomables.push(img);
     img.addEventListener('click', function () { open(img); });
     img.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
@@ -915,4 +930,29 @@
   }
   if (small.addEventListener) small.addEventListener('change', place); else small.addListener(place);
   place();
+})();
+
+/* Machinery & capability: tabs (arrow keys move between them, like a standard tablist) */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.cap-tab'));
+  if (!tabs.length) return;
+  function select(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t;
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var rtl = getComputedStyle(t).direction === 'rtl', n = tabs.length, j = null;
+      if (e.key === 'ArrowRight') j = rtl ? i - 1 : i + 1;
+      else if (e.key === 'ArrowLeft') j = rtl ? i + 1 : i - 1;
+      else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = n - 1;
+      if (j === null) return;
+      e.preventDefault(); select(tabs[(j + n) % n], true);
+    });
+  });
 })();

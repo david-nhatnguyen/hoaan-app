@@ -3281,3 +3281,252 @@ html[dir="rtl"] .map-pin--hq .map-tag { left: auto; right: 14px; }
   .map-pin--hq::after { left: -13px; top: -5px; width: 26px; height: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .map-pin::after, .map-pin--hq::after { display: none; } }
+
+/* ===== Company intro: the paragraph grows with its text (a fixed 170px box cut the last line when it wrapped,
+   e.g. "...Japan, and Israel.") and the aerial photo is a plain, static image — no hover lift, no zoom. ===== */
+.intro-text { height: auto; min-height: 170px; padding-bottom: 20px; }
+.intro-photo, .intro-photo:hover, .intro-photo:focus-visible { display: block; transform: none; filter: none; box-shadow: none; transition: none; cursor: default; }
+
+/* ===== Why choose us: icons are inline vector SVG (sharp at any screen density), same size/place as the old images ===== */
+svg.why-icon { display: block; width: 100px; height: 63px; overflow: visible; }
+
+/* ===== Header SGS tab: same wordmark style as before, with one "Audited by The Home Depot" line above it ===== */
+.sgs-tab--2 { flex-direction: column; align-items: flex-start; gap: 6px; }
+.hd-mark { display: inline-flex; align-items: baseline; gap: 6px; font-size: 18px; line-height: 1; color: #12306a; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.hd-a { font: 900 1.12em/1 var(--f-body); letter-spacing: -.02em; color: #1b2f63; }
+.sgs-tab--2 .sgs-mark { padding-top: 6px; border-top: 1px solid rgba(18, 61, 115, .1); }
+@media (min-width: 1001px) { .header-actions { padding-top: 84px; } }
+@media (max-width: 1000px) { .hd-mark { font-size: 14px; gap: 5px; } .sgs-tab--2 { gap: 4px; } .sgs-tab--2 .sgs-mark { padding-top: 4px; } }
+@media (max-width: 560px) { .hd-mark { font-size: 13px; } }
+
+/* ===== Nav bar: larger, clearer labels — full white, semi-bold; current item marked by the underline ===== */
+.navbar-inner { height: 52px; }
+.nav-links a { padding: 0 16px; font: 600 16px/1 var(--f-body); letter-spacing: .01em; color: #fff; }
+.nav-links a::after { left: 16px; right: 16px; }
+.nav-links a:not([aria-current="true"]):hover { color: #cfeaff; }
+@media (max-width: 1240px) { .nav-links a { padding: 0 12px; font-size: 15px; } .nav-links a::after { left: 12px; right: 12px; } }
+
+/* ===== 12b. Machinery & capability: key figures + tabs of real factory photos (1 large + 4 small per tab) ===== */
+.cap { margin-top: 64px; scroll-margin-top: 64px; }
+.cap-inner { width: min(1200px, 100% - 64px); margin-inline: auto; }
+.cap-sub { margin-top: 10px; text-align: center; font: 400 16px/1.5 var(--f-body); color: var(--body); }
+.cap-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 26px 0 0; padding: 0; list-style: none;
+  border-radius: 12px; background: var(--navy); color: #fff; overflow: hidden; }
+.cap-stats li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 10px; text-align: center; }
+.cap-stats li + li { border-inline-start: 1px solid rgba(255, 255, 255, .14); }
+.cap-stats b { font: 700 30px/1 var(--f-head); letter-spacing: .01em; }
+.cap-stats span { font: 400 14px/1.3 var(--f-body); color: rgba(255, 255, 255, .82); }
+.cap-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
+.cap-tab {
+  height: 40px; padding: 0 18px; border: 1px solid rgba(18, 61, 115, .22); border-radius: 999px; background: #fff;
+  font: 600 14.5px/1 var(--f-body); color: var(--navy); cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.cap-tab:hover { border-color: var(--navy); }
+.cap-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.cap-desc { margin-top: 18px; text-align: center; font: 500 15px/1.4 var(--f-body); color: var(--navy); }
+.cap-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, auto); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.cap-grid li { overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9; background: var(--bg-viewer); }
+.cap-grid li:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.cap-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cap-panel:not([hidden]) .cap-grid { animation: cap-in .35s ease both; }
+@keyframes cap-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 1000px) {
+  .cap { margin-top: 48px; }
+  .cap-inner { width: calc(100% - 32px); }
+  .cap-stats { grid-template-columns: repeat(2, 1fr); }
+  .cap-stats li:nth-child(3) { border-inline-start: 0; }
+  .cap-stats li:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .14); }
+  .cap-stats b { font-size: 24px; }
+  .cap-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .cap-tabs::-webkit-scrollbar { display: none; }
+  .cap-tab { flex: none; height: 38px; padding: 0 14px; font-size: 14px; }
+  .cap-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .cap-sub { font-size: 14.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .cap-panel:not([hidden]) .cap-grid { animation: none; } }
+
+/* ===== Header SGS tab: a green check badge leads each credential line; The Home Depot line carries its logo ===== */
+.cred-ck { flex: none; align-self: center; width: 18px; height: 18px; margin-inline-end: 3px; }
+.cred-ck circle { fill: #1a9f4a; }
+.cred-ck path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hd-mark, .sgs-tab--2 .sgs-mark { align-items: center; }
+.thd-logo { flex: none; width: 20px; height: 20px; border-radius: 2px; }
+@media (max-width: 1000px) { .cred-ck { width: 15px; height: 15px; } .thd-logo { width: 16px; height: 16px; } }
+
+/* ===== Machinery & capability v2: matches the page — light-blue band, white stat cards with a round navy
+   "button" icon on top (like Why choose us), pill tabs with icons (active = the site's navy gloss button),
+   photos with the gallery's soft shadow. ===== */
+.cap { margin-top: 56px; padding: 52px 0 60px; background: linear-gradient(180deg, #e8f5fc 0%, #f5fbfe 55%, #fff 100%); }
+.cap .section-title { color: var(--navy); }
+.cap-stats { gap: 18px; margin-top: 54px; background: none; border-radius: 0; overflow: visible; }
+.cap-stats li {
+  position: relative; gap: 8px; padding: 40px 12px 18px; border-radius: 14px; background: #fff;
+  box-shadow: 0 1px 2px rgba(8, 28, 58, .06), 0 12px 26px -16px rgba(8, 28, 58, .35);
+}
+.cap-stats li + li { border-inline-start: 0; }
+.cap-ic {
+  position: absolute; left: 50%; top: -28px; display: grid; place-items: center; width: 56px; height: 56px; margin-left: -28px;
+  border: 4px solid #fff; border-radius: 50%; background: var(--navy-gloss); box-shadow: var(--navy-gloss-shadow), 0 6px 14px -6px rgba(6, 40, 90, .55);
+}
+.cap-ic svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cap-stats b { font: 700 32px/1.05 var(--f-head); color: var(--navy); }
+.cap-stats span:not(.cap-ic) { font: 500 14.5px/1.3 var(--f-body); color: var(--body); }
+.cap-tabs { gap: 10px; margin-top: 34px; }
+.cap-tab {
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px 0 14px;
+  border: 1px solid rgba(18, 61, 115, .18); background: #fff; box-shadow: 0 2px 6px -3px rgba(8, 28, 58, .2);
+}
+.cap-tab svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cap-tab:hover { border-color: var(--navy); }
+.cap-tab[aria-selected="true"] { border-color: transparent; background: var(--navy-gloss); box-shadow: var(--navy-gloss-shadow); color: #fff; }
+.cap-tab[aria-selected="true"] svg { stroke: #fff; }
+.cap-desc { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; font-size: 15.5px; }
+.cap-desc svg { flex: none; width: 20px; height: 20px; }
+.cap-desc svg circle { fill: var(--red); }
+.cap-desc svg path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cap-grid { gap: 14px; margin-top: 18px; }
+.cap-grid li { border-radius: 12px; box-shadow: 0 1px 2px rgba(8, 28, 58, .08), 0 10px 22px -12px rgba(8, 28, 58, .35); }
+@media (max-width: 1000px) {
+  .cap { margin-top: 40px; padding: 36px 0 40px; }
+  .cap-stats { gap: 34px 12px; margin-top: 46px; }
+  .cap-stats li { padding: 34px 8px 14px; }
+  .cap-stats li:nth-child(n+3) { border-top: 0; }
+  .cap-ic { width: 48px; height: 48px; top: -24px; margin-left: -24px; border-width: 3px; }
+  .cap-ic svg { width: 21px; height: 21px; }
+  .cap-stats b { font-size: 24px; }
+  .cap-stats span:not(.cap-ic) { font-size: 13px; }
+  .cap-tabs { margin-top: 26px; padding-block: 4px 8px; }
+  .cap-tab { height: 40px; padding: 0 14px 0 11px; }
+  .cap-tab svg { width: 18px; height: 18px; }
+  .cap-desc { font-size: 14px; text-align: start; }
+}
+
+/* ===== Header SGS tab: the check badges and the info icon use the FAQ "+" button style — navy gloss circle, white glyph ===== */
+.cred-ck, .sgs-info { border-radius: 50%; background: var(--navy-gloss); box-shadow: var(--navy-gloss-shadow); }
+.cred-ck { width: 20px; height: 20px; }
+.cred-ck circle { fill: none; }
+.cred-ck path { stroke: #fff; stroke-width: 2.3; }
+.sgs-info { width: 20px; height: 20px; padding: 2px; stroke: #fff; stroke-width: 2.2; }
+.sgs-info circle { stroke: none; }
+@media (max-width: 1000px) { .cred-ck, .sgs-info { width: 16px; height: 16px; } }
+
+/* ===== Header SGS tab: the two check badges in a bright green gloss (same button shape, green instead of navy) ===== */
+.cred-ck {
+  background: linear-gradient(180deg, #3fd277 0%, #1fb257 45%, #15963f 100%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .35), 0 3px 8px -3px rgba(10, 110, 45, .55);
+}
+
+/* ===== Machinery stats v3: one piece with its icon, like the Why choose us cards — a white half-round tab on top of
+   the card holds a navy icon (no separate round button) ===== */
+.cap-stats { margin-top: 62px; }
+.cap-stats li { padding-top: 22px; }
+.cap-stats li::before {
+  content: ""; position: absolute; left: 50%; top: -42px; width: 88px; height: 44px; margin-left: -44px;
+  border-radius: 44px 44px 0 0; background: #fff; box-shadow: 0 -6px 14px -10px rgba(8, 28, 58, .25);
+}
+.cap-ic { top: -34px; width: 52px; height: 52px; margin-left: -26px; border: 0; border-radius: 0; background: none; box-shadow: none; z-index: 1; }
+.cap-ic svg { width: 40px; height: 40px; stroke: var(--navy); stroke-width: 1.7; }
+@media (max-width: 1000px) {
+  .cap-stats { gap: 52px 12px; margin-top: 54px; }
+  .cap-stats li { padding-top: 16px; }
+  .cap-stats li::before { top: -34px; width: 72px; height: 36px; margin-left: -36px; border-radius: 36px 36px 0 0; }
+  .cap-ic { top: -28px; width: 44px; height: 44px; margin-left: -22px; border: 0; }
+  .cap-ic svg { width: 34px; height: 34px; }
+}
+
+/* ===== Machinery stats: solid two-tone icons (navy + lighter right half + red), the same style as Why choose us ===== */
+.cap-ic svg { width: 46px; height: 46px; fill: none; stroke: none; }
+@media (max-width: 1000px) { .cap-ic svg { width: 38px; height: 38px; } }
+
+
+/* ===== Machinery photos: every tile keeps the photo's own 16:9 shape (nothing stretched or cropped hard),
+   and large tiles load the 1600px file so they stay sharp. One layout per tab:
+   feat-left / feat-center / feat-right — one large photo (2×2) with four small ones beside it
+   duo  — two medium photos over three
+   trio — three photos over two medium ===== */
+.cap .cap-grid { grid-template-columns: repeat(4, 1fr); grid-template-rows: none; grid-auto-rows: auto; gap: 14px; }
+.cap .cap-grid li { position: relative; grid-column: auto; grid-row: auto; aspect-ratio: 16 / 9; order: 0; }
+.cap .cap-grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .3s ease; }
+.cap .cap-grid li::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+}
+@media (hover: hover) { .cap .cap-grid li:hover img { filter: brightness(1.06) saturate(1.05); } }
+
+.cap .cap-grid--feat-left li:nth-child(1)   { grid-column: 1 / 3; grid-row: 1 / 3; aspect-ratio: auto; }
+.cap .cap-grid--feat-center li:nth-child(1) { grid-column: 2 / 4; grid-row: 1 / 3; aspect-ratio: auto; }
+.cap .cap-grid--feat-right li:nth-child(1)  { grid-column: 3 / 5; grid-row: 1 / 3; aspect-ratio: auto; }
+
+.cap .cap-grid--duo, .cap .cap-grid--trio { grid-template-columns: repeat(6, 1fr); }
+.cap .cap-grid--duo li, .cap .cap-grid--trio li { grid-column: span 2; }
+.cap .cap-grid--duo li:nth-child(-n+2), .cap .cap-grid--trio li:nth-child(n+4) { grid-column: span 3; }
+
+@media (max-width: 1000px) { .cap .cap-grid { gap: 10px; } }
+@media (max-width: 640px) {      /* phone: one full-width photo and two pairs, all 16:9 */
+  .cap .cap-grid, .cap .cap-grid--duo, .cap .cap-grid--trio { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .cap .cap-grid li:nth-child(n) { grid-column: auto; grid-row: auto; aspect-ratio: 16 / 9; }
+  .cap .cap-grid li:nth-child(1) { grid-column: 1 / -1; }
+  .cap .cap-grid--feat-center li:nth-child(1) { order: 1; }
+  .cap .cap-grid--feat-center li:nth-child(n+4) { order: 2; }
+  .cap .cap-grid--feat-right li:nth-child(1) { order: 1; }
+}
+
+/* ===== Manufacturing services: solid two-tone icons, the same style as Machinery & Capability ===== */
+.svc svg.svc-icon { display: block; width: 88px; height: 77px; margin-bottom: 6px; transition: transform .5s var(--hv-spring); }
+@media (hover: hover) and (pointer: fine) { .svc:hover svg.svc-icon { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .svc svg.svc-icon { transition: none; } .svc:hover svg.svc-icon { transform: none; } }
+
+/* ===== Mobile audit fixes ===== */
+@media (max-width: 640px) {
+  /* customer visits: no Hoa An logo card on phones — the 14 visit photos fill the two columns evenly */
+  .visit-grid li.visit-logo { display: none; }
+}
+@media (max-width: 560px) {
+  /* gallery: phones have no hover, so long names wrap to two lines instead of ending in "…" */
+  .g-cap b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; line-height: 1.25; }
+}
+
+/* ===== Header credentials: two even rows — same wordmark size, "by" on both lines, full-width divider ===== */
+.sgs-tab--2 .sgs-mark .vmark { font-size: 1.12em; }   /* "Verified" matches "Audited" */
+@media (max-width: 560px) {
+  .sgs-tab.sgs-tab--2 {
+    align-items: stretch; gap: 0; margin-top: 8px;
+    padding: 7px 14px 7px 10px; border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(18, 61, 115, .06), 0 6px 16px -8px rgba(18, 61, 115, .25);
+  }
+  .sgs-tab--2 .hd-mark, .sgs-tab--2 .sgs-mark { min-height: 24px; font-size: 13.5px; gap: 6px; }
+  .sgs-tab--2 .hd-mark { padding-bottom: 6px; }
+  .sgs-tab--2 .sgs-mark { padding-top: 6px; border-top: 1px solid rgba(18, 61, 115, .1); }
+  .sgs-tab--2 .cred-ck { width: 18px; height: 18px; margin-inline-end: 2px; }
+  .sgs-tab--2 .thd-logo { width: 17px; height: 17px; }
+}
+@media (max-width: 360px) {   /* very small phones: the badge needs the full width, so it sits on its own row under logo + name */
+  .header-logo { grid-row: 1; }
+  .sgs-tab.sgs-tab--2 { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-inline-end: 0; margin-top: 12px; }
+}
+
+/* ===== Mobile search: pill shape, like the "Request a quote" / "Chat now" buttons right above it ===== */
+@media (max-width: 1000px) {
+  .msearch .search, .msearch .search:focus-within { border-radius: 999px; }
+  .msearch .search input { padding-inline: 48px 44px; }
+  .msearch .search-ic { left: 19px; }
+  .msearch .search-clear { right: 10px; border-radius: 50%; }
+  html[dir="rtl"] .msearch .search-ic { left: auto; right: 19px; }
+  html[dir="rtl"] .msearch .search-clear { right: auto; left: 10px; }
+}
+
+/* ===== Navbar language picker + search: pill shape, same as the page buttons (desktop and tablet) ===== */
+.lang-pick, .lang-btn, .lang-pick select, .search, .search input { border-radius: 999px; }
+.lang-pick > svg { left: 14px; }
+.lang-btn { padding-inline: 38px 34px; }
+.lang-pick::after { right: 15px; }
+.search-ic { left: 16px; }
+.search input { padding-inline: 40px 36px; }
+html[dir="rtl"] .lang-pick > svg { left: auto; right: 14px; }
+html[dir="rtl"] .lang-pick::after { right: auto; left: 15px; }
+html[dir="rtl"] .lang-btn { padding-inline: 38px 34px; }
+html[dir="rtl"] .search-ic { left: auto; right: 16px; }
+html[dir="rtl"] .search input { padding: 0; padding-inline: 40px 36px; }
+
+/* ===== Company meta: "Custom manufacturer" in the same bold navy as "20+ years" and the location ===== */
+.meta-verified > span:not(.vmark) { color: var(--navy); font-weight: 700; }

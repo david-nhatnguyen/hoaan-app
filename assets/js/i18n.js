@@ -17,6 +17,8 @@
   };
   var SKIP = { SCRIPT: 1, STYLE: 1, SVG: 1, NOSCRIPT: 1, TEMPLATE: 1, svg: 1 };
   var HAS_LETTER = /\p{L}/u;
+  // attributes that carry words: image descriptions (also lightbox captions), tooltips, screen-reader labels, lightbox group names
+  var ATTRS = ['placeholder', 'alt', 'title', 'aria-label', 'data-lightbox'];
 
   var src = (D.currentScript && D.currentScript.src) || 'assets/js/i18n.js';
   var DICT_BASE = src.replace(/js\/i18n\.js(\?.*)?$/, 'i18n/');
@@ -60,7 +62,10 @@
       else if (k.nodeType === 1) flush();
     }
     flush();
-    if (el.hasAttribute('placeholder')) attrs.push({ el: el, name: 'placeholder', key: el.getAttribute('placeholder') });
+    ATTRS.forEach(function (name) {
+      var v = el.getAttribute(name);
+      if (v && HAS_LETTER.test(v) && !/^View larger: /.test(v)) attrs.push({ el: el, name: name, key: v });
+    });
     for (var j = 0; j < kids.length; j++) if (kids[j].nodeType === 1) walk(kids[j]);
   }
   walk(D.body);
@@ -192,7 +197,7 @@
     if (select) select.value = code;
   }
   function persist(code) {
-    try { code === 'en' ? localStorage.removeItem(STORE) : localStorage.setItem(STORE, code); } catch (e) {}
+    try { localStorage.setItem(STORE, code); } catch (e) {} // English is saved too, so a chosen English beats the browser language
     try {
       var u = new URL(location.href);
       if (code === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
@@ -234,12 +239,24 @@
   if (select) select.addEventListener('change', function () { setLang(select.value); });
 
   // Initial language: ?lang= beats the saved choice; default English.
-  var init = 'en';
+  // Initial language: ?lang= beats the saved choice; with neither, the browser's preferred language (first one the
+  // site supports, English included); otherwise English. A browser-picked language is not saved or put in the URL.
+  function browserLang() {
+    var list = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) {
+      var c = String(list[i]).slice(0, 2).toLowerCase();
+      c = c === 'iw' ? 'he' : c === 'in' ? 'id' : c;
+      if (NAMES[c]) return c;
+    }
+    return 'en';
+  }
+  var init = 'en', auto = false;
   try {
     var q = new URLSearchParams(location.search).get('lang');
-    init = (q && NAMES[q]) ? q : (localStorage.getItem(STORE) || 'en');
+    init = (q && NAMES[q]) ? q : localStorage.getItem(STORE);
+    if (!init || !NAMES[init]) { init = browserLang(); auto = true; }
   } catch (e) {}
-  if (init !== 'en' && NAMES[init]) setLang(init, { initial: true });
+  if (init !== 'en' && NAMES[init]) setLang(init, { initial: true, silent: auto });
   else { sync('en', false); root.classList.remove('i18n-pending'); }
 
   // Diagnostics for QA (no UI): HA_I18N_DEBUG.missing() lists English keys absent from the active dictionary.
