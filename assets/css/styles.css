@@ -2913,3 +2913,10 @@ a, button, [role="button"], summary, label { -webkit-tap-highlight-color: transp
   .company-name { flex: 1; text-align: center; }
   .sgs-tab { justify-self: center; margin-inline-end: 48px; }   /* 40px toggle + 8px gap: same centre line as the name */
 }
+
+/* ===== Tab bar: fully opaque bar (no page content showing through) + a slightly stronger active pill ===== */
+@media (max-width: 1000px) {
+  .mtab { background: #fff; border-top-color: rgba(18, 61, 115, .12); box-shadow: 0 -4px 16px -8px rgba(6, 40, 90, .22); }
+  .mtab-i.is-on .mt-ic { background: #cfe9f7; }
+  .mtab-i:active .mt-ic { background: #dcebf6; }
+}
