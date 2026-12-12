@@ -3996,3 +3996,27 @@ section.why { border-radius: 0 0 14px 14px; overflow: hidden; }
 /* ===== Machinery description line: plain standard navy, exactly like the headline sub-lines (no white edge, which
    lightened the letters) ===== */
 .cap-desc { color: var(--navy); font-weight: 500; text-shadow: none; -webkit-text-stroke: 0; }
+
+/* ===== Factory tour: background two tones deeper (same light sweep, waves and glow on top) ===== */
+.tour {
+  background:
+    url("../img/tour-bg-top.svg?v=1") top right / 100% clamp(220px, 30vw, 560px) no-repeat,
+    url("../img/tour-bg-bottom.svg?v=2") bottom right / 100% clamp(200px, 26vw, 520px) no-repeat,
+    linear-gradient(245deg, #2496d8 0%, #3aa7e2 32%, #5bb9e8 55%, #42a6e0 78%, #2a90d3 100%);
+}
+
+/* ===== Company introduction block: background two tones deeper than the brand cyan (#11a9d8 -> #0592c8) ===== */
+.intro { background: #0592c8; }
+
+/* ===== Company introduction: seamless join between the deeper block colour and the factory photo. The photo has the
+   old cyan (#12a9d8) baked into its top ~10%, which now showed as a lighter band. A fade in the block colour lies
+   over the photo's top edge (sized to the photo's own proportions via aspect-ratio, so it fits every width). ===== */
+.intro-text::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; aspect-ratio: 1200 / 72; pointer-events: none;
+  background: linear-gradient(180deg, #0592c8 0%, rgba(5, 146, 200, .9) 30%, rgba(5, 146, 200, .5) 62%, rgba(5, 146, 200, 0) 100%);
+}
+
+/* ===== Factory tour: re-uses the "MANY PRODUCTS / ONE PRODUCTION SYSTEM" banner background (hero-products-bg.webp).
+   Its top is a flat #01b7f2, so that colour fills the taller section above the image; the image sits at the bottom
+   (waves + deepening blue), at least 1700px wide so the curves keep their banner proportions on phones. ===== */
+.tour { background: #01b7f2 url("../img/hero-products-bg.webp") center bottom / max(100%, 1700px) auto no-repeat; }
