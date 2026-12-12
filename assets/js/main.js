@@ -932,27 +932,75 @@
   place();
 })();
 
-/* Machinery & capability: tabs (arrow keys move between them, like a standard tablist) */
+/* Machinery & capability: bento photo groups — the arrows, arrow keys and a swipe move between groups; each photo
+   opens the lightbox. Smooth turns: the neighbouring groups' photos are fetched ahead, a group is only swapped in once
+   its photos are decoded, then the old group fades out while the new one's tiles fade up one after another. */
 (function () {
-  var tabs = [].slice.call(document.querySelectorAll('.cap-tab'));
-  if (!tabs.length) return;
-  function select(t, focus) {
-    tabs.forEach(function (b) {
-      var on = b === t;
-      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
-      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
-    });
-    if (focus) t.focus();
+  var g = document.querySelector('.cap-gallery');
+  if (!g) return;
+  var groups = [].slice.call(g.querySelectorAll('.cap-group'));
+  var notes = [].slice.call(g.querySelectorAll('.cap-note'));
+  var count = g.querySelector('.cap-count b');
+  var n = groups.length, cur = 0, shown = 0, token = 0, timer = 0;
+  if (n < 2) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function pad(k) { return (k < 10 ? '0' : '') + k; }
+  function imgs(el) { return [].slice.call(el.querySelectorAll('img')); }
+  function preload(i) {                          // hidden groups load once they are next in line
+    [i - 1, i, i + 1].forEach(function (k) { imgs(groups[(k + n) % n]).forEach(function (im) { im.loading = 'eager'; }); });
   }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { select(t); });
-    t.addEventListener('keydown', function (e) {
-      var rtl = getComputedStyle(t).direction === 'rtl', n = tabs.length, j = null;
-      if (e.key === 'ArrowRight') j = rtl ? i - 1 : i + 1;
-      else if (e.key === 'ArrowLeft') j = rtl ? i + 1 : i - 1;
-      else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = n - 1;
-      if (j === null) return;
-      e.preventDefault(); select(tabs[(j + n) % n], true);
+  function ready(el) {
+    var all = imgs(el).map(function (im) {
+      if (im.complete && im.naturalWidth) return im.decode ? im.decode().catch(function () {}) : Promise.resolve();
+      return new Promise(function (r) { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); })
+        .then(function () { return im.decode ? im.decode().catch(function () {}) : null; });
     });
+    return Promise.race([Promise.all(all), new Promise(function (r) { setTimeout(r, 1200); })]);
+  }
+  function finish() {
+    clearTimeout(timer);
+    groups.forEach(function (el, k) { el.classList.remove('is-leaving', 'is-entering'); el.hidden = k !== shown; });
+  }
+  function swap(i) {
+    if (i === shown) return;
+    finish();
+    var old = groups[shown], neu = groups[i];
+    notes.forEach(function (p, k) { p.hidden = k !== i; p.classList.toggle('is-in', k === i && !reduce.matches); });
+    shown = i;
+    if (reduce.matches) { finish(); return; }
+    old.classList.add('is-leaving');
+    neu.hidden = false; void neu.offsetWidth; neu.classList.add('is-entering');
+    timer = setTimeout(finish, 760);
+  }
+  function go(i) {
+    i = (i + n) % n;
+    if (i === cur) return;
+    cur = i;
+    if (count) count.textContent = pad(cur + 1);
+    preload(i);
+    var t = ++token;
+    ready(groups[i]).then(function () { if (t === token) swap(i); });
+  }
+
+  g.querySelector('.cap-pg.prev').addEventListener('click', function () { go(cur - 1); });
+  g.querySelector('.cap-pg.next').addEventListener('click', function () { go(cur + 1); });
+  g.addEventListener('keydown', function (e) {
+    if (document.body.classList.contains('lb-lock') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    var fwd = (e.key === 'ArrowRight') !== (getComputedStyle(g).direction === 'rtl');
+    e.preventDefault(); go(cur + (fwd ? 1 : -1));
   });
+  var box = g.querySelector('.cap-groups'), x0 = null, y0 = 0;
+  box.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var p = e.changedTouches[0], dx = p.clientX - x0, dy = p.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    go(cur + ((dx < 0) !== (getComputedStyle(g).direction === 'rtl') ? 1 : -1));
+  }, { passive: true });
+  // start fetching the next and previous groups once the gallery is close to the screen
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { preload(0); io.disconnect(); } }, { rootMargin: '600px 0px' });
+    io.observe(g);
+  } else preload(0);
 })();

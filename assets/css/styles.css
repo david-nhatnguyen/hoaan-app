@@ -4020,3 +4020,220 @@ section.why { border-radius: 0 0 14px 14px; overflow: hidden; }
    Its top is a flat #01b7f2, so that colour fills the taller section above the image; the image sits at the bottom
    (waves + deepening blue), at least 1700px wide so the curves keep their banner proportions on phones. ===== */
 .tour { background: #01b7f2 url("../img/hero-products-bg.webp") center bottom / max(100%, 1700px) auto no-repeat; }
+
+/* ===== Machinery & capability v4 — stats as flat cards: icon on the left (no tile), figure + label on the right. ===== */
+.cap-stats { gap: 16px; margin-top: 34px; }
+.cap-stats li {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 16px; row-gap: 4px;
+  padding: 18px 20px; border-radius: 14px; text-align: start; background: #fff;
+  box-shadow: 0 1px 2px rgba(8, 28, 58, .06), 0 14px 28px -18px rgba(8, 28, 58, .45);
+}
+.cap-stats li::before { display: none; }
+.cap-stats li::after { display: none; }
+.cap-stats .cap-ic {
+  position: static; grid-row: 1 / 3; width: 60px; height: 60px; margin: 0; border-radius: 0;
+  background: none; box-shadow: none; border: 0;
+}
+.cap-stats .cap-ic svg { width: 58px; height: 58px; }
+.cap-stats b { align-self: end; font: 700 30px/1 var(--f-head); color: var(--navy); white-space: nowrap; }
+.cap-stats span:not(.cap-ic) { align-self: start; font: 500 14.5px/1.3 var(--f-body); color: var(--body); }
+@media (max-width: 1000px) {
+  .cap-stats { gap: 12px; margin-top: 28px; }
+  .cap-stats li { column-gap: 12px; padding: 14px; }
+  .cap-stats .cap-ic { width: 48px; height: 48px; }
+  .cap-stats .cap-ic svg { width: 46px; height: 46px; }
+  .cap-stats b { font-size: 24px; }
+  .cap-stats span:not(.cap-ic) { font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .cap-stats li { grid-template-columns: 1fr; grid-template-rows: auto; row-gap: 8px; padding: 14px 14px 16px; }
+  .cap-stats .cap-ic { grid-row: auto; width: 44px; height: 44px; }
+  .cap-stats .cap-ic svg { width: 44px; height: 44px; }
+  .cap-stats b { font-size: 22px; }
+}
+
+/* ===== Machinery photos: a bento grid — five photos per group in boxes of different sizes (the large box changes side
+   from group to group), each opens the lightbox. Arrows under the grid move to the next group. ===== */
+.cap-gallery { margin-top: 30px; }
+.cap-groups { display: grid; }
+.cap-group {
+  grid-area: 1 / 1; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr; gap: 12px; aspect-ratio: 2.55;
+}
+.cap-group[hidden] { display: none; }
+.cap-group--a { grid-template-areas: "t1 t1 t1 t2 t2 t3" "t1 t1 t1 t4 t5 t5"; }
+.cap-group--b { grid-template-areas: "t2 t2 t1 t1 t1 t3" "t4 t4 t1 t1 t1 t5"; }
+.cap-group--c { grid-template-areas: "t2 t3 t3 t1 t1 t1" "t4 t4 t5 t1 t1 t1"; }
+.cap-tile { position: relative; margin: 0; overflow: hidden; border-radius: 12px; background: #dfe6ee;
+  box-shadow: 0 1px 2px rgba(8, 28, 58, .08), 0 14px 26px -16px rgba(8, 28, 58, .5); }
+.cap-tile:nth-child(1) { grid-area: t1; }
+.cap-tile:nth-child(2) { grid-area: t2; }
+.cap-tile:nth-child(3) { grid-area: t3; }
+.cap-tile:nth-child(4) { grid-area: t4; }
+.cap-tile:nth-child(5) { grid-area: t5; }
+.cap-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in;
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .3s ease; }
+@media (hover: hover) { .cap-tile:hover img { transform: scale(1.04); filter: brightness(1.06); } }
+/* a group comes in tile by tile */
+.cap-group.is-in .cap-tile { animation: cap-tile-in .55s cubic-bezier(.22, .68, .2, 1) both; }
+.cap-group.is-in .cap-tile:nth-child(2) { animation-delay: .05s; }
+.cap-group.is-in .cap-tile:nth-child(3) { animation-delay: .1s; }
+.cap-group.is-in .cap-tile:nth-child(4) { animation-delay: .15s; }
+.cap-group.is-in .cap-tile:nth-child(5) { animation-delay: .2s; }
+@keyframes cap-tile-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.cap-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 20px; padding: 0 2px; }
+.cap-note { margin: 0; font: 400 15px/1.5 var(--f-body); color: var(--body); }
+.cap-note b { font: 700 18px/1.3 var(--f-head); color: var(--navy); }
+.cap-note b::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 12px; border-radius: 50%; background: var(--red-head); vertical-align: middle; }
+.cap-pager { display: flex; flex: none; align-items: center; gap: 14px; }
+.cap-count { margin: 0; min-width: 52px; text-align: center; font: 700 15px/1 var(--f-head); letter-spacing: .06em; color: rgba(18, 61, 115, .5); }
+.cap-count b { font-size: 18px; color: var(--navy); }
+.cap-pg {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: #fff; cursor: pointer;
+  background: var(--red-gloss); box-shadow: var(--red-gloss-shadow); transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.cap-pg svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .cap-pg svg { transform: scaleX(-1); }
+.cap-pg:hover { background: var(--red-gloss-hover); box-shadow: var(--red-gloss-shadow-hi); }
+.cap-pg:active { transform: scale(.98); }
+.cap-pg:focus-visible { outline: 2px solid var(--red-head); outline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .cap-group { gap: 10px; aspect-ratio: 2.3; }
+  .cap-tile { border-radius: 10px; }
+}
+@media (max-width: 760px) {      /* phone: the large photo on top (16:9), then two pairs (4:3) */
+  .cap-gallery { margin-top: 24px; }
+  .cap-group, .cap-group--a, .cap-group--b, .cap-group--c {
+    grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "t1 t1" "t2 t3" "t4 t5"; gap: 8px; aspect-ratio: auto;
+  }
+  .cap-tile { aspect-ratio: 4 / 3; border-radius: 10px; }
+  .cap-tile:nth-child(1) { aspect-ratio: 16 / 9; }
+  .cap-foot { align-items: flex-start; gap: 12px; margin-top: 16px; }
+  .cap-note { font-size: 14px; }
+  .cap-note b { display: block; font-size: 17px; }
+  .cap-note b::after { display: none; }
+  .cap-pager { gap: 8px; }
+  .cap-pg { width: 38px; height: 38px; }
+  .cap-pg svg { width: 18px; height: 18px; }
+  .cap-count { min-width: 44px; font-size: 13px; }
+  .cap-count b { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .cap-group.is-in .cap-tile { animation: none; } .cap-tile img, .cap-pg { transition: none; } }
+/* group line + arrows above the photos */
+.cap-foot { margin: 0 0 18px; }
+@media (max-width: 760px) { .cap-foot { margin: 0 0 14px; } }
+
+
+/* ===== Group line above the photos: the same treatment as the section title (white letters, navy outline behind,
+   soft shadow), one step larger. Pager: white round buttons with a navy chevron, white counter. ===== */
+.cap-note { font: 500 16.5px/1.45 var(--f-body); color: #fff; -webkit-text-stroke: 1px var(--navy); paint-order: stroke fill; text-shadow: 0 2px 8px rgba(0, 40, 80, .18); }
+.cap-note b { font: 700 23px/1.2 var(--f-head); letter-spacing: .6px; text-transform: uppercase; color: #fff; -webkit-text-stroke-width: 1.6px; }
+.cap-note b, .cap-note span { text-wrap: balance; }
+.cap-note b::after { width: 6px; height: 6px; margin: 0 12px; vertical-align: .25em; background: var(--red-head); box-shadow: 0 0 0 1.5px #fff; }
+.cap-count { color: rgba(255, 255, 255, .85); -webkit-text-stroke: .8px var(--navy); paint-order: stroke fill; }
+.cap-count b { color: #fff; -webkit-text-stroke-width: 1.2px; }
+.cap-pg { background: #fff; color: var(--navy); box-shadow: 0 6px 16px -8px rgba(6, 40, 90, .55); }
+.cap-pg:hover { background: #eef7fd; color: var(--navy); box-shadow: 0 10px 20px -10px rgba(6, 40, 90, .6); transform: translateY(-1px); }
+.cap-pg:active { background: #e3eef8; transform: scale(.98); }
+.cap-pg:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .cap-note { font-size: 15px; }
+  .cap-note b { font-size: 20px; margin-bottom: 2px; -webkit-text-stroke-width: 1.4px; }
+}
+@media (prefers-reduced-motion: reduce) { .cap-pg:hover { transform: none; } }
+
+/* ===== Group change, smooth: the old group fades back while the new group's tiles fade up in a short cascade
+   (both share one grid cell, so the height never jumps). The group line fades in with them. ===== */
+.cap-group.is-leaving { z-index: 1; pointer-events: none; animation: cap-group-out .34s cubic-bezier(.4, 0, .2, 1) forwards; }
+.cap-group.is-entering { z-index: 2; }
+.cap-group.is-entering .cap-tile { animation: cap-tile-up .62s cubic-bezier(.22, .61, .36, 1) both; animation-delay: .1s; }
+.cap-group.is-entering .cap-tile:nth-child(2) { animation-delay: .16s; }
+.cap-group.is-entering .cap-tile:nth-child(3) { animation-delay: .22s; }
+.cap-group.is-entering .cap-tile:nth-child(4) { animation-delay: .28s; }
+.cap-group.is-entering .cap-tile:nth-child(5) { animation-delay: .34s; }
+@keyframes cap-group-out { to { opacity: 0; transform: scale(.985); } }
+@keyframes cap-tile-up { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+.cap-note.is-in { animation: cap-note-in .5s cubic-bezier(.22, .61, .36, 1) both; }
+@keyframes cap-note-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* group name: navy letters with a white outline around them */
+.cap-note b { color: var(--navy); -webkit-text-stroke: 3px #fff; paint-order: stroke fill; text-shadow: 0 2px 8px rgba(0, 40, 80, .2); }
+@media (max-width: 760px) { .cap-note b { -webkit-text-stroke-width: 2.6px; } }
+@media (prefers-reduced-motion: reduce) {
+  .cap-group.is-leaving, .cap-group.is-entering .cap-tile, .cap-note.is-in { animation: none; }
+}
+/* group name in sentence case (as written), counter in navy with a white outline like the name */
+.cap-note b { text-transform: none; letter-spacing: .3px; }
+.cap-count { color: rgba(18, 61, 115, .7); -webkit-text-stroke: 2.4px #fff; paint-order: stroke fill; text-shadow: 0 2px 8px rgba(0, 40, 80, .2); }
+.cap-count b { color: var(--navy); -webkit-text-stroke-width: 3px; }
+/* counter in brand red with the white outline */
+.cap-count { color: rgba(230, 0, 0, .78); }
+.cap-count b { color: var(--red-head); }
+/* group line centred over the photos (the pager keeps the right edge), group name one step larger */
+.cap-foot { display: grid; grid-template-columns: minmax(170px, 1fr) auto minmax(170px, 1fr); align-items: center; gap: 16px; }
+.cap-notes { grid-column: 2; text-align: center; }
+.cap-pager { grid-column: 3; justify-self: end; }
+.cap-note b { font-size: 26px; }
+@media (max-width: 1000px) {
+  .cap-foot { grid-template-columns: 1fr; gap: 12px; }
+  .cap-notes, .cap-pager { grid-column: 1; }
+  .cap-pager { justify-self: center; }
+}
+@media (max-width: 760px) { .cap-note b { font-size: 22px; } }
+/* group name one step larger; the red dot sits on the optical middle between the name and the line beside it */
+.cap-note b { font-size: 29px; }
+.cap-note b::after { width: 7px; height: 7px; margin: 0 14px; vertical-align: .16em; }
+@media (max-width: 760px) { .cap-note b { font-size: 24px; } }
+/* group line sits on the left edge, pager on the right */
+@media (min-width: 1001px) {
+  .cap-foot { grid-template-columns: 1fr auto; }
+  .cap-notes { grid-column: 1; text-align: start; }
+  .cap-pager { grid-column: 2; }
+}
+/* group name a touch smaller, white outline thinner */
+.cap-note b { font-size: 26px; -webkit-text-stroke-width: 2.2px; }
+@media (max-width: 760px) { .cap-note b { font-size: 22px; -webkit-text-stroke-width: 2px; } }
+/* description in the same lettering as the group name: heading face, navy fill, white outline */
+.cap-note span { font: 700 20px/1.3 var(--f-head); letter-spacing: .3px; color: var(--navy); -webkit-text-stroke: 2.2px #fff; paint-order: stroke fill; text-shadow: 0 2px 8px rgba(0, 40, 80, .2); }
+.cap-note b::after { vertical-align: .18em; }
+@media (max-width: 760px) { .cap-note span { font-size: 17px; -webkit-text-stroke-width: 2px; } }
+/* every group line shares one cell, so the row keeps the tallest height and nothing jumps when the group changes */
+.cap-notes { display: grid; }
+.cap-note { grid-area: 1 / 1; align-self: center; }
+.cap-note[hidden] { display: block; visibility: hidden; }
+/* lighter white outline on the group line */
+.cap-note b { -webkit-text-stroke-width: 1.5px; }
+.cap-note span { -webkit-text-stroke-width: 1.2px; }
+@media (max-width: 760px) {
+  .cap-note b { -webkit-text-stroke-width: 1.4px; }
+  .cap-note span { -webkit-text-stroke-width: 1.1px; }
+}
+/* description: white letters with a navy outline */
+.cap-note span { color: #fff; -webkit-text-stroke: 1.6px var(--navy); paint-order: stroke fill; }
+@media (max-width: 760px) { .cap-note span { -webkit-text-stroke-width: 1.4px; } }
+/* "Many products / one production system" on phones: five equal discs in a 3 + 2 honeycomb,
+   every product held inside its disc, so the whole slide and its arrows fit one screen */
+@media (max-width: 560px) {
+  .hero--products .hero-products { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 10px; margin-top: 26px; }
+  .hero--products .hero-products li { grid-column: span 2; width: auto; max-width: none; min-height: 0; aspect-ratio: 1; }
+  .hero--products .hero-products li:nth-child(4) { grid-column: 2 / 4; }
+  .hero--products .hero-products li:nth-child(5) { grid-column: 4 / 6; }
+  .hero--products .hero-products li { position: relative; left: auto; top: auto; }
+  .hero--products .hero-products li img { position: absolute; inset: 12%; width: 76%; height: 76%; max-width: none; max-height: none; object-fit: contain; }
+  .hero--products .hero-stage { padding-bottom: 70px; }
+}
+/* "New" products on phones: six discs in a tidy 3 x 2 grid with a compact NEW tag, less empty space above */
+@media (max-width: 560px) {
+  .new-products { padding-top: 36px; }
+  .new-row { --u: calc((100cqw - 52px) / 3 / 200); gap: 16px 10px; padding-inline: 16px; }
+  .new-row .new-badge { left: -4px; top: 0; width: 46px; height: 26px; border-radius: 13px 8px 13px 0; font-size: 12.5px; letter-spacing: .3px; }
+}
+/* factory tour cards side by side (tablet / phone): both cards fill the row height and keep room for the
+   "now playing" tag, so they stay the same height and nothing shifts when the other video is picked */
+@media (max-width: 1000px) {
+  .tour-list li { display: flex; }
+  .tour-item { height: 100%; align-content: start; }
+  .tour-badge { display: inline-block; visibility: hidden; }
+  .tour-item[aria-pressed="true"] .tour-badge { visibility: visible; }
+}
