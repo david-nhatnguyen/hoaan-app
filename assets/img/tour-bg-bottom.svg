@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 620" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="g" cx="0" cy="1" r="1" gradientTransform="matrix(.55 0 0 .9 0 .1)"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g transform="matrix(-1 0 0 1 1920 0)">
+  <!-- overlapping waves, banner orientation (they rise toward the right; the white glow sits bottom-right) -->
+  <path d="M0 250C300 170 620 190 930 300C1220 400 1560 360 1920 230V620H0Z" fill="#2f98dc" fill-opacity=".34"/>
+  <path d="M0 390C360 300 700 300 1040 380C1360 455 1640 430 1920 330V620H0Z" fill="#1f86d3" fill-opacity=".30"/>
+  <path d="M0 470C420 380 820 420 1200 500C1500 560 1730 545 1920 500V620H0Z" fill="#45aee6" fill-opacity=".35"/>
+  <rect width="1920" height="620" fill="url(#g)"/>
+</g>
+</svg>

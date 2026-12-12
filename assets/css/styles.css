@@ -9,7 +9,7 @@
   --red: #d52c32;           /* Accent (logo red) — highlight words, badges only, never buttons */
   --red-logo: #d52c32;
   --red-hot: #f00;          /* mockup red: every LEARN MORE pill */
-  --red-head: #e60000;      /* banner headline words (heroes, 20+ years, company intro): the mockup red, a touch deeper so it reads like the flat print */
+  --red-head: #e60000;      /* headline red words (heroes, 20+ years, company intro, category banner rims): the original mockup red */
   --red-hot-deep: #e00000;
   --red-hot-press: #c20000;
   --bg: #ffffff;            /* Main background */
@@ -816,7 +816,7 @@ body.lb-lock { overflow: hidden; }
 .cat-title {
   left: calc((var(--t-cx, 960) - 500) * var(--u)); width: calc(1000 * var(--u)); top: calc(var(--t-top, 20.5) * var(--u)); text-align: center;
   font: 700 calc(var(--t-size, 60.6) * var(--u)) / var(--t-lh, 1) var(--f-head); letter-spacing: calc(var(--t-ls, 0) * var(--u));
-  color: #fff; -webkit-text-stroke: calc(4.4 * var(--u)) var(--red); paint-order: stroke fill;
+  color: #fff; -webkit-text-stroke: calc(4.4 * var(--u)) var(--red-head); paint-order: stroke fill;
   text-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgba(0, 40, 80, .28);
 }
 .cat-btn {
@@ -2450,11 +2450,12 @@ html[dir="rtl"] .lang-pick select { padding: 0 34px 0 32px; }
 .faq-item summary:hover .faq-ic, .faq-item[open] summary:hover .faq-ic { background: var(--navy-gloss-hover); box-shadow: var(--navy-gloss-shadow-hi); }
 .faq-item summary:active .faq-ic { background: var(--navy-press); box-shadow: var(--press-shadow); }
 
-/* ===== "TÌM HIỂU THÊM": white outer rim (2.5px at design size, never under 2px), kept in every state ===== */
+/* ===== "TÌM HIỂU THÊM": fine white rim around the red gloss pill, kept in every state — as light as the headline
+   outlines (1.5px at design size, never under 1.25px; same outer size: the boxes are border-box) ===== */
 .btn-learn, .cat-btn,
 .btn-learn:hover, .cat-btn:hover,
-.btn-learn:active, .cat-btn:active { border: max(2px, calc(2.5 * var(--u))) solid #fff; }
-@media (max-width: 1000px) { .btn-learn, .cat-btn, .btn-learn:hover, .cat-btn:hover { border: 2px solid #fff; } }
+.btn-learn:active, .cat-btn:active { border: max(1.25px, calc(1.5 * var(--u))) solid #fff; }
+@media (max-width: 1000px) { .btn-learn, .cat-btn, .btn-learn:hover, .cat-btn:hover, .btn-learn:active, .cat-btn:active { border: 1.25px solid #fff; } }
 
 /* ===== Company profile fact labels: sentence case (no uppercase) — slightly larger, no tracking ===== */
 .cp-facts dt { text-transform: none; font: 600 14px/1.25 var(--f-head); letter-spacing: .01em; color: #6a7a90; }
@@ -3345,14 +3346,6 @@ svg.why-icon { display: block; width: 100px; height: 63px; overflow: visible; }
 }
 @media (prefers-reduced-motion: reduce) { .cap-panel:not([hidden]) .cap-grid { animation: none; } }
 
-/* ===== Header SGS tab: a green check badge leads each credential line; The Home Depot line carries its logo ===== */
-.cred-ck { flex: none; align-self: center; width: 18px; height: 18px; margin-inline-end: 3px; }
-.cred-ck circle { fill: #1a9f4a; }
-.cred-ck path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.hd-mark, .sgs-tab--2 .sgs-mark { align-items: center; }
-.thd-logo { flex: none; width: 20px; height: 20px; border-radius: 2px; }
-@media (max-width: 1000px) { .cred-ck { width: 15px; height: 15px; } .thd-logo { width: 16px; height: 16px; } }
-
 /* ===== Machinery & capability v2: matches the page — light-blue band, white stat cards with a round navy
    "button" icon on top (like Why choose us), pill tabs with icons (active = the site's navy gloss button),
    photos with the gallery's soft shadow. ===== */
@@ -3401,21 +3394,6 @@ svg.why-icon { display: block; width: 100px; height: 63px; overflow: visible; }
   .cap-desc { font-size: 14px; text-align: start; }
 }
 
-/* ===== Header SGS tab: the check badges and the info icon use the FAQ "+" button style — navy gloss circle, white glyph ===== */
-.cred-ck, .sgs-info { border-radius: 50%; background: var(--navy-gloss); box-shadow: var(--navy-gloss-shadow); }
-.cred-ck { width: 20px; height: 20px; }
-.cred-ck circle { fill: none; }
-.cred-ck path { stroke: #fff; stroke-width: 2.3; }
-.sgs-info { width: 20px; height: 20px; padding: 2px; stroke: #fff; stroke-width: 2.2; }
-.sgs-info circle { stroke: none; }
-@media (max-width: 1000px) { .cred-ck, .sgs-info { width: 16px; height: 16px; } }
-
-/* ===== Header SGS tab: the two check badges in a bright green gloss (same button shape, green instead of navy) ===== */
-.cred-ck {
-  background: linear-gradient(180deg, #3fd277 0%, #1fb257 45%, #15963f 100%);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .35), 0 3px 8px -3px rgba(10, 110, 45, .55);
-}
-
 /* ===== Machinery stats v3: one piece with its icon, like the Why choose us cards — a white half-round tab on top of
    the card holds a navy icon (no separate round button) ===== */
 .cap-stats { margin-top: 62px; }
@@ -3437,7 +3415,6 @@ svg.why-icon { display: block; width: 100px; height: 63px; overflow: visible; }
 /* ===== Machinery stats: solid two-tone icons (navy + lighter right half + red), the same style as Why choose us ===== */
 .cap-ic svg { width: 46px; height: 46px; fill: none; stroke: none; }
 @media (max-width: 1000px) { .cap-ic svg { width: 38px; height: 38px; } }
-
 
 /* ===== Machinery photos: every tile keeps the photo's own 16:9 shape (nothing stretched or cropped hard),
    and large tiles load the 1600px file so they stay sharp. One layout per tab:
@@ -3470,6 +3447,33 @@ svg.why-icon { display: block; width: 100px; height: 63px; overflow: visible; }
   .cap .cap-grid--feat-center li:nth-child(n+4) { order: 2; }
   .cap .cap-grid--feat-right li:nth-child(1) { order: 1; }
 }
+
+/* ===== Header SGS tab: a green check badge leads each credential line; The Home Depot line carries its logo ===== */
+.cred-ck { flex: none; align-self: center; width: 18px; height: 18px; margin-inline-end: 3px; }
+.cred-ck circle { fill: #1a9f4a; }
+.cred-ck path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hd-mark, .sgs-tab--2 .sgs-mark { align-items: center; }
+.thd-logo { flex: none; width: 20px; height: 20px; border-radius: 2px; }
+@media (max-width: 1000px) { .cred-ck { width: 15px; height: 15px; } .thd-logo { width: 16px; height: 16px; } }
+
+
+/* ===== Header SGS tab: the check badges and the info icon use the FAQ "+" button style — navy gloss circle, white glyph ===== */
+.cred-ck, .sgs-info { border-radius: 50%; background: var(--navy-gloss); box-shadow: var(--navy-gloss-shadow); }
+.cred-ck { width: 20px; height: 20px; }
+.cred-ck circle { fill: none; }
+.cred-ck path { stroke: #fff; stroke-width: 2.3; }
+.sgs-info { width: 20px; height: 20px; padding: 2px; stroke: #fff; stroke-width: 2.2; }
+.sgs-info circle { stroke: none; }
+@media (max-width: 1000px) { .cred-ck, .sgs-info { width: 16px; height: 16px; } }
+
+/* ===== Header SGS tab: the two check badges in a bright green gloss (same button shape, green instead of navy) ===== */
+.cred-ck {
+  background: linear-gradient(180deg, #3fd277 0%, #1fb257 45%, #15963f 100%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .35), 0 3px 8px -3px rgba(10, 110, 45, .55);
+}
+
+
+
 
 /* ===== Manufacturing services: solid two-tone icons, the same style as Machinery & Capability ===== */
 .svc svg.svc-icon { display: block; width: 88px; height: 77px; margin-bottom: 6px; transition: transform .5s var(--hv-spring); }
@@ -3586,3 +3590,409 @@ section.why { border-radius: 0 0 14px 14px; overflow: hidden; }
 
 /* ===== Visit-grid logo tile: logo a bit smaller (47% -> 38% of the tile width) ===== */
 .visit-logo-mark { width: 38%; }
+
+
+/* ===== Factory tour: same sky-blue banner style as Machinery & Capability, in the banner's own orientation
+   (light sweep from the top-right, waves + white glow bottom-right) so the two sections read as a pair but not a copy.
+   Pure SVG + CSS gradients: sharp on every screen. ===== */
+.tour {
+  background:
+    url("../img/tour-bg-top.svg?v=1") top right / 100% clamp(220px, 30vw, 560px) no-repeat,
+    url("../img/tour-bg-bottom.svg?v=2") bottom right / 100% clamp(200px, 26vw, 520px) no-repeat,
+    linear-gradient(245deg, #3eaee6 0%, #59bdec 32%, #7fcdf0 55%, #64bceb 78%, #45a8e2 100%);
+}
+.tour-head::before { background: radial-gradient(closest-side, rgba(10, 70, 140, .22), rgba(10, 70, 140, .08) 62%, rgba(10, 70, 140, 0)); }
+.tour-title { text-shadow: 0 2px 12px rgba(10, 70, 140, .22); }
+.tour-sub { font-weight: 500; text-shadow: 0 1px 2px rgba(10, 60, 120, .35), 0 2px 10px rgba(10, 60, 120, .3); }
+
+/* ===== Construction banner: same blue tone + blueprint art, plus a vector overlay in the first banner's style
+   (light sweep + overlapping waves + faint glow), so it is crisp on every screen ===== */
+.cat-hero--construction .cat-stage {
+  background:
+    url("../img/cat-construction-waves.svg?v=3") center / 100% 100% no-repeat,
+    var(--cat-bg) center / cover no-repeat;
+}
+@media (max-width: 1000px) {
+  .cat-hero--construction .cat-stage {
+    background:
+      url("../img/cat-construction-waves.svg?v=3") bottom center / 100% min(100%, 62vw) no-repeat,
+      var(--cat-bg) center / cover no-repeat;
+  }
+}
+
+
+/* Factory tour heading: same treatment as MACHINERY & CAPABILITY — banner-style title
+   (white fill, red outline, soft shadow) + navy subtitle; the dark halo behind it is no longer needed */
+.tour-head::before { content: none; }
+.tour .tour-title {
+  color: #fff; font: 700 clamp(26px, calc(60.6 * 100vw / 1920), 61px) / 1.1 var(--f-head); letter-spacing: 0;
+  -webkit-text-stroke: max(2.4px, calc(4.4 * 100vw / 1920)) var(--red); paint-order: stroke fill;
+  text-shadow: 0 max(2px, calc(3 * 100vw / 1920)) max(6px, calc(8 * 100vw / 1920)) rgba(0, 40, 80, .28);
+}
+.tour .tour-sub { margin-top: 12px; color: var(--navy); font-weight: 500; text-shadow: none; text-wrap: balance; }
+@media (max-width: 1000px) { .tour .tour-title { font-size: clamp(26px, 8vw, 40px); line-height: 1.12; -webkit-text-stroke-width: 2.4px; } }
+
+/* ===== Phone header layout: one left edge for everything
+   [logo] Company name (left-aligned, next to the logo)   [v]
+   [ Audited by The Home Depot                        ]   <- full-width card, same width as the facts and products below
+   [ Verified by SGS Group                            ]
+   Verified · supplier type / 20+ yrs | Bac Ninh
+   (before: name and badge were centred while the facts below were left-aligned, so the block looked scattered) ===== */
+@media (max-width: 560px) {
+  .header-inner { column-gap: 14px; }
+  .company-head { gap: 10px; }
+  .company-name { text-align: start; text-wrap: pretty; }
+  .sgs-tab.sgs-tab--2 { justify-self: stretch; margin-top: 14px; padding: 8px 14px 8px 12px; }
+  .company-meta { margin-top: 16px; }
+}
+@media (min-width: 500px) and (max-width: 560px) {   /* wider phones (the two lines need ~460px): the two credentials side by side, split by a thin divider */
+  .sgs-tab.sgs-tab--2 { flex-direction: row; align-items: center; justify-content: space-evenly; gap: 0; padding: 9px 12px; }
+  .sgs-tab--2 .hd-mark { padding-bottom: 0; }
+  .sgs-tab--2 .sgs-mark { padding: 0; padding-inline-start: 16px; margin-inline-start: 16px; border-top: 0; border-inline-start: 1px solid rgba(18, 61, 115, .14); }
+}
+
+/* ===== Readable text on the sky-blue bands (hero banners, 20+ years, language picker, Machinery & Capability,
+   Factory tour). White text measured only 1.3–2.8:1 against these backgrounds and melted into them; navy reads at
+   4.5–6.9:1. Headlines → navy, body lines → a deeper navy (≥4.5:1 even on the darker cyan), red headline words keep
+   the brand red but get a soft white halo so they lift off the blue. ===== */
+:root { --ink-sky: #0b2f5e; }
+.hero-title, .years-oem, .lang-title,
+.tour .tour-title { color: var(--navy); }
+.hero-sub, .lang-sub, .tour .tour-sub { color: var(--ink-sky); font-weight: 500; text-shadow: none; }
+.flag span { color: var(--ink-sky); font-weight: 600; text-shadow: none; }
+/* Headlines (navy and red words alike): a crisp white outline drawn outside the letters instead of a glow,
+   plus a faint drop shadow — the same sticker look as the category banner titles */
+.hero-title, .hero-title .red, .years-title, .years-oem, .years-pm, .lang-title, .tour .tour-title {
+  -webkit-text-stroke: 3px #fff; paint-order: stroke fill;
+  text-shadow: 0 2px 6px rgba(0, 40, 80, .22);
+}
+.hero-title, .hero-title .red, .years-title, .years-oem, .years-pm { -webkit-text-stroke-width: max(2.5px, calc(5 * var(--u, 1px))); }
+@media (max-width: 1000px) {
+  .hero-title, .hero-title .red, .years-title, .years-oem, .years-pm, .lang-title, .tour .tour-title { -webkit-text-stroke-width: 2.5px; }
+}
+.flag[aria-pressed="true"] span { color: var(--navy); font-weight: 700; }   /* selected language: same ink, bolder */
+/* Words that were white in the design ("FROM TOOLING", "OEM & ODM", section titles) go back to white,
+   now with a navy outline so they stay readable on the sky blue; red words and navy words keep the white outline */
+.hero-title, .years-oem, .lang-title, .tour .tour-title { color: #fff; -webkit-text-stroke-color: var(--navy); }
+
+/* ===== Same headline treatment for Company introduction + Why choose us: white words get a navy outline,
+   red words a white outline; the body lines on these blue bands switch to the deep navy ink ===== */
+.intro-title, .why .section-title {
+  color: #fff; -webkit-text-stroke: 3px var(--navy); paint-order: stroke fill;
+  text-shadow: 0 2px 6px rgba(0, 40, 80, .22);
+}
+.intro-title .red { color: var(--red-head); -webkit-text-stroke-color: #fff; }
+@media (max-width: 1000px) { .intro-title, .why .section-title { -webkit-text-stroke-width: 2.5px; } }
+.intro-text p, .why-sub { color: var(--ink-sky); font-weight: 500; text-shadow: none; }
+
+/* "+" of "20+": it is drawn from two background bars, so a text stroke cannot reach it. Four hard drop-shadows
+   build the same white rim (half the headline stroke shows outside the glyph), then the soft headline shadow */
+.years-plus {
+  --rim: max(1.25px, calc(2.5 * var(--u, 1px)));
+  filter: drop-shadow(var(--rim) 0 0 #fff) drop-shadow(calc(-1 * var(--rim)) 0 0 #fff)
+          drop-shadow(0 var(--rim) 0 #fff) drop-shadow(0 calc(-1 * var(--rim)) 0 #fff)
+          drop-shadow(0 2px 3px rgba(0, 40, 80, .22));
+}
+@media (max-width: 1000px) { .years-plus { --rim: 1.25px; } }
+
+/* ===== Sub-lines under the banner/section headlines: white, one step bolder, with a layered navy shadow — a crisp
+   1px edge, a tight dark halo hugging the letters, and a wide soft wash — so the white separates from the light patches
+   of the sky blue without reading as a glow or an outline ===== */
+.hero-sub, .lang-sub, .tour .tour-sub, .why-sub {
+  color: #fff; font-weight: 600; letter-spacing: .005em;
+  text-shadow: 0 1px 1px rgba(4, 32, 74, .55), 0 0 4px rgba(4, 38, 88, .42), 0 2px 14px rgba(4, 38, 88, .32);
+}
+
+/* "SẢN XUẤT NHỰA" (20+ years banner): plain navy, no white rim — later than the outline rules, so it wins at every width */
+.years-pm { -webkit-text-stroke-width: 0; }
+
+/* ===== Lighter outlines: about 60% of the previous width (only half of a text stroke shows outside the letters,
+   so ~1.1px of rim at 1440 and ~0.8px on phones) and a softer, wider shadow — a cleaner, more modern sticker edge ===== */
+.hero-title, .hero-title .red, .years-title, .years-oem { -webkit-text-stroke-width: max(1.6px, calc(3 * var(--u, 1px))); }
+.lang-title, .tour .tour-title, .intro-title, .why .section-title { -webkit-text-stroke-width: 2px; }
+@media (max-width: 1000px) {
+  .hero-title, .hero-title .red, .years-title, .years-oem,
+  .lang-title, .tour .tour-title, .intro-title, .why .section-title { -webkit-text-stroke-width: 1.6px; }
+}
+.hero-title, .hero-title .red, .years-title, .years-oem, .years-pm,
+.lang-title, .tour .tour-title, .intro-title, .why .section-title { text-shadow: 0 2px 8px rgba(0, 40, 80, .18); }
+.years-plus { --rim: max(.8px, calc(1.5 * var(--u, 1px))); }
+@media (max-width: 1000px) { .years-plus { --rim: .8px; } }
+
+/* ===== "20+ NĂM KINH NGHIỆM": one rim for the whole title. The "+" is drawn from background bars, so it could only get a
+   drop-shadow rim while "20" and the label got a text stroke — the two never matched (the stroke anti-aliases thinner and
+   pinker). Now the title box carries the same four hard white drop-shadows for every glyph, the "+" included, then the
+   soft headline shadow; the text stroke and the "+"'s own filter are switched off. ===== */
+.years-title {
+  --rim: max(.7px, calc(1.25 * var(--u, 1px)));
+  -webkit-text-stroke-width: 0; text-shadow: none;
+  filter: drop-shadow(var(--rim) 0 0 #fff) drop-shadow(calc(-1 * var(--rim)) 0 0 #fff)
+          drop-shadow(0 var(--rim) 0 #fff) drop-shadow(0 calc(-1 * var(--rim)) 0 #fff)
+          drop-shadow(0 2px 6px rgba(0, 40, 80, .18));
+}
+@media (max-width: 1000px) { .years-title { --rim: .7px; } }
+.years-plus { filter: none; }
+
+/* "SẢN XUẤT NHỰA": plain navy text, no rim and no soft shadow */
+.years-pm { text-shadow: none; }
+
+/* ===== Language flags: crisp vector flags (flag-icons, MIT) instead of the blurry 100px crops. A faint inner ring keeps
+   white flags (Japan, Korea, Israel) defined, and a soft top-left sheen gives them a finished, button-like feel. The overlay
+   sits on the button (the clipped image can't carry it) and follows the image's hover/selected scale. ===== */
+.flag::after {
+  content: ""; position: absolute; left: 50%; top: 7.5px; width: 49px; height: 49px; margin-left: -24.5px; border-radius: 50%; /* = the image clip circle: r 24.5 at (25, 26) under 6px padding */
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 46%),
+              radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 62%, rgba(0, 20, 50, .14) 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 25, 60, .14);
+  pointer-events: none; transition: transform .2s ease;
+}
+.flag:hover::after { transform: scale(1.06); }
+.flag[aria-pressed="true"]::after { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .flag::after { transition: none; } }
+
+
+/* ===== Company introduction paragraph: white like the sub-lines, with the same layered navy shadow so it stays
+   legible on the cyan; regular weight 500 for a long paragraph ===== */
+.intro-text p {
+  color: #fff; font-weight: 500;
+  text-shadow: 0 1px 1px rgba(4, 32, 74, .5), 0 0 4px rgba(4, 38, 88, .35), 0 2px 12px rgba(4, 38, 88, .25);
+}
+
+/* ===== Sub-lines under the headlines: brand navy, medium weight, no shadow (navy reads 4.5:1+ on the sky blue,
+   white only reached ~2:1) ===== */
+.hero-sub, .lang-sub, .tour .tour-sub, .why-sub { color: var(--navy); font-weight: 500; letter-spacing: normal; text-shadow: none; }
+
+/* ===== "20+ NĂM KINH NGHIỆM": exactly the "ĐẾN SẢN XUẤT HÀNG LOẠT" outline — a white text stroke drawn behind the fill
+   (smooth rounded rim, same width) and the same soft shadow. Replaces the four-drop-shadow rim, whose square offsets
+   left stair-stepped corners on the curves. The "+" is two background bars, so it gets its rim from two white bars
+   under the red ones, widened by the same half-stroke on every side (padding pulled back with a negative margin). ===== */
+.years-title {
+  filter: none;
+  -webkit-text-stroke: max(1.6px, calc(3 * var(--u, 1px))) #fff; paint-order: stroke fill;
+  text-shadow: 0 2px 8px rgba(0, 40, 80, .18);
+}
+.years-plus {
+  --rim: max(.8px, calc(1.5 * var(--u, 1px)));   /* half the text stroke = the part that shows outside the letters */
+  --bar: calc(8 * var(--u));
+  box-sizing: content-box; padding: var(--rim); margin: calc(-1 * var(--rim));
+  background:
+    linear-gradient(var(--red-head), var(--red-head)) center / var(--bar) 100% no-repeat content-box,
+    linear-gradient(var(--red-head), var(--red-head)) center / 100% var(--bar) no-repeat content-box,
+    linear-gradient(#fff, #fff) center / calc(var(--bar) + 2 * var(--rim)) 100% no-repeat padding-box,
+    linear-gradient(#fff, #fff) center / 100% calc(var(--bar) + 2 * var(--rim)) no-repeat padding-box;
+  filter: drop-shadow(0 2px 8px rgba(0, 40, 80, .18));
+}
+@media (max-width: 1000px) {
+  .years-title { -webkit-text-stroke-width: 1.6px; }
+  .years-plus { --rim: .8px; --bar: 6px; margin: calc(4px - var(--rim)) calc(-1 * var(--rim)) 0 calc(-12px - var(--rim)); }
+}
+
+/* ===== Company introduction paragraph: pure white, no shadow, with a hairline navy outline. The stroke sits behind the
+   fill (paint-order), so only half of it shows outside the letters: 1.2px stroke = a 0.6px navy edge ===== */
+.intro-text p {
+  color: #fff; text-shadow: none;
+  -webkit-text-stroke: 1.2px var(--navy); paint-order: stroke fill;
+}
+
+/* ===== Company introduction paragraph: brand navy with a hairline soft-white outline (1.2px stroke behind the fill =
+   ~0.6px of white edge), no shadow ===== */
+.intro-text p {
+  color: var(--navy); text-shadow: none;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, .9); paint-order: stroke fill;
+}
+
+/* ===== Company introduction paragraph: plain pure white — no outline, no shadow ===== */
+.intro-text p { color: #fff; text-shadow: none; -webkit-text-stroke: 0; }
+
+/* ===== Company introduction paragraph: pure white with a whisper-thin, soft navy edge — 1px stroke behind the fill
+   (~0.5px shows outside the letters) in navy at 60% so it reads as a gentle edge, not an outline ===== */
+.intro-text p { -webkit-text-stroke: 1px rgba(18, 61, 115, .6); paint-order: stroke fill; }
+
+/* ===== "+" of "20+": one vector cross (SVG) instead of four stacked background bars. The bars were each centred and
+   snapped to the pixel grid on their own, so the white rim came out 1px on one side and 2px on another. The SVG
+   strokes the whole outline at once (white stroke behind the red fill, mitred corners), so the rim is even all round
+   and anti-aliases like the text stroke. viewBox = the design box (32.5 × 34 units, 8-unit bars) plus the rim. ===== */
+.years-plus {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.5 -1.5 35.5 37' preserveAspectRatio='none'%3E%3Cpath d='M12.25 0H20.25V13H32.5V21H20.25V34H12.25V21H0V13H12.25Z' fill='%23e60000' stroke='%23fff' stroke-width='3' stroke-linejoin='miter' paint-order='stroke fill'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat padding-box;
+  --rim: calc(1.5 * var(--u, 1px));
+}
+@media (max-width: 1000px) {   /* phones: 22px cross, 6px bars, 0.8px rim (= half the 1.6px text stroke) */
+  .years-plus {
+    --rim: .8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.8 -0.8 23.6 23.6' preserveAspectRatio='none'%3E%3Cpath d='M8 0H14V8H22V14H14V22H8V14H0V8H8Z' fill='%23e60000' stroke='%23fff' stroke-width='1.6' stroke-linejoin='miter' paint-order='stroke fill'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat padding-box;
+  }
+}
+
+/* ===== Machinery & Capability: the "Why choose us" background (why-bg.webp — blue facets fading to white at the bottom).
+   Kept at its own shape instead of stretched: pinned to the top, at least 1500px wide (so it is ~675px tall and always
+   covers the title, figures and tabs, also on phones), and its white bottom runs into the white behind the photos. ===== */
+.cap { background: #fff url("../img/why-bg.webp") center top / max(100%, 1500px) auto no-repeat; }
+/* On that blue the plain navy title went dull and the grey subtitle hard to read: same text treatment as "Why choose us" —
+   white title with the thin navy outline + soft shadow, brand-navy subtitle */
+.cap .section-title {
+  color: #fff; -webkit-text-stroke: 2px var(--navy); paint-order: stroke fill;
+  text-shadow: 0 2px 8px rgba(0, 40, 80, .18);
+}
+.cap-sub { color: var(--navy); font-weight: 500; }
+@media (max-width: 1000px) { .cap .section-title { -webkit-text-stroke-width: 1.6px; } }
+
+/* ===== Machinery tabs on the blue facet background: frosted-glass pills. Idle = a navy-tinted glass (darkens the blue
+   behind it so the white label reads, ~4.3:1) with a fine white hairline and white icons; the selected tab is the one solid
+   white pill — navy label, red icon — so it stands out at a glance. No hover border: idle pills just get a little brighter. ===== */
+.cap-tab {
+  border: 1px solid rgba(255, 255, 255, .55); background: rgba(8, 45, 100, .26); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.cap-tab svg { stroke: #fff; }
+.cap-tab:hover { border-color: rgba(255, 255, 255, .8); background: rgba(8, 45, 100, .36); }
+.cap-tab[aria-selected="true"], .cap-tab[aria-selected="true"]:hover {
+  border-color: #fff; background: #fff; color: var(--navy);
+  box-shadow: 0 6px 16px -8px rgba(4, 30, 70, .55);
+}
+.cap-tab[aria-selected="true"] svg { stroke: var(--red); }
+.cap-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ===== Machinery tabs: a plain text tab bar instead of a row of pills — no fills, borders or shadows, no icons.
+   Labels in the section's navy (same ink as the subtitle and the line below), the selected one bold with a short red
+   underline sitting on a white hairline that runs under the whole row. Reads as navigation, not as five buttons. ===== */
+.cap-tabs { gap: 30px; margin-top: 30px; padding: 0; border-bottom: 1px solid rgba(255, 255, 255, .55); }
+.cap-tab, .cap-tab:hover, .cap-tab[aria-selected="true"], .cap-tab[aria-selected="true"]:hover {
+  position: relative; height: auto; padding: 10px 2px 12px; gap: 0;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; transform: none;
+}
+.cap-tab { font: 600 15.5px/1.2 var(--f-body); color: rgba(18, 61, 115, .72); transition: color .2s ease; }
+.cap-tab svg { display: none; }
+.cap-tab::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 2px 2px 0 0;
+  background: var(--red); transform: scaleX(0); transition: transform .25s ease;
+}
+.cap-tab:hover { color: var(--navy); }
+.cap-tab[aria-selected="true"] { color: var(--navy); font-weight: 700; }
+.cap-tab[aria-selected="true"]::after { transform: scaleX(1); }
+.cap-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 1000px) {
+  .cap-tabs { gap: 22px; margin-top: 24px; padding: 0 16px; justify-content: flex-start; justify-content: safe center; } /* keep the 16px side inset; centred when the row fits (tablet), scrolls from the start when it doesn't */
+  .cap-tab, .cap-tab:hover, .cap-tab[aria-selected="true"] { height: auto; padding: 8px 0 10px; font-size: 14.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .cap-tab::after { transition: none; } }
+
+/* ===== Machinery tabs: white labels with the navy outline used on the section titles (stroke behind the fill, ~1px of
+   navy edge), no hairline under the row. Selected tab = bold + the short red underline; idle tabs a touch lighter. ===== */
+.cap-tabs { border-bottom: 0; }
+.cap-tab, .cap-tab:hover, .cap-tab[aria-selected="true"] {
+  color: #fff; -webkit-text-stroke: 2px var(--navy); paint-order: stroke fill;
+}
+.cap-tab:not([aria-selected="true"]) { opacity: .88; transition: opacity .2s ease; }
+.cap-tab:not([aria-selected="true"]):hover { opacity: 1; }
+.cap-tab::after { bottom: 0; }
+@media (max-width: 1000px) { .cap-tab, .cap-tab:hover, .cap-tab[aria-selected="true"] { -webkit-text-stroke-width: 1.6px; } }
+
+/* ===== Machinery tabs, cleaned up:
+   - the selected tab went navy-on-navy (a blurry blob) while hovered, because the old pill rule
+     ".cap-tab[aria-selected=true]:hover { color: navy }" still won — every state is now pinned to white here;
+   - the 2px outline was too heavy for 15px labels (letters looked swollen): now a 1.2px stroke behind the fill,
+     i.e. a ~0.6px navy edge — crisp white with just enough definition on the blue;
+   - one weight for all tabs (no width jump when switching); the selected one is full white + the red underline,
+     idle ones slightly dimmed. ===== */
+.cap-tabs .cap-tab, .cap-tabs .cap-tab:hover,
+.cap-tabs .cap-tab[aria-selected="true"], .cap-tabs .cap-tab[aria-selected="true"]:hover {
+  color: #fff; font-weight: 600; -webkit-text-stroke: 1.2px var(--navy); paint-order: stroke fill; text-shadow: none;
+}
+.cap-tabs .cap-tab:not([aria-selected="true"]) { opacity: .8; }
+.cap-tabs .cap-tab:not([aria-selected="true"]):hover, .cap-tabs .cap-tab[aria-selected="true"] { opacity: 1; }
+.cap-tabs .cap-tab::after { height: 3px; border-radius: 3px; background: var(--red-head); }
+@media (max-width: 1000px) {
+  .cap-tabs .cap-tab, .cap-tabs .cap-tab:hover,
+  .cap-tabs .cap-tab[aria-selected="true"], .cap-tabs .cap-tab[aria-selected="true"]:hover { -webkit-text-stroke-width: 1px; }
+}
+
+/* ===== Line under the Machinery tabs ("Gia công CNC, EDM…", one per tab): white, with the same hairline navy edge as
+   the tab labels (1.2px stroke behind the fill ≈ 0.6px edge) so it stays crisp on the blue; red check badge unchanged ===== */
+.cap-desc { color: #fff; font-weight: 500; text-shadow: none; -webkit-text-stroke: 1.2px var(--navy); paint-order: stroke fill; }
+.cap-desc svg { -webkit-text-stroke: 0; }
+@media (max-width: 1000px) { .cap-desc { -webkit-text-stroke-width: 1px; } }
+
+/* ===== Red check badge in front of the Machinery tab line: a white rim around the red circle, like the white rims on
+   the red headline words (stroke on the r=10 circle of the 24-unit icon stays inside the viewBox) ===== */
+.cap-desc svg circle { fill: var(--red-head); stroke: #fff; stroke-width: 2; }
+
+/* ===== Machinery tabs: every label full bright white (no dimmed idle tabs) — the red underline alone marks the
+   selected one, and it now carries a white rim like the other red accents on the blue ===== */
+.cap-tabs .cap-tab:not([aria-selected="true"]), .cap-tabs .cap-tab:not([aria-selected="true"]):hover { opacity: 1; }
+.cap-tabs .cap-tab::after { bottom: 2px; box-shadow: 0 0 0 1.5px #fff; }
+/* lighter rim: .75px, half-transparent white */
+.cap-tabs .cap-tab::after { box-shadow: 0 0 0 .75px rgba(255, 255, 255, .5); }
+
+/* ===== Machinery tab description line ("Gia công CNC, EDM…"): standard navy, like the headline sub-lines — plain,
+   no outline, no shadow. The red check keeps its white rim. ===== */
+.cap-desc { color: var(--navy); font-weight: 500; -webkit-text-stroke: 0; text-shadow: none; }
+@media (max-width: 1000px) { .cap-desc { -webkit-text-stroke-width: 0; } }
+
+/* ===== Machinery tab description line: navy text with a thin white edge (stroke behind the fill, so only a hairline
+   shows outside the letters) ===== */
+.cap-desc { -webkit-text-stroke: 1.2px #fff; paint-order: stroke fill; }
+.cap-desc svg { -webkit-text-stroke: 0; }
+@media (max-width: 1000px) { .cap-desc { -webkit-text-stroke-width: 1px; } }
+
+/* ===== Machinery tab description line: true standard navy. The white edge moves from text-stroke (which browsers
+   without HTML paint-order draw ON TOP of the letters, washing the navy out to a pale blue) to a crisp 1px outline
+   built from offset shadows with no blur — always painted behind the letters, so the fill stays exact #123d73. ===== */
+.cap-desc {
+  color: var(--navy); -webkit-text-stroke: 0; paint-order: normal;
+  text-shadow: 1px 0 0 #fff, -1px 0 0 #fff, 0 1px 0 #fff, 0 -1px 0 #fff,
+               .7px .7px 0 #fff, -.7px .7px 0 #fff, .7px -.7px 0 #fff, -.7px -.7px 0 #fff;
+}
+@media (max-width: 1000px) { .cap-desc { -webkit-text-stroke-width: 0; } }
+
+/* ===== Machinery tabs as standard site buttons: compact 44px pills sized to their label (same shape as the header /
+   LEARN MORE buttons). Idle = white pill, navy text, soft shadow; selected = the site's navy gloss with white text.
+   No outlines on the label and no underline bar any more — the fill shows the selection. The description line
+   stays below the row. ===== */
+.cap-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; border: 0; }
+.cap-tabs .cap-tab, .cap-tabs .cap-tab:hover,
+.cap-tabs .cap-tab[aria-selected="true"], .cap-tabs .cap-tab[aria-selected="true"]:hover {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  height: 44px; padding: 0 22px; border: 0; border-radius: 999px; opacity: 1;
+  font: 600 15px/1 var(--f-body); white-space: nowrap;
+  -webkit-text-stroke: 0; text-shadow: none; paint-order: normal;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.cap-tabs .cap-tab, .cap-tabs .cap-tab:hover {
+  background: #fff; color: var(--navy);
+  box-shadow: 0 6px 14px -8px rgba(6, 40, 90, .45);
+}
+.cap-tabs .cap-tab[aria-selected="true"], .cap-tabs .cap-tab[aria-selected="true"]:hover {
+  background: var(--navy-gloss); color: #fff; box-shadow: var(--navy-gloss-shadow);
+}
+@media (hover: hover) {
+  .cap-tabs .cap-tab:not([aria-selected="true"]):hover { transform: translateY(-1px); background: #eef7fd; box-shadow: 0 10px 18px -10px rgba(6, 40, 90, .55); }
+}
+.cap-tabs .cap-tab:active { transform: scale(.98); }
+.cap-tabs .cap-tab svg, .cap-tabs .cap-tab::after { display: none; }
+.cap-tabs .cap-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 1000px) {   /* one swipeable row, buttons keep their size */
+  .cap-tabs { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; margin: 0 -16px; padding: 4px 16px 10px; scrollbar-width: none; }
+  .cap-tabs::-webkit-scrollbar { display: none; }
+  .cap-tabs .cap-tab, .cap-tabs .cap-tab:hover,
+  .cap-tabs .cap-tab[aria-selected="true"], .cap-tabs .cap-tab[aria-selected="true"]:hover { flex: none; height: 42px; padding: 0 18px; font-size: 14.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .cap-tabs .cap-tab { transition: none; } }
+
+/* ===== Machinery description line: lighter white edge — half-pixel offsets, slightly translucent ===== */
+.cap-desc {
+  text-shadow: .6px 0 0 rgba(255,255,255,.8), -.6px 0 0 rgba(255,255,255,.8), 0 .6px 0 rgba(255,255,255,.8), 0 -.6px 0 rgba(255,255,255,.8),
+               .4px .4px 0 rgba(255,255,255,.8), -.4px .4px 0 rgba(255,255,255,.8), .4px -.4px 0 rgba(255,255,255,.8), -.4px -.4px 0 rgba(255,255,255,.8);
+}
+
+/* ===== Selected Machinery button: a thin white rim around the navy gloss pill ===== */
+.cap-tabs .cap-tab[aria-selected="true"], .cap-tabs .cap-tab[aria-selected="true"]:hover {
+  box-shadow: 0 0 0 1.5px #fff, inset 0 1.5px 0 rgba(255, 255, 255, .3), 0 6px 14px -5px rgba(6, 40, 90, .55);
+}
+
+/* ===== Machinery description line: plain standard navy, exactly like the headline sub-lines (no white edge, which
+   lightened the letters) ===== */
+.cap-desc { color: var(--navy); font-weight: 500; text-shadow: none; -webkit-text-stroke: 0; }
