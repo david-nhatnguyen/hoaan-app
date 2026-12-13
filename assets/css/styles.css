@@ -4237,3 +4237,5 @@ section.why { border-radius: 0 0 14px 14px; overflow: hidden; }
   .tour-badge { display: inline-block; visibility: hidden; }
   .tour-item[aria-pressed="true"] .tour-badge { visibility: visible; }
 }
+/* partners: hovering one logo no longer dims the others */
+.partners:has(li:hover) li:not(:hover) img { filter: none; opacity: 1; }
