@@ -1,0 +1,157 @@
+[
+ {"sample": true, "slug": "chon-hat-nhua-pp-hdpe-abs", "date": "2026-12-08", "news_category": "knowledge",
+  "title": {"vi": "PP, HDPE hay ABS: chọn hạt nhựa nào cho sản phẩm ép phun?", "en": "PP, HDPE or ABS: which resin suits your injection-molded part?"},
+  "lead": {"vi": "Mỗi loại nhựa có độ cứng, độ bền va đập và khả năng chịu nhiệt khác nhau. Chọn đúng vật liệu ngay từ đầu giúp sản phẩm bền hơn và giá thành hợp lý hơn.", "en": "Each resin has its own stiffness, impact strength and heat resistance. Choosing the right one at the start makes a part last longer and cost less."},
+  "sections": [
+   {"heading": {"vi": "Ba loại nhựa phổ biến nhất", "en": "The three most common resins"},
+    "bullets": [{"vi": "PP: nhẹ, dẻo, chịu hóa chất tốt – hợp với thùng, khay, đồ gia dụng", "en": "PP: light, flexible and chemical-resistant – ideal for crates, trays and household goods"},
+                {"vi": "HDPE: dai, chịu va đập và nhiệt độ thấp – hợp với xô, can, thùng sơn", "en": "HDPE: tough, impact- and cold-resistant – ideal for pails, jerrycans and paint buckets"},
+                {"vi": "ABS: cứng, bề mặt đẹp, dễ sơn và in – hợp với vỏ thiết bị, linh kiện điện tử", "en": "ABS: rigid with a fine surface, easy to paint and print – ideal for housings and electronics parts"}]},
+   {"heading": {"vi": "Nên bắt đầu từ đâu?", "en": "Where to start"},
+    "paragraphs": [{"vi": "Hãy mô tả môi trường sử dụng, tải trọng và yêu cầu bề mặt của sản phẩm. Kỹ sư Hòa An sẽ đề xuất loại nhựa và mác nhựa phù hợp trước khi làm khuôn.", "en": "Describe where the part will be used, the loads it carries and the surface you need. Hoa An engineers will propose a resin family and grade before the mold is made."}]}],
+  "images": [{"src": "/assets/img/site/hat-nhua-pp-bj300z-21-thumb-2c1814-t.jpg", "alt": {"vi": "Hạt nhựa PP nguyên sinh", "en": "Virgin PP resin pellets"}}]},
+
+ {"sample": true, "slug": "chi-so-chay-mfi-la-gi", "date": "2026-11-20", "news_category": "knowledge",
+  "title": {"vi": "Chỉ số chảy (MFI) là gì và vì sao quan trọng khi ép phun?", "en": "What melt flow index (MFI) tells you before molding"},
+  "lead": {"vi": "MFI cho biết nhựa nóng chảy chảy dễ hay khó. Con số này ảnh hưởng trực tiếp đến khả năng điền đầy khuôn, chu kỳ ép và độ bền của sản phẩm.", "en": "MFI shows how easily a molten resin flows. It directly affects mold filling, cycle time and the strength of the finished part."},
+  "sections": [
+   {"heading": {"vi": "MFI cao hay thấp?", "en": "High or low MFI?"},
+    "bullets": [{"vi": "MFI cao: chảy tốt, hợp với sản phẩm thành mỏng, nhiều chi tiết", "en": "High MFI: flows easily, suits thin-walled and detailed parts"},
+                {"vi": "MFI thấp: dai và bền hơn, hợp với sản phẩm chịu lực", "en": "Low MFI: tougher and stronger, suits load-bearing parts"}]},
+   {"heading": {"vi": "Đọc MFI trên bảng thông số", "en": "Reading MFI on a datasheet"},
+    "paragraphs": [{"vi": "MFI được đo bằng gam nhựa chảy qua khuôn chuẩn trong 10 phút ở nhiệt độ và tải trọng quy định. Khi so sánh hai mác nhựa, cần chắc chắn chúng được đo cùng điều kiện.", "en": "MFI is the grams of resin that flow through a standard die in 10 minutes at a set temperature and load. When comparing two grades, make sure they were measured under the same conditions."}]}],
+  "images": [{"src": "/assets/img/site/hat-nhua-abs-gp22-11-thumb-95d695-t.jpg", "alt": {"vi": "Hạt nhựa ABS", "en": "ABS resin pellets"}}]},
+
+ {"sample": true, "slug": "chuan-bi-thong-tin-bao-gia-gia-cong", "date": "2026-11-02", "news_category": "knowledge",
+  "title": {"vi": "6 thông tin nên chuẩn bị trước khi yêu cầu báo giá gia công nhựa", "en": "Six things to prepare before asking for a molding quote"},
+  "lead": {"vi": "Thông tin càng đầy đủ, báo giá càng nhanh và chính xác. Đây là danh sách ngắn để gửi kèm yêu cầu của bạn.", "en": "The more complete your request, the faster and more accurate the quote. Here is a short checklist to send with it."},
+  "sections": [
+   {"heading": {"vi": "Danh sách cần gửi", "en": "What to send"},
+    "bullets": [{"vi": "Bản vẽ 2D hoặc file 3D (STEP, IGES)", "en": "2D drawings or 3D files (STEP, IGES)"},
+                {"vi": "Mẫu sản phẩm hoặc ảnh chụp nếu chưa có bản vẽ", "en": "A sample or photos if there is no drawing yet"},
+                {"vi": "Yêu cầu vật liệu và màu sắc", "en": "Material and colour requirements"},
+                {"vi": "Sản lượng dự kiến mỗi năm", "en": "Expected annual volume"},
+                {"vi": "Yêu cầu đóng gói và in logo", "en": "Packing and logo printing requirements"},
+                {"vi": "Thị trường đích và tiêu chuẩn cần đáp ứng", "en": "Target market and the standards to meet"}]}],
+  "images": [{"src": "/assets/img/cap-cnc-2.webp", "alt": {"vi": "Kỹ sư kiểm tra bản vẽ khuôn", "en": "Engineer checking mold drawings"}}]},
+
+ {"sample": true, "slug": "tuoi-tho-khuon-ep-nhua", "date": "2026-10-15", "news_category": "knowledge",
+  "title": {"vi": "Khuôn ép nhựa dùng được bao lâu? Thép khuôn và số chu kỳ", "en": "How long does an injection mold last?"},
+  "lead": {"vi": "Tuổi thọ khuôn phụ thuộc vào loại thép, vật liệu ép và cách bảo dưỡng. Hiểu điều này giúp bạn chọn khuôn phù hợp với sản lượng.", "en": "Mold life depends on the steel, the resin being molded and how the tool is maintained. Knowing this helps you match the mold to your volume."},
+  "sections": [
+   {"heading": {"vi": "Những yếu tố quyết định", "en": "What decides mold life"},
+    "bullets": [{"vi": "Loại thép và độ cứng sau nhiệt luyện", "en": "Steel type and hardness after heat treatment"},
+                {"vi": "Nhựa có độn sợi thủy tinh làm khuôn mòn nhanh hơn", "en": "Glass-filled resins wear a mold faster"},
+                {"vi": "Vệ sinh, bảo dưỡng định kỳ và kiểm tra hệ thống làm mát", "en": "Regular cleaning, maintenance and cooling checks"}]},
+   {"heading": {"vi": "Khuôn do Hòa An tự làm", "en": "Molds made in-house"},
+    "paragraphs": [{"vi": "Xưởng khuôn của Hòa An thiết kế, gia công CNC, EDM và bảo dưỡng khuôn ngay tại nhà máy, nên việc sửa chữa và cải tiến khuôn được xử lý nhanh.", "en": "Hoa An's mold shop designs, CNC-machines, EDMs and maintains molds on site, so repairs and improvements are handled quickly."}]}],
+  "images": [{"src": "/assets/img/cap-cnc-5.webp", "alt": {"vi": "Máy CNC gia công khuôn", "en": "CNC machining a mold"}}]},
+
+ {"sample": true, "slug": "hat-nhua-nguyen-sinh-va-tai-sinh", "date": "2026-09-24", "news_category": "knowledge",
+  "title": {"vi": "Hạt nhựa nguyên sinh và hạt nhựa tái sinh khác nhau thế nào?", "en": "Virgin vs recycled resin: what changes in the finished part"},
+  "lead": {"vi": "Nhựa tái sinh giúp giảm chi phí và rác thải, còn nhựa nguyên sinh cho chất lượng ổn định hơn. Lựa chọn tùy vào yêu cầu của từng sản phẩm.", "en": "Recycled resin lowers cost and waste, while virgin resin gives more consistent quality. The choice depends on what each part must do."},
+  "sections": [
+   {"heading": {"vi": "So sánh nhanh", "en": "A quick comparison"},
+    "bullets": [{"vi": "Nguyên sinh: màu sạch, cơ tính ổn định, có nguồn gốc rõ ràng", "en": "Virgin: clean colour, stable properties and clear origin"},
+                {"vi": "Tái sinh: giá tốt hơn nhưng màu và cơ tính dao động giữa các lô", "en": "Recycled: lower price, but colour and properties vary from lot to lot"},
+                {"vi": "Có thể phối trộn theo tỷ lệ để cân bằng chất lượng và chi phí", "en": "The two can be blended to balance quality and cost"}]}],
+  "images": [{"src": "/assets/img/site/z4831182473381-063e3f03950245fab9e84f2875ae541b-thumb-66e340-t.jpg", "alt": {"vi": "Bao hạt nhựa HDPE", "en": "Bags of HDPE resin"}}]},
+
+ {"sample": true, "slug": "dong-goi-xuat-khau-hang-nhua", "date": "2026-08-30", "news_category": "knowledge",
+  "title": {"vi": "Đóng gói xuất khẩu hàng nhựa: thùng carton, pallet và nhãn mác", "en": "Export packing for plastic goods: cartons, pallets and labels"},
+  "lead": {"vi": "Đóng gói tốt giúp hàng đến tay khách nguyên vẹn và tối ưu chi phí vận chuyển container.", "en": "Good packing gets goods to the customer intact and makes the most of every container."},
+  "sections": [
+   {"heading": {"vi": "Những điểm cần thống nhất", "en": "Points to agree on"},
+    "bullets": [{"vi": "Số lượng mỗi thùng và kích thước thùng carton", "en": "Units per carton and carton size"},
+                {"vi": "Quy cách xếp pallet và quấn màng", "en": "Pallet pattern and stretch wrapping"},
+                {"vi": "Nhãn mã vạch, nhãn xuất xứ và bao bì bán lẻ", "en": "Barcode labels, origin marks and retail packaging"}]}],
+  "images": [{"src": "/assets/img/cap-asm-5.webp", "alt": {"vi": "Kho thành phẩm chờ xuất khẩu", "en": "Finished goods waiting for export"}}]},
+
+ {"sample": true, "slug": "dao-tao-cong-nhan-van-hanh-may-ep", "date": "2026-12-12", "news_category": "internal",
+  "title": {"vi": "Đào tạo tại chỗ cho công nhân vận hành máy ép", "en": "On-the-job training for molding machine operators"},
+  "lead": {"vi": "Công nhân mới được kèm cặp trực tiếp trên dây chuyền, học vận hành máy, kiểm tra sản phẩm và an toàn lao động.", "en": "New operators are coached directly on the line, learning machine operation, product checks and workplace safety."},
+  "sections": [
+   {"heading": {"vi": "Nội dung đào tạo", "en": "What the training covers"},
+    "bullets": [{"vi": "Vận hành và theo dõi thông số máy ép", "en": "Operating and monitoring molding machines"},
+                {"vi": "Nhận biết lỗi sản phẩm thường gặp", "en": "Spotting common product defects"},
+                {"vi": "An toàn lao động và 5S tại vị trí làm việc", "en": "Workplace safety and 5S at each station"}]}],
+  "images": [{"src": "/assets/img/inside-training.jpg", "alt": {"vi": "Buổi đào tạo tại xưởng", "en": "Training session on the shop floor"}}]},
+
+ {"sample": true, "slug": "cuoc-thi-5s-tai-xuong", "date": "2026-10-28", "news_category": "internal",
+  "title": {"vi": "Cuộc thi 5S: giữ xưởng gọn gàng, sạch sẽ và an toàn", "en": "5S competition keeps every workshop sorted and safe"},
+  "lead": {"vi": "Các tổ thi đua sắp xếp, làm sạch và chuẩn hóa khu vực làm việc. Kết quả được đánh giá công khai tại cuộc họp công ty.", "en": "Teams compete to sort, clean and standardise their work areas. Results are reviewed openly at company meetings."},
+  "sections": [
+   {"heading": {"vi": "Vì sao 5S quan trọng", "en": "Why 5S matters"},
+    "paragraphs": [{"vi": "Xưởng gọn gàng giúp giảm thời gian tìm dụng cụ, hạn chế lỗi và tạo môi trường làm việc an toàn hơn cho mọi người.", "en": "An orderly workshop cuts time spent looking for tools, reduces mistakes and makes work safer for everyone."}]}],
+  "images": [{"src": "/assets/img/inside-5s.jpg", "alt": {"vi": "Khu vực xưởng đạt chuẩn 5S", "en": "A workshop area kept to 5S standard"}}]},
+
+ {"sample": true, "slug": "y-tuong-kaizen-tu-xuong-san-xuat", "date": "2026-09-10", "news_category": "internal",
+  "title": {"vi": "Ý tưởng Kaizen từ xưởng sản xuất được ghi nhận", "en": "Shop-floor Kaizen ideas recognised by the Board"},
+  "lead": {"vi": "Mỗi ý tưởng cải tiến nhỏ từ công nhân đều được Ban giám đốc xem xét và khen thưởng khi mang lại hiệu quả.", "en": "Every small improvement idea from the shop floor is reviewed by the Board of Directors and rewarded when it works."},
+  "sections": [
+   {"heading": {"vi": "Cải tiến mỗi ngày", "en": "Improving every day"},
+    "bullets": [{"vi": "Rút ngắn thời gian thay khuôn", "en": "Shorter mold change times"},
+                {"vi": "Giảm phế phẩm trên dây chuyền", "en": "Less scrap on the line"},
+                {"vi": "Sắp xếp lại luồng vật tư hợp lý hơn", "en": "A smarter flow of materials"}]}],
+  "images": [{"src": "/assets/img/inside-kaizen.jpg", "alt": {"vi": "Trao thưởng ý tưởng Kaizen", "en": "Kaizen idea award"}}]},
+
+ {"sample": true, "slug": "hop-kpi-hang-thang", "date": "2026-08-12", "news_category": "internal",
+  "title": {"vi": "Họp KPI hằng tháng: mọi tổ cùng nhìn vào số liệu", "en": "Monthly KPI reviews: every team looks at the numbers"},
+  "lead": {"vi": "Mỗi tháng, các tổ đánh giá chỉ tiêu KPI và nhân viên có thể đặt câu hỏi trực tiếp với Tổng Giám đốc.", "en": "Every month, teams review their KPIs and staff can raise questions directly with the CEO."},
+  "sections": [
+   {"heading": {"vi": "Minh bạch và cùng cải thiện", "en": "Open numbers, shared improvement"},
+    "paragraphs": [{"vi": "Số liệu sản lượng, chất lượng và giao hàng được chia sẻ công khai để các tổ cùng tìm nguyên nhân và cách cải thiện.", "en": "Output, quality and delivery figures are shared openly so teams can find causes and fixes together."}]}],
+  "images": [{"src": "/assets/img/inside-kpi.jpg", "alt": {"vi": "Cuộc họp KPI hằng tháng", "en": "Monthly KPI meeting"}}]},
+
+ {"sample": true, "slug": "doi-song-tap-the-hoa-an", "date": "2026-06-20", "news_category": "internal",
+  "title": {"vi": "Đời sống tập thể Hòa An: khen thưởng, du lịch và tất niên", "en": "Team life at Hoa An: awards, trips and the year-end party"},
+  "lead": {"vi": "Bên cạnh công việc, Hòa An duy trì các hoạt động gắn kết để mỗi người lao động coi công ty là ngôi nhà chung.", "en": "Beyond work, Hoa An keeps up team activities so every employee feels the company is a shared home."},
+  "sections": [
+   {"heading": {"vi": "Những hoạt động thường niên", "en": "Activities through the year"},
+    "bullets": [{"vi": "Khen thưởng cá nhân và tập thể xuất sắc", "en": "Awards for outstanding people and teams"},
+                {"vi": "Du lịch hè cho cán bộ công nhân viên", "en": "A summer trip for all staff"},
+                {"vi": "Tiệc tất niên và các hoạt động xã hội", "en": "The year-end party and community activities"}]}],
+  "images": [{"src": "/assets/img/people-03.jpg", "alt": {"vi": "Cán bộ công nhân viên Hòa An", "en": "Hoa An staff"}}]},
+
+ {"sample": true, "slug": "tham-quan-nha-may-hoa-an", "date": "2026-12-01", "news_category": "company",
+  "title": {"vi": "Tham quan nhà máy Hòa An: khách hàng được xem những gì?", "en": "Visiting the Hoa An factory: what buyers see on a tour"},
+  "lead": {"vi": "Một buổi tham quan giúp khách hàng đánh giá trực tiếp năng lực sản xuất, từ xưởng khuôn đến dây chuyền đóng gói.", "en": "A factory visit lets buyers judge our capability first-hand, from the mold shop to the packing lines."},
+  "sections": [
+   {"heading": {"vi": "Lộ trình tham quan", "en": "The tour route"},
+    "bullets": [{"vi": "Xưởng khuôn: CNC, EDM và cắt dây", "en": "Mold shop: CNC, EDM and wire-cut"},
+                {"vi": "Khu máy ép từ 90 đến 1.400 tấn", "en": "Molding hall with 90 to 1,400-ton machines"},
+                {"vi": "Dây chuyền lắp ráp, kiểm tra chất lượng và đóng gói", "en": "Assembly, quality-check and packing lines"}]},
+   {"heading": {"vi": "Đặt lịch", "en": "Book a visit"},
+    "paragraphs": [{"vi": "Tham quan nhà máy theo lịch hẹn tại KCN Khai Sơn, Bắc Ninh. Liên hệ đội ngũ kinh doanh để sắp xếp thời gian.", "en": "Factory visits are by appointment in Khai Son Industrial Park, Bac Ninh. Contact our sales team to arrange a time."}]}],
+  "images": [{"src": "/assets/img/cap-inj-4.webp", "alt": {"vi": "Toàn cảnh xưởng ép nhựa", "en": "Overview of the molding hall"}}]},
+
+ {"sample": true, "slug": "dong-ong-tuoi-vuon-oem", "date": "2026-11-12", "news_category": "company",
+  "title": {"vi": "Dòng ống tưới vườn OEM: ống dẹt, ống co giãn và vòi phun", "en": "Our OEM garden hose line: flat and expandable hoses, spray nozzles"},
+  "lead": {"vi": "Hòa An sản xuất ống tưới và vòi phun cho các chương trình bán lẻ tại Mỹ, Canada và Nhật Bản, theo màu, logo và bao bì của khách hàng.", "en": "Hoa An makes garden hoses and spray nozzles for retail programs in the USA, Canada and Japan, in each customer's colours, logo and packaging."},
+  "sections": [
+   {"heading": {"vi": "Các nhóm sản phẩm", "en": "Product groups"},
+    "bullets": [{"vi": "Ống tưới dẹt 25, 50 và 100 ft", "en": "Flat garden hoses in 25, 50 and 100 ft"},
+                {"vi": "Ống tưới co giãn chống nổ", "en": "Burst-proof expandable hoses"},
+                {"vi": "Vòi phun nhiều chế độ, nhiều màu", "en": "Multi-pattern spray nozzles in many colours"}]}],
+  "images": [{"src": "/assets/img/garden-card-1.webp", "alt": {"vi": "Ống tưới vườn OEM", "en": "OEM garden hoses"}}]},
+
+ {"sample": true, "slug": "robot-tu-dong-hoa-day-chuyen-ep", "date": "2026-10-05", "news_category": "company",
+  "title": {"vi": "Robot và tự động hóa trên dây chuyền ép phun", "en": "Robots and automation on our molding lines"},
+  "lead": {"vi": "110 robot hỗ trợ lấy sản phẩm, cắt đuôi keo và xếp hàng, giúp chu kỳ ổn định và chất lượng đồng đều.", "en": "110 robots take parts out, trim gates and stack products, keeping cycles steady and quality consistent."},
+  "sections": [
+   {"heading": {"vi": "Lợi ích cho khách hàng", "en": "What it means for customers"},
+    "bullets": [{"vi": "Chu kỳ ép ổn định, sản lượng dễ dự báo", "en": "Steady cycle times and predictable output"},
+                {"vi": "Giảm va chạm và trầy xước sản phẩm", "en": "Fewer knocks and scratches on parts"},
+                {"vi": "Chất lượng đồng đều giữa các ca", "en": "Consistent quality across shifts"}]}],
+  "images": [{"src": "/assets/img/cap-robot-2.webp", "alt": {"vi": "Robot gắp sản phẩm trên máy ép", "en": "Robot taking parts from a molding machine"}}]},
+
+ {"sample": true, "slug": "xuong-khuon-tu-thiet-ke-den-thu-t1", "date": "2026-09-01", "news_category": "company",
+  "title": {"vi": "Xưởng khuôn nội bộ: từ thiết kế đến lần thử khuôn đầu tiên", "en": "Inside our mold shop: from design to the first trial"},
+  "lead": {"vi": "Một bộ khuôn mới đi qua các bước thiết kế, gia công, lắp ráp và thử khuôn trước khi sản xuất hàng loạt.", "en": "A new mold goes through design, machining, assembly and trials before mass production begins."},
+  "sections": [
+   {"heading": {"vi": "Các bước chính", "en": "The main steps"},
+    "bullets": [{"vi": "Phân tích DFM và thiết kế khuôn 3D", "en": "DFM review and 3D mold design"},
+                {"vi": "Gia công CNC, EDM và cắt dây", "en": "CNC machining, EDM and wire-cut"},
+                {"vi": "Lắp ráp, thử khuôn và gửi mẫu cho khách duyệt", "en": "Assembly, trial runs and samples for customer approval"}]}],
+  "images": [{"src": "/assets/img/cap-cnc-3.webp", "alt": {"vi": "Gia công khuôn tại xưởng", "en": "Machining a mold in the shop"}}]}
+]

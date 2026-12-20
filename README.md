@@ -7,6 +7,7 @@ Plain HTML/CSS/JS — no build step, no dependencies.
 
 ```
 index.html            the whole page
+product.html          product detail page (product.html?id=<id>), rendered by assets/js/product.js
 assets/css/styles.css styles
 assets/js/main.js     banners, lightbox, search, language dropdown
 assets/js/i18n.js     16-language switcher (loads assets/i18n/<lang>.js on demand)
@@ -30,6 +31,17 @@ Then open http://localhost:8080 (add `?lang=vi`, `?lang=de`, … to preview a la
 1. Import this repository in Vercel.
 2. Framework preset: **Other**. Build command: *none*. Output directory: `./` (project root).
 3. Deploy. Every push to `main` redeploys.
+
+## Product cards and detail pages
+
+The product cards on the homepage, `assets/js/catalog.js` and the `product.html` shell are generated from the data in
+`tools/catalog.py` (resin specs come from `content/products-resin.json`). Edit the data there, then run:
+
+```bash
+python3 tools/catalog.py
+```
+
+Rerun it after changing the homepage header, nav bar or footer too, so `product.html` picks them up.
 
 ## Updating assets
 

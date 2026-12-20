@@ -165,7 +165,8 @@
     if (items.length > 1) items.forEach(function (it, n) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', 'Show image ' + (n + 1));
+      var dl = (window.HA_I18N || {})[document.documentElement.lang] || {};
+      b.setAttribute('aria-label', (dl['Show image'] || 'Show image') + ' ' + (n + 1));
       b.innerHTML = '<img src="' + (it.currentSrc || it.src) + '" alt="">';
       b.addEventListener('click', function () { show(n); });
       elThumbs.appendChild(b);
@@ -246,7 +247,8 @@
     var setProfile = function (open) {
       pPanel.hidden = !open;
       pToggle.setAttribute('aria-expanded', String(open));
-      pToggle.setAttribute('aria-label', open ? 'Hide company profile' : 'Show company profile');
+      var dp = (window.HA_I18N || {})[document.documentElement.lang] || {}, kp = open ? 'Hide company profile' : 'Show company profile';
+      pToggle.setAttribute('aria-label', dp[kp] || kp);
     };
     pToggle.addEventListener('click', function () { setProfile(pPanel.hidden); });
     // following a link inside the panel (certificates / contact) closes it
@@ -359,7 +361,7 @@
   var bar = document.querySelector('.navbar');
   if (!bar) return;
   var links = bar.querySelector('.nav-links');
-  var anchors = [].slice.call(bar.querySelectorAll('.nav-links a[href^="#"]'));
+  var anchors = [].slice.call(bar.querySelectorAll('.nav-links > li > a[href^="#"]')); // top-level only: panel links never light up
   var targets = anchors.map(function (a) {
     return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) };
   }).filter(function (t) { return t.el; });
@@ -416,7 +418,7 @@
 /* ---------------- Store search: suggestions over sections and products ---------------- */
 (function () {
   var form = document.querySelector('.search');
-  if (!form) return;
+  if (!form || window.HASearch) return;   // the site-wide search (search.js) runs this box now
   var input = form.querySelector('#q');
   var panel = form.querySelector('.search-panel');
   var list = form.querySelector('.search-list');
@@ -455,7 +457,7 @@
       if (en && en.toLowerCase() !== item.label.toLowerCase()) item.e = norm(en).t;
       out.push(item);
     }
-    document.querySelectorAll('.nav-links a[href^="#"]').forEach(function (a) {
+    document.querySelectorAll('.nav-sections a[href^="#"], .nav-links a[href^="#"]').forEach(function (a) {
       add({ type: 'section', label: clean(a), sub: '', el: document.getElementById(a.getAttribute('href').slice(1)) });
     });
     document.querySelectorAll('section.category').forEach(function (sec) {
@@ -465,11 +467,11 @@
       var sec = document.querySelector(pair[0]);
       if (sec) add({ type: 'section', label: clean(sec.querySelector(pair[1])), sub: '', el: sec });
     });
-    document.querySelectorAll('.p-card').forEach(function (card) {
+    document.querySelectorAll('.p-card, .tcard').forEach(function (card) {
       var sec = card.closest('section.category');
       add({
         type: 'product', label: clean(card.querySelector('h3')),
-        sub: sec ? clean(sec.querySelector('.cat-title')) : '', el: card, img: card.querySelector('.ph')
+        sub: sec ? clean(sec.querySelector('.cat-title')) : '', el: card, img: card.querySelector('.ph, .tcard-img')
       });
     });
     index = out;
@@ -695,23 +697,27 @@
     more: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
     org:  '<path d="M4 20.5V8l6-3.5V20.5M10 20.5V10l10 3.5v7"/><path d="M2.5 20.5h19M6.5 10h1M6.5 13.5h1M6.5 17h1M14 15h1.5M14 18h1.5"/>',
     cert: '<circle cx="12" cy="9.5" r="5.5"/><path d="m9 14.5-1.5 6 4.5-2.5 4.5 2.5-1.5-6"/><path d="m9.8 9.6 1.5 1.5 3-3"/>',
+    news: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 8.5h10M7 12h10M7 15.5h6"/>',
+    job:  '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/>',
     chev: '<path d="m9.5 6 6 6-6 6"/>',
     x:    '<path d="M6 6l12 12M18 6 6 18"/>'
   };
   function svg(k, cls) { return '<svg class="' + (cls || 'mt-ic') + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + '</svg>'; }
-  function navText(id) { var a = nav.querySelector('.nav-links a[href="#' + id + '"]'); return a ? a.textContent.trim() : id; }
+  // inner pages (product.html) set <body data-home="index.html">: tabs then link back to the homepage sections
+  var HOME = D.body.getAttribute('data-home') || '';
+  function navText(id) { var a = nav.querySelector('.nav-sections a[href="' + HOME + '#' + id + '"]') || nav.querySelector('.nav-links a[href="' + HOME + '#' + id + '"]'); return a ? a.textContent.trim() : id; }
   function lang() { return (select && select.value) || D.documentElement.lang || 'en'; }
   function w(k) { return WORDS[k][lang()] || WORDS[k].en; }
 
   // tab -> page section(s) it lights up for (page order: hero, products, company, ..., mold shop, certificates, ..., contact)
   var TABS = [
-    { key: 'top', icon: 'home', href: '#top', ids: ['top'] },
-    { key: 'main-products', icon: 'box', href: '#main-products', ids: ['main-products'] },
-    { key: 'company', icon: 'org', href: '#company', ids: ['company'] },
-    { key: 'certificates', icon: 'cert', href: '#certificates', ids: ['certificates'] },
-    { key: 'more', icon: 'more', ids: ['mold-shop', 'contact'] }
+    { key: 'top', icon: 'home', href: HOME + '#top', ids: ['top'] },
+    { key: 'main-products', icon: 'box', href: HOME + '#main-products', ids: ['main-products'] },
+    { key: 'company', icon: 'org', href: HOME + '#company', ids: ['company'] },
+    { key: 'certificates', icon: 'cert', href: HOME + '#certificates', ids: ['certificates'] },
+    { key: 'more', icon: 'more', ids: ['mold-shop', 'news', 'careers', 'contact'] }
   ];
-  var SHEET_LINKS = [{ id: 'mold-shop', icon: 'mold' }, { id: 'contact', icon: 'mail' }];
+  var SHEET_LINKS = [{ id: 'mold-shop', icon: 'mold' }, { id: 'news', icon: 'news' }, { id: 'careers', icon: 'job' }, { id: 'contact', icon: 'mail' }];
 
   var bar = D.createElement('nav');
   bar.className = 'mtab'; bar.setAttribute('data-no-i18n', ''); bar.setAttribute('aria-label', 'Menu');
@@ -729,13 +735,17 @@
       '<div class="msheet-grab" aria-hidden="true"></div>' +
       '<div class="msheet-head"><h2 class="msheet-title" id="msheet-title"></h2><button class="msheet-x" type="button" data-close>' + svg('x') + '</button></div>' +
       '<ul class="msheet-list">' + SHEET_LINKS.map(function (l) {
-        return '<li><a href="#' + l.id + '" data-close>' + '<span class="msheet-ic">' + svg(l.icon) + '</span><span class="msheet-t" data-id="' + l.id + '"></span>' + svg('chev', 'msheet-chev') + '</a></li>';
+        return '<li><a href="' + HOME + '#' + l.id + '" data-close>' + '<span class="msheet-ic">' + svg(l.icon) + '</span><span class="msheet-t" data-id="' + l.id + '"></span>' + svg('chev', 'msheet-chev') + '</a></li>';
       }).join('') + '</ul>' +
       '<div class="msheet-cta"></div>' +
       '<h3 class="msheet-sub"></h3>' +
       '<ul class="msheet-langs" role="listbox"></ul>' +
     '</div>';
   D.body.appendChild(bar); D.body.appendChild(sheet);
+  // real height of the tab bar (labels can wrap to 2 lines in long languages): bars and buttons that sit above it read --mtab-h
+  (function () { var R = document.documentElement; function h() { var v = bar.offsetHeight; if (v) R.style.setProperty('--mtab-h', v + 'px'); }
+    h(); window.addEventListener('resize', h); document.addEventListener('ha:langchange', h);
+    if ('ResizeObserver' in window) new ResizeObserver(h).observe(bar); if (document.fonts && document.fonts.ready) document.fonts.ready.then(h); })();
 
   var panel = sheet.querySelector('.msheet-panel'), moreBtn = bar.querySelector('[data-k="more"]');
   var langList = sheet.querySelector('.msheet-langs'), cta = sheet.querySelector('.msheet-cta');
@@ -839,7 +849,7 @@
   window.addEventListener('scroll', function () { if (locked) { clearTimeout(settleT); settleT = setTimeout(unlock, 140); } }, { passive: true });
   ['touchstart', 'wheel'].forEach(function (ev) { window.addEventListener(ev, function (e) { if (locked && !bar.contains(e.target)) unlock(); }, { passive: true }); });
   [].forEach.call(bar.querySelectorAll('a.mtab-i'), function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); go(a.getAttribute('href').slice(1)); });
+    a.addEventListener('click', function (e) { if (HOME) return; e.preventDefault(); go(a.getAttribute('href').slice(1)); });
   });
 
   /* active tab: cached section offsets + scrollY only (no layout reads while scrolling); DOM writes only on change */
@@ -1003,4 +1013,132 @@
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { preload(0); io.disconnect(); } }, { rootMargin: '600px 0px' });
     io.observe(g);
   } else preload(0);
+})();
+
+/* ---------------- Links to the inner pages (<a data-page>) follow the chosen language (routes from tools/build.py) ---------------- */
+(function () {
+  var R = window.HA_ROUTES;
+  if (!R) return;
+  function apply() {
+    var l = document.documentElement.lang || 'en';
+    [].forEach.call(document.querySelectorAll('a[data-page]'), function (a) {
+      var r = R[a.getAttribute('data-page')];
+      if (r) a.setAttribute('href', (r[l] || r.en) + (a.getAttribute('data-q') || ''));   // data-q: a ?f= filter for list pages
+    });
+  }
+  document.addEventListener('ha:langchange', apply);
+  apply();
+})();
+
+/* ---------------- Section mini bar (scroll-spy): shows where you are, click/tap jumps to a section ---------------- */
+(function () {
+  var D = document, W = window, nav = D.querySelector('.spy');
+  if (!nav) return;
+  var list = nav.querySelector('.spy-list');
+  var links = [].slice.call(nav.querySelectorAll('.spy-a'));
+  var targets = links.map(function (a) { return D.getElementById(a.getAttribute('href').slice(1)); });
+  var calm = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = W.matchMedia ? W.matchMedia('(max-width: 1000px)') : { matches: false };
+  var bar = D.querySelector('.navbar--home') || D.querySelector('.navbar');
+  var now = D.createElement('span');
+  now.className = 'spy-now'; now.setAttribute('aria-hidden', 'true');
+  nav.appendChild(now);
+
+  var cur = -1, shown = false, tick = false, lockUntil = 0, peekT = 0, lastY = W.scrollY, pending = -1, fixes = 0;
+
+  function barBottom() {                       // bottom edge of the sticky menu bar while it is stuck (0 when hidden / not stuck)
+    if (!bar || !bar.offsetHeight) return 0;
+    var r = bar.getBoundingClientRect();
+    return r.top <= 1 ? Math.max(0, r.bottom) : 0;
+  }
+  function head() { return barBottom() + (small.matches && shown ? list.offsetHeight : 0); }
+
+  function setActive(i) {
+    if (i === cur) return;
+    if (cur >= 0) { links[cur].classList.remove('is-on'); links[cur].removeAttribute('aria-current'); }
+    cur = i;
+    var a = links[i];
+    a.classList.add('is-on'); a.setAttribute('aria-current', 'true');
+    now.textContent = a.querySelector('.spy-t').textContent;
+    now.style.setProperty('--now-y', (a.offsetTop + a.offsetHeight / 2 + list.offsetTop) + 'px');
+    if (small.matches) {                        // keep the current chip centred in the strip (scrolls only the strip, never the page)
+      var lr = list.getBoundingClientRect(), ar = a.getBoundingClientRect();
+      var dx = (ar.left + ar.width / 2) - (lr.left + lr.width / 2);
+      if (Math.abs(dx) > 2) list.scrollBy({ left: dx, behavior: calm ? 'auto' : 'smooth' });
+    }
+  }
+
+  function peek() {
+    if (small.matches) return;
+    nav.classList.add('is-peek');
+    clearTimeout(peekT);
+    peekT = setTimeout(function () { nav.classList.remove('is-peek'); }, 1300);
+  }
+
+  function update() {
+    tick = false;
+    var y = W.scrollY, vh = W.innerHeight;
+    var on = y > vh * 0.6;
+    if (on !== shown) { shown = on; nav.classList.toggle('is-shown', on); if (!on) nav.classList.remove('is-peek'); }
+    if (small.matches) nav.style.setProperty('--spy-top', barBottom() + 'px');
+    if (Date.now() < lockUntil) return;
+    var line = head() + Math.min(vh * 0.32, 260), idx = 0;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i] && targets[i].getBoundingClientRect().top <= line) idx = i;
+    }
+    if (y + vh >= D.documentElement.scrollHeight - 4) idx = targets.length - 1;   // bottom of the page = last item
+    var was = cur;
+    setActive(idx);
+    if (shown && (Math.abs(y - lastY) > 2 || was !== cur)) peek();
+    lastY = y;
+  }
+
+  function dest(i) {                          // page offset that puts section i just under the sticky bar (+ strip on phones)
+    var t = targets[i];
+    if (i === 0) return 0;
+    var y = t.getBoundingClientRect().top + W.scrollY - (barBottom() || (bar && !small.matches ? bar.offsetHeight : 0)) - (small.matches ? list.offsetHeight + 6 : 10);
+    return Math.max(0, Math.min(y, D.documentElement.scrollHeight - W.innerHeight));
+  }
+  // click = quick hop: when the section is far, jump straight to just short of it, then a short eased glide (own rAF tween:
+  // the browser's smooth scroll got cancelled right after the jump). Images loading on the way can move the section,
+  // so it re-aims up to twice before handing back to the spy. Wheel/touch/keys stop it at once.
+  var anim = 0, gliding = false;
+  function jump(y) { W.scrollTo({ top: y, behavior: 'instant' }); }
+  function finish() { cancelAnimationFrame(anim); gliding = false; pending = -1; lockUntil = 0; requestAnimationFrame(update); }
+  function glide(i) {
+    var y0 = W.scrollY, to = dest(i), hop = Math.min(W.innerHeight * 0.3, 240);
+    if (calm) { jump(to); finish(); return; }
+    if (Math.abs(to - y0) > hop * 1.5) { y0 = to - (to > y0 ? hop : -hop); jump(y0); to = dest(i); }   // bar may change after the jump
+    var d = to - y0, dur = Math.min(420, 200 + Math.abs(d) * 0.8), t0 = 0;
+    gliding = true;
+    anim = requestAnimationFrame(function step(now) {
+      if (!t0) t0 = now;
+      var p = Math.min(1, (now - t0) / dur);
+      jump(y0 + d * (1 - Math.pow(1 - p, 3)));                            // ease-out cubic
+      if (p < 1) { anim = requestAnimationFrame(step); return; }
+      if (fixes < 2 && Math.abs(dest(i) - W.scrollY) > 4) { fixes++; glide(i); } else finish();
+    });
+  }
+  function go(i) {
+    cancelAnimationFrame(anim);
+    setActive(i);
+    lockUntil = Date.now() + 5000;                 // released by finish()
+    pending = i; fixes = 0;
+    glide(i);
+  }
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function (e) {
+      if (!targets[i]) return;
+      e.preventDefault();
+      go(i);
+    });
+  });
+  function takeOver() { if (gliding) finish(); }   // the user grabbed the page: stop right there
+  W.addEventListener('wheel', takeOver, { passive: true });
+  W.addEventListener('touchstart', takeOver, { passive: true });
+  W.addEventListener('keydown', function (e) { if (/^(Arrow|Page|Home|End| )/.test(e.key)) takeOver(); });
+  W.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+  W.addEventListener('resize', function () { var i = cur; cur = -1; if (i >= 0) setActive(i); update(); });
+  D.addEventListener('ha:langchange', function () { if (cur >= 0) { var i = cur; cur = -1; setActive(i); } });
+  update();
 })();

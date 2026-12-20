@@ -10,3 +10,6 @@ compare-*.png
 
 # Vercel
 .vercel
+
+# Client source material (raw photos, design files) - not part of the site
+documents/

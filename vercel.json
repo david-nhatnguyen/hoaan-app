@@ -5,18 +5,486 @@
   "headers": [
     {
       "source": "/assets/(img|video|fonts)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     },
     {
       "source": "/assets/(css|js|i18n)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/abs-gp22.html",
+      "destination": "/san-pham/hat-nhua-nguyen-sinh/abs-gp22",
+      "permanent": true
+    },
+    {
+      "source": "/cau-hoi-thuong-gap.html",
+      "destination": "/ho-tro-khach-hang",
+      "permanent": true
+    },
+    {
+      "source": "/chinh-sach-khach-hang.html",
+      "destination": "/ho-tro-khach-hang",
+      "permanent": true
+    },
+    {
+      "source": "/dich-vu.html",
+      "destination": "/gia-cong-oem",
+      "permanent": true
+    },
+    {
+      "source": "/gia-cong-san-xuat-nhua.html",
+      "destination": "/gia-cong-oem/gia-cong-nhua",
+      "permanent": true
+    },
+    {
+      "source": "/gioi-thieu.html",
+      "destination": "/gioi-thieu",
+      "permanent": true
+    },
+    {
+      "source": "/hat-nhua-abs-gp22.html",
+      "destination": "/tin-tuc/hat-nhua-abs-gp22",
+      "permanent": true
+    },
+    {
+      "source": "/hat-nhua-nguyen-sinh.html",
+      "destination": "/san-pham/hat-nhua-nguyen-sinh",
+      "permanent": true
+    },
+    {
+      "source": "/hat-nhua-pp-bj300z.html",
+      "destination": "/tin-tuc/hat-nhua-pp-bj300z",
+      "permanent": true
+    },
+    {
+      "source": "/hdpe-m200056.html",
+      "destination": "/san-pham/hat-nhua-nguyen-sinh/hdpe-m200056",
+      "permanent": true
+    },
+    {
+      "source": "/ho-so-nang-luc.html",
+      "destination": "/gioi-thieu",
+      "permanent": true
+    },
+    {
+      "source": "/ho-tro-khach-hang.html",
+      "destination": "/ho-tro-khach-hang",
+      "permanent": true
+    },
+    {
+      "source": "/hoi-nghi-tong-ket-hoat-dong-san-xuat-kinh-doanh-6-thang-dau-nam-2025.html",
+      "destination": "/tin-tuc/hoi-nghi-tong-ket-hoat-dong-san-xuat-kinh-doanh-6-thang-dau-nam-2025",
+      "permanent": true
+    },
+    {
+      "source": "/khay-linh-kien.html",
+      "destination": "/san-pham/khay-linh-kien",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-a2.html",
+      "destination": "/san-pham/khay-linh-kien/khay-nhua-a2",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-a3.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac/khay-nhua-a3",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-a3-ct.html",
+      "destination": "/san-pham/khay-linh-kien/khay-nhua-a3-ct",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-a4.html",
+      "destination": "/san-pham/khay-linh-kien/khay-nhua-a4",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-a5.html",
+      "destination": "/san-pham/khay-linh-kien/khay-nhua-a5",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-a6.html",
+      "destination": "/san-pham/khay-linh-kien/khay-nhua-a6",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-a8.html",
+      "destination": "/san-pham/khay-linh-kien/khay-nhua-a8",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-a9.html",
+      "destination": "/san-pham/khay-linh-kien/khay-nhua-a9",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-b1.html",
+      "destination": "/san-pham/khay-linh-kien/khay-nhua-b1",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-b10.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac/khay-nhua-b10",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-b12.html",
+      "destination": "/san-pham/khay-linh-kien/khay-nhua-b12",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-dac-song-dac.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-rong-song-nhua.html",
+      "destination": "/san-pham/khay-nhua-rong-song-nhua",
+      "permanent": true
+    },
+    {
+      "source": "/khay-nhua-ym006.html",
+      "destination": "/san-pham/khay-linh-kien/khay-nhua-ym006",
+      "permanent": true
+    },
+    {
+      "source": "/khay-ro-dung-con-giong.html",
+      "destination": "/san-pham/khay-ro-dung-con-giong",
+      "permanent": true
+    },
+    {
+      "source": "/khuon-gach.html",
+      "destination": "/san-pham/khuon-gach",
+      "permanent": true
+    },
+    {
+      "source": "/lich-su-hinh-thanh.html",
+      "destination": "/gioi-thieu",
+      "permanent": true
+    },
+    {
+      "source": "/lien-he.html",
+      "destination": "/lien-he",
+      "permanent": true
+    },
+    {
+      "source": "/ly-do-chon-chung-toi.html",
+      "destination": "/ho-tro-khach-hang",
+      "permanent": true
+    },
+    {
+      "source": "/nhua-abs.html",
+      "destination": "/tin-tuc/kien-thuc-nhua",
+      "permanent": true
+    },
+    {
+      "source": "/nhua-cong-nghiep.html",
+      "destination": "/san-pham/nhua-cong-nghiep",
+      "permanent": true
+    },
+    {
+      "source": "/nhua-cong-nghiep-thiet-bi-chan-nuoi-xay-dung.html",
+      "destination": "/san-pham/nhua-cong-nghiep-thiet-bi-chan-nuoi-xay-dung",
+      "permanent": true
+    },
+    {
+      "source": "/nhua-hdpe.html",
+      "destination": "/tin-tuc/nhua-hdpe",
+      "permanent": true
+    },
+    {
+      "source": "/nhua-pp.html",
+      "destination": "/tin-tuc/kien-thuc-nhua",
+      "permanent": true
+    },
+    {
+      "source": "/pc-1003r.html",
+      "destination": "/san-pham/hat-nhua-nguyen-sinh/pc-1003r",
+      "permanent": true
+    },
+    {
+      "source": "/pc-1100u.html",
+      "destination": "/san-pham/hat-nhua-nguyen-sinh/pc-1100u",
+      "permanent": true
+    },
+    {
+      "source": "/phan-hoi-tu-khach-hang.html",
+      "destination": "/ho-tro-khach-hang",
+      "permanent": true
+    },
+    {
+      "source": "/pp-105g.html",
+      "destination": "/san-pham/hat-nhua-nguyen-sinh/pp-105g",
+      "permanent": true
+    },
+    {
+      "source": "/pp-640j.html",
+      "destination": "/san-pham/hat-nhua-nguyen-sinh/pp-640j",
+      "permanent": true
+    },
+    {
+      "source": "/pp-bj300z.html",
+      "destination": "/san-pham/hat-nhua-nguyen-sinh/pp-bj300z",
+      "permanent": true
+    },
+    {
+      "source": "/pp-k8009a.html",
+      "destination": "/san-pham/hat-nhua-nguyen-sinh/pp-k8009a",
+      "permanent": true
+    },
+    {
+      "source": "/pp-p700j.html",
+      "destination": "/san-pham/hat-nhua-nguyen-sinh/pp-p700j",
+      "permanent": true
+    },
+    {
+      "source": "/quy-dinh-thanh-toan.html",
+      "destination": "/ho-tro-khach-hang",
+      "permanent": true
+    },
+    {
+      "source": "/ro-dung-hoa-qua.html",
+      "destination": "/san-pham/ro-dung-hoa-qua",
+      "permanent": true
+    },
+    {
+      "source": "/san-nhua.html",
+      "destination": "/san-pham/san-nhua",
+      "permanent": true
+    },
+    {
+      "source": "/san-nuoi-heo.html",
+      "destination": "/san-pham/san-nhua/san-nuoi-heo",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham.html",
+      "destination": "/san-pham",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham-oem.html",
+      "destination": "/gia-cong-oem/oem-odm",
+      "permanent": true
+    },
+    {
+      "source": "/so-do-to-chuc.html",
+      "destination": "/gioi-thieu",
+      "permanent": true
+    },
+    {
+      "source": "/su-menh-tam-nhin.html",
+      "destination": "/gioi-thieu",
+      "permanent": true
+    },
+    {
+      "source": "/thiet-ke-che-tao-khuon-mau.html",
+      "destination": "/gia-cong-oem/thiet-ke-khuon-mau",
+      "permanent": true
+    },
+    {
+      "source": "/thong-diep-ceo.html",
+      "destination": "/gioi-thieu",
+      "permanent": true
+    },
+    {
+      "source": "/thong-tin-tuyen-dung.html",
+      "destination": "/tuyen-dung",
+      "permanent": true
+    },
+    {
+      "source": "/thung-dung-dau-20l.html",
+      "destination": "/san-pham/vo-xo-dau-nhot/thung-dung-dau-20l",
+      "permanent": true
+    },
+    {
+      "source": "/thung-dung-mo-20l.html",
+      "destination": "/san-pham/vo-xo-mo/thung-dung-mo-20l",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-b2.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac/thung-nhua-b2",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-b3-.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac/thung-nhua-b3",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-b4.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac/thung-nhua-b4",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-b7.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac/thung-nhua-b7",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-dac-5-banh-xe.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac/thung-nhua-dac-5-banh-xe",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-dac-b8.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac/thung-nhua-dac-b8",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-dac-b9.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac/thung-nhua-dac-b9",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-dac-ha001.html",
+      "destination": "/san-pham/khay-linh-kien/thung-nhua-dac-ha001",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-dac-hs026.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac/thung-nhua-dac-hs026",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-hs010.html",
+      "destination": "/san-pham/khay-nhua-rong-song-nhua/thung-nhua-hs010",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-hs012.html",
+      "destination": "/san-pham/khay-nhua-rong-song-nhua/thung-nhua-hs012",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-hs014.html",
+      "destination": "/san-pham/khay-nhua-rong-song-nhua/thung-nhua-hs014",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-hs019.html",
+      "destination": "/san-pham/khay-nhua-dac-song-dac/thung-nhua-hs019",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-rong-5-banh-xe.html",
+      "destination": "/san-pham/khay-nhua-rong-song-nhua/thung-nhua-rong-5-banh-xe",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-rong-hs005.html",
+      "destination": "/san-pham/khay-nhua-rong-song-nhua/thung-nhua-rong-hs005",
+      "permanent": true
+    },
+    {
+      "source": "/thung-nhua-ym003.html",
+      "destination": "/san-pham/khay-linh-kien/thung-nhua-ym003",
+      "permanent": true
+    },
+    {
+      "source": "/thung-son-10l.html",
+      "destination": "/san-pham/vo-thung-son/thung-son-10l",
+      "permanent": true
+    },
+    {
+      "source": "/thung-son-12l-.html",
+      "destination": "/san-pham/vo-thung-son/thung-son-12l",
+      "permanent": true
+    },
+    {
+      "source": "/thung-son-15l-jotun.html",
+      "destination": "/san-pham/vo-thung-son/thung-son-15l-jotun",
+      "permanent": true
+    },
+    {
+      "source": "/thung-son-1l.html",
+      "destination": "/san-pham/vo-thung-son/thung-son-1l",
+      "permanent": true
+    },
+    {
+      "source": "/thung-son-4l.html",
+      "destination": "/san-pham/vo-thung-son/thung-son-4l",
+      "permanent": true
+    },
+    {
+      "source": "/thung-son-5l.html",
+      "destination": "/san-pham/vo-thung-son/thung-son-5l",
+      "permanent": true
+    },
+    {
+      "source": "/tin-noi-bo.html",
+      "destination": "/tin-tuc/noi-bo",
+      "permanent": true
+    },
+    {
+      "source": "/tin-tuc.html",
+      "destination": "/tin-tuc",
+      "permanent": true
+    },
+    {
+      "source": "/vo-thung-son.html",
+      "destination": "/san-pham/vo-thung-son",
+      "permanent": true
+    },
+    {
+      "source": "/vo-thung-son-18l.html",
+      "destination": "/san-pham/vo-thung-son/vo-thung-son-18l",
+      "permanent": true
+    },
+    {
+      "source": "/vo-xo-dau-mo.html",
+      "destination": "/san-pham/vo-xo-dau-mo",
+      "permanent": true
+    },
+    {
+      "source": "/vo-xo-dau-nhot.html",
+      "destination": "/san-pham/vo-xo-dau-nhot",
+      "permanent": true
+    },
+    {
+      "source": "/vo-xo-mo.html",
+      "destination": "/san-pham/vo-xo-mo",
+      "permanent": true
+    },
+    {
+      "source": "/y-kien-dong-gop-.html",
+      "destination": "/ho-tro-khach-hang",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

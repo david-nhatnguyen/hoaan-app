@@ -4239,3 +4239,794 @@ section.why { border-radius: 0 0 14px 14px; overflow: hidden; }
 }
 /* partners: hovering one logo no longer dims the others */
 .partners:has(li:hover) li:not(:hover) img { filter: none; opacity: 1; }
+
+/* =====================================================================
+   Header v3 — centred letterhead (logo on top, big company name, tagline, supplier facts).
+   Credentials card (Audited / Verified) keeps hanging from the top-right; Request a Quote / Chat now sit
+   bottom-right on desktop, and drop under the facts on tablets and phones.
+   ===================================================================== */
+.site-header--center .header-inner {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  gap: 0; padding: 22px 0 22px; text-align: center;
+}
+.site-header--center .header-logo { width: 92px; margin: 0; justify-self: auto; }
+.site-header--center .header-info { display: flex; flex-direction: column; align-items: center; width: 100%; padding-top: 0; }
+.site-header--center .company-head { justify-content: center; gap: 12px; margin-top: 12px; }
+.site-header--center .company-name {
+  flex: 0 1 auto; font: 700 36px/1.1 var(--f-head); letter-spacing: .6px; color: var(--navy);
+  text-align: center; text-wrap: balance;
+}
+.site-header--center .profile-toggle { margin: 0; flex: none; }
+.site-header--center .company-tagline { margin-top: 8px; font: 700 17px/1.35 var(--f-body); color: #1b2533; letter-spacing: .1px; }
+.site-header--center .company-meta { justify-content: center; margin-top: 12px; }
+.site-header--center .company-profile {
+  left: 0; right: 0; top: auto; margin: 10px auto 0; text-align: start;
+  transform-origin: 50% 0;
+}
+@media (min-width: 1001px) {
+  .site-header--center .header-actions {
+    position: absolute; top: 0; right: 0; bottom: 22px; display: flex; flex-direction: column; justify-content: flex-end;
+    width: 210px; padding-top: 0; gap: 10px;
+  }
+  .site-header--center .sgs-tab { position: absolute; top: 0; right: 0; }
+  .site-header--center .header-actions :is(.btn-contact, .btn-chat) { height: 42px; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .site-header--center .company-name { font-size: 30px; max-width: 640px; }
+  .site-header--center .header-logo { width: 84px; }
+}
+/* tablets + phones: one centred column — logo, name, tagline, facts, credentials card, buttons, search */
+@media (max-width: 1000px) {
+  .site-header--center .header-inner { padding: 18px 0 18px; }
+  .site-header--center .header-logo { width: 72px; grid-row: auto; }
+  .site-header--center .header-info { display: flex; }
+  .site-header--center .company-head { width: 100%; margin-top: 10px; gap: 10px; }
+  .site-header--center .company-name { font-size: 24px; text-align: center; }
+  .site-header--center .profile-toggle { width: 40px; height: 40px; margin: 0; }
+  .site-header--center .company-tagline { margin-top: 6px; font-size: 15px; }
+  .site-header--center .company-meta { margin-top: 10px; padding-top: 0; border-top: 0; justify-content: center; gap: 6px 0; }
+  .site-header--center .company-meta > li + li::before { display: block; margin: 0 10px; }
+  .site-header--center .company-meta > li.meta-verified { flex: 0 0 auto; }
+  .site-header--center .company-profile { position: static; width: 100%; max-width: 560px; }
+  .site-header--center .header-actions {
+    display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px; width: 100%; max-width: 520px; margin-top: 14px; padding-top: 0;
+  }
+  .site-header--center .sgs-tab.sgs-tab--2 {
+    position: static; grid-column: 1 / -1; grid-row: 1; justify-self: stretch; margin: 0; order: 0;
+    flex-direction: row; align-items: center; justify-content: space-evenly; gap: 0; padding: 9px 12px; border-radius: 14px;
+    border: 1px solid rgba(18, 61, 115, .1);
+  }
+  .site-header--center .sgs-tab--2 .hd-mark { padding-bottom: 0; }
+  .site-header--center .sgs-tab--2 .sgs-mark { padding: 0; padding-inline-start: 16px; margin-inline-start: 16px; border-top: 0; border-inline-start: 1px solid rgba(18, 61, 115, .14); }
+  .site-header--center .header-actions .btn-contact,
+  .site-header--center .header-actions .btn-chat { grid-column: auto; grid-row: 2; margin: 0; height: 46px; }
+  .site-header--center .msearch { width: 100%; max-width: 520px; }
+}
+@media (max-width: 560px) {
+  .site-header--center .header-logo { width: 64px; }
+  .site-header--center .company-name { font-size: 20px; line-height: 1.18; }
+  .site-header--center .company-tagline { font-size: 13.5px; }
+  .site-header--center .company-meta { font-size: 13.5px; }
+  .site-header--center .company-meta > li.meta-verified { flex: 0 0 100%; justify-content: center; }
+  .site-header--center .company-meta > li:nth-child(2)::before { display: none; }
+}
+@media (max-width: 499px) {   /* narrow phones: the two credentials stack */
+  .site-header--center .sgs-tab.sgs-tab--2 { flex-direction: column; align-items: center; gap: 0; padding: 7px 14px; }
+  .site-header--center .sgs-tab--2 .hd-mark { padding-bottom: 6px; }
+  .site-header--center .sgs-tab--2 .sgs-mark { padding: 6px 0 0; margin: 0; border-inline-start: 0; border-top: 1px solid rgba(18, 61, 115, .1); }
+}
+
+/* =====================================================================
+   About Hoa An — history timeline, vision / mission / quality motto, inside Hoa An, virgin plastic resin
+   ===================================================================== */
+.about { padding: 64px 0 16px; }
+.about-block + .about-block { margin-top: 72px; }
+.about-sub { max-width: 760px; margin: 10px auto 0; font: 400 16px/1.5 var(--f-body); color: #4a5a70; text-align: center; }
+.about h3 { margin: 0; }
+
+/* history */
+.timeline { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: 44px 0 0; padding: 0; list-style: none; }
+.timeline::before {
+  content: ""; position: absolute; left: 8%; right: 8%; top: 9px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--navy) 70%, var(--red-head));
+}
+.timeline li {
+  position: relative; margin-top: 40px; padding: 18px 14px 18px; border-radius: 14px; text-align: center;
+  background: #fff; border: 1px solid #e3eaf3; box-shadow: 0 10px 24px -18px rgba(18, 61, 115, .55);
+  transition: transform .35s var(--hv-ease), box-shadow .35s ease;
+}
+.timeline li::before {
+  content: ""; position: absolute; left: 50%; top: -40px; width: 21px; height: 21px; margin-left: -10.5px; border-radius: 50%;
+  background: #fff; border: 5px solid var(--cyan); box-shadow: 0 0 0 4px rgba(39, 183, 227, .18);
+}
+.timeline li::after { content: ""; position: absolute; left: 50%; top: -19px; width: 2px; height: 19px; margin-left: -1px; background: #cfdced; }
+.timeline li:nth-child(n+4)::before { border-color: var(--navy); box-shadow: 0 0 0 4px rgba(18, 61, 115, .14); }
+.timeline li:last-child::before { border-color: var(--red-head); box-shadow: 0 0 0 4px rgba(230, 0, 0, .14); }
+.tl-year { display: block; font: 700 24px/1 var(--f-head); color: var(--navy); letter-spacing: .02em; }
+.timeline li:last-child .tl-year { color: var(--red-head); }
+.timeline h3 { margin-top: 10px; font: 700 15px/1.25 var(--f-head); letter-spacing: .03em; text-transform: uppercase; color: var(--navy); }
+.timeline p { margin-top: 8px; font-size: 13.5px; line-height: 1.5; color: var(--body); }
+@media (hover: hover) { .timeline li:hover { transform: translateY(-4px); box-shadow: 0 18px 32px -18px rgba(18, 61, 115, .6); } }
+
+/* vision / mission / motto */
+.vm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 36px 0 0; padding: 0; list-style: none; }
+.vm-card {
+  position: relative; padding: 28px 26px 26px; border-radius: 14px; background: var(--bg-section); border: 1px solid #e6ecf3;
+}
+.vm-ic {
+  display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
+  background: linear-gradient(180deg, #2b5c9c, var(--navy)); box-shadow: 0 8px 18px -10px rgba(18, 61, 115, .9);
+}
+.vm-card h3 { margin-top: 18px; font: 700 22px/1.1 var(--f-head); letter-spacing: .06em; color: var(--navy); }
+.vm-card p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--body); }
+.vm-list { margin-top: 12px; display: grid; gap: 8px; }
+.vm-list li { position: relative; padding-inline-start: 20px; font-size: 15px; line-height: 1.5; color: var(--body); }
+.vm-list li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+.vm-card--motto { color: #fff; border: 0; background: radial-gradient(120% 110% at 15% 0%, #1f5ea8 0%, var(--navy) 55%, #0b2b55 100%); }
+.vm-card--motto .vm-ic { background: linear-gradient(180deg, #ff3b3b, var(--red-head)); box-shadow: 0 8px 18px -10px rgba(150, 0, 0, .9); }
+.vm-card--motto h3 { color: #fff; }
+.vm-card--motto .vm-quote { margin-top: 14px; font: 700 26px/1.25 var(--f-head); color: #fff; }
+.vm-card--motto .vm-note { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: 13.5px; color: rgba(255, 255, 255, .85); }
+
+/* inside Hoa An */
+.inside-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 36px 0 0; padding: 0; list-style: none; }
+.inside-card {
+  padding: 24px 22px; border-radius: 14px; background: #fff; border: 1px solid #e3eaf3; border-top: 4px solid var(--cyan);
+  box-shadow: 0 10px 24px -20px rgba(18, 61, 115, .6); transition: transform .35s var(--hv-ease), box-shadow .35s ease;
+}
+.inside-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(180deg, var(--bright), var(--cyan-hover)); }
+.inside-ic svg { width: 24px; height: 24px; }
+.inside-card h3 { margin-top: 16px; font: 700 18px/1.2 var(--f-head); color: var(--navy); }
+.inside-card p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: var(--body); }
+@media (hover: hover) { .inside-card:hover { transform: translateY(-4px); box-shadow: 0 18px 32px -18px rgba(18, 61, 115, .55); } }
+
+@media (max-width: 1000px) {
+  .about { padding-top: 48px; }
+  .about-block + .about-block { margin-top: 56px; }
+  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; }
+  .timeline::before { display: none; }
+  .vm-grid { grid-template-columns: 1fr; gap: 16px; }
+  .inside-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 640px) {
+  .about-sub { font-size: 15px; }
+  /* timeline turns vertical: a line on the left, a dot per milestone */
+  .timeline { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; padding-inline-start: 28px; }
+  .timeline::before { display: block; left: 9px; right: auto; top: 6px; bottom: 6px; width: 3px; height: auto; background: linear-gradient(180deg, var(--cyan), var(--navy) 70%, var(--red-head)); }
+  .timeline li { margin-top: 0; padding: 14px 16px; text-align: start; }
+  .timeline li::before { left: -28px; top: 18px; margin-left: 0; width: 21px; height: 21px; }
+  .timeline li::after { display: none; }
+  .tl-year { font-size: 20px; }
+  .inside-grid { grid-template-columns: 1fr; }
+  .vm-card--motto .vm-quote { font-size: 22px; }
+}
+html[dir="rtl"] .timeline li::before { margin-left: 0; }
+@media (prefers-reduced-motion: reduce) { .timeline li, .inside-card { transition: none; } .timeline li:hover, .inside-card:hover { transform: none; } }
+
+/* =====================================================================
+   Our people — staff photos right under the customer visits (same tile style), with "coming soon" tiles
+   ===================================================================== */
+.team--staff { padding-top: 56px; }
+.people-head { margin-bottom: 26px; text-align: center; }
+@media (min-width: 1001px) { .visit-grid--staff { grid-template-columns: repeat(6, 1fr); } }
+
+/* =====================================================================
+   News + video, Careers — list on the left, video / why-join card on the right
+   ===================================================================== */
+.news { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; padding: 72px 0 8px; }
+.careers { margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--line); }
+.bar-title { display: flex; align-items: flex-end; gap: 10px; font: 700 30px/1.1 var(--f-head); letter-spacing: .6px; color: var(--navy); }
+.bar-title::after { content: ""; flex: none; width: 48px; height: 3px; margin-bottom: 6px; border-radius: 2px; background: var(--cyan); }
+.post-list { display: grid; gap: 24px; margin-top: 28px; }
+.post { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: start; }
+.post-thumb { display: block; overflow: hidden; border-radius: 12px; background: var(--bg-viewer); }
+.post-thumb img { width: 100%; aspect-ratio: 22 / 15; object-fit: cover; transition: transform .5s var(--hv-ease); }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: #6b7a90; }
+.post-tag { font-weight: 700; color: var(--cyan-hover); }
+.post h3 { margin: 6px 0 0; font: 700 18px/1.35 var(--f-body); color: #14233a; }
+.post h3 a { transition: color .2s ease; }
+.post h3 a:hover { color: var(--cyan-hover); }
+.post p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: #555; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+@media (hover: hover) { .post:hover .post-thumb img { transform: scale(1.06); } }
+.more-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font: 700 14px/1 var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--navy); }
+.more-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+.more-link:hover { color: var(--cyan-hover); }
+.more-link:hover svg { transform: translateX(4px); }
+.news-video { margin-top: 28px; overflow: hidden; border-radius: 14px; background: #000; aspect-ratio: 16 / 9; box-shadow: 0 18px 36px -20px rgba(18, 61, 115, .7); }
+.news-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.news-video-cap { margin-top: 14px; font: 700 16px/1.3 var(--f-body); color: #14233a; text-align: center; }
+/* careers */
+.job { grid-template-columns: 64px minmax(0, 1fr); gap: 18px; padding: 18px; border-radius: 14px; background: var(--bg-section); border: 1px solid #e6ecf3; transition: border-color .2s ease, box-shadow .3s ease; }
+.job:hover { border-color: rgba(17, 169, 216, .5); box-shadow: 0 14px 28px -20px rgba(18, 61, 115, .6); }
+.job-ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: linear-gradient(180deg, #2b5c9c, var(--navy)); }
+.job-ic svg { width: 30px; height: 30px; }
+.join-card { margin-top: 28px; overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid #e3eaf3; box-shadow: 0 18px 36px -24px rgba(18, 61, 115, .6); }
+.join-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.join-list { display: grid; gap: 10px; padding: 22px 22px 6px; }
+.join-list li { position: relative; padding-inline-start: 30px; font-size: 15px; line-height: 1.45; color: var(--body); }
+.join-list li::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5.8 10.3 2.8 2.8 5.6-6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+.join-btn { display: flex; align-items: center; justify-content: center; height: 46px; margin: 16px 22px 22px; border-radius: 999px; font: 700 15px/1 var(--f-body); }
+@media (max-width: 1000px) {
+  .news { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; }
+  .careers { margin-top: 40px; padding-top: 40px; }
+}
+@media (max-width: 640px) {
+  .bar-title { font-size: 25px; }
+  .post { grid-template-columns: 120px minmax(0, 1fr); gap: 14px; }
+  .post h3 { font-size: 16px; }
+  .post p { font-size: 14px; -webkit-line-clamp: 2; line-clamp: 2; }
+  .job { grid-template-columns: 48px minmax(0, 1fr); gap: 14px; padding: 14px; }
+  .job-ic { width: 48px; height: 48px; border-radius: 12px; }
+  .job-ic svg { width: 24px; height: 24px; }
+  .job p { -webkit-line-clamp: 3; line-clamp: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .post-thumb img, .more-link svg { transition: none; } .post:hover .post-thumb img { transform: none; } }
+
+/* 8 menu items (News + Careers added): a little tighter so the row still fits beside the language picker and search */
+@media (min-width: 1001px) {
+  .nav-links a { padding: 0 12px; font-size: 15px; }
+  .nav-links a::after { left: 12px; right: 12px; }
+  .navbar-inner { gap: 16px; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 0 9px; font-size: 14px; }
+  .nav-links a::after { left: 9px; right: 9px; }
+  .search, .search:focus-within { width: 190px; }
+}
+
+/* =====================================================================
+   Virgin plastic resin — same banner + product grid as Garden hoses (it borrows .cat-hero--garden),
+   with its own coded background (no photo): deep-to-sky blue with scattered "pellets"
+   ===================================================================== */
+.cat-hero--resin {
+  --cat-bg:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .55) 0 3px, rgba(255, 255, 255, 0) 4px) 0 0 / 46px 46px,
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, .35) 0 2px, rgba(255, 255, 255, 0) 3px) 12px 20px / 34px 34px,
+    radial-gradient(90% 140% at 50% 0%, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(115deg, #0b4f93 0%, #1186cc 38%, #27b7e3 62%, #0e6fb5 100%);
+}
+.cat-hero--resin .cat-cards img { object-fit: cover; }
+.category--resin .p-media { aspect-ratio: 1; }
+.resin-cta {
+  grid-column: span 3; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 26px;
+  border-radius: 8px; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #1f5ea8 0%, var(--navy) 60%, #0b2b55 100%);
+  transition: box-shadow .25s ease;
+}
+.resin-cta:hover { box-shadow: 0 12px 26px -14px rgba(18, 61, 115, .8); }
+.resin-cta-t { display: flex; flex-direction: column; gap: 6px; }
+.resin-cta-t b { font: 700 22px/1.2 var(--f-head); letter-spacing: .02em; }
+.resin-cta-t span { font-size: 14.5px; color: rgba(255, 255, 255, .85); }
+.resin-cta-btn {
+  display: inline-flex; flex: none; align-items: center; gap: 8px; height: 44px; padding: 0 22px; border-radius: 999px;
+  border: 1.25px solid #fff; background: var(--red-gloss, var(--red-head)); box-shadow: var(--red-gloss-shadow, none);
+  font: 700 14px/1 var(--f-body); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+}
+.resin-cta-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+.resin-cta:hover .resin-cta-btn svg { transform: translateX(4px); }
+@media (max-width: 1000px) {
+  .resin-cta { grid-column: 1 / -1; flex-direction: column; align-items: flex-start; }
+}
+
+/* ======================================================================
+   Product card v4 — retail listing structure (badge · name · spec chips · variant pills · color dots · price · footer),
+   in Hoa An colors. Markup generated by tools/catalog.py; product.js renders the same card on product.html.
+   The whole card opens the detail page (the title link stretches over it); variants and "Get a quote" sit above that link.
+   ====================================================================== */
+.product-grid { width: min(var(--container), 100% - 32px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tcard {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: #fff; border: 1px solid #e6ebf2; border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(18, 61, 115, .04);
+  transition: border-color .2s ease, box-shadow .3s ease, transform .35s var(--hv-ease, ease);
+}
+.tcard-media { display: block; padding: 18px 18px 6px; }
+.tcard-img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 8px; transition: transform .5s var(--hv-ease, ease); }
+.category--resin .tcard-img { object-fit: cover; aspect-ratio: 4 / 3; }
+.tcard-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; padding: 8px 16px 14px; }
+.tcard-badge {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px;
+  background: #f1f4f8; color: #5b6b80; font: 500 12px/1 var(--f-body); letter-spacing: .01em;
+}
+.tcard-t { margin: 0; font: 500 15px/1.4 var(--f-body); color: #1d2a3a; min-height: 2.8em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tcard-t a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.tcard-t a:focus-visible { outline: none; }
+.tcard:has(.tcard-t a:focus-visible) { outline: var(--ring-w) solid var(--ring); outline-offset: var(--ring-gap); }
+.tcard-chips, .tcard-opts, .tcard-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.tcard-chips li { padding: 4px 8px; border-radius: 4px; background: #f1f4f8; color: #4a5a6e; font-size: 12.5px; line-height: 1.3; }
+.tcard-opts a {
+  position: relative; z-index: 2; display: inline-flex; align-items: center; height: 32px; padding: 0 11px;
+  border: 1px solid #dfe4eb; border-radius: 8px; color: #333; font: 500 13px/1 var(--f-body); background: #fff;
+  transition: border-color .15s ease, color .15s ease;
+}
+.tcard-opts a:hover { border-color: var(--cyan); color: var(--deep); }
+.tcard-opts a[aria-current] { border-color: var(--deep); color: var(--deep); background: #f3f8fe; }
+.tcard-dots { gap: 8px; }
+.tcard-dots a, .tcard-dots span {
+  position: relative; z-index: 2; display: block; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--dot); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12);
+}
+.tcard-dots [aria-current] { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12), 0 0 0 2px #fff, 0 0 0 3.5px var(--deep); }
+.tcard-price { margin-top: 2px; font: 700 17px/1.2 var(--f-body); color: var(--red); }
+.tcard-sub { margin-top: -4px; font-size: 12.5px; color: #7a8696; }
+.tcard-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-top: auto; padding-top: 10px; }
+.tcard-cert { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 12px; color: #5b6b80; }
+.tcard-cert svg { flex: none; width: 14px; height: 14px; }
+.tcard-cert circle { fill: var(--cyan); }
+.tcard-cert path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tcard-q { position: relative; z-index: 2; display: inline-flex; flex: none; align-items: center; gap: 5px; color: var(--cyan); font: 500 14px/1 var(--f-body); }
+.tcard-q svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.tcard-q:hover { color: var(--deep); }
+@media (hover: hover) {
+  .tcard:hover { border-color: #d3deeb; box-shadow: 0 2px 4px rgba(18, 61, 115, .05), 0 18px 32px -20px rgba(18, 61, 115, .42); transform: translateY(-3px); }
+  .tcard:hover .tcard-img { transform: scale(1.04); }
+  .tcard:hover .tcard-t { color: var(--deep); }
+}
+@media (prefers-reduced-motion: reduce) { .tcard, .tcard-img { transition: none; } .tcard:hover, .tcard:hover .tcard-img { transform: none; } }
+@media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .resin-cta { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tcard { border-radius: 10px; }
+  .tcard-media { padding: 10px 10px 2px; }
+  .tcard-body { gap: 6px; padding: 6px 10px 12px; }
+  .tcard-badge { height: 22px; font-size: 11px; }
+  .tcard-t { font-size: 13.5px; }
+  .tcard-chips li { font-size: 11.5px; padding: 3px 6px; }
+  .tcard-opts a { height: 28px; padding: 0 8px; font-size: 12px; }
+  .tcard-dots a, .tcard-dots span { width: 18px; height: 18px; }
+  .tcard-price { font-size: 15px; }
+  .tcard-sub { font-size: 11.5px; }
+  .tcard-foot { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .tcard-cert { font-size: 11px; }
+}
+
+/* Product card v4 — follow the house taste: hover lifts with a soft shadow only (no border colour change),
+   variant pills tint instead of re-bordering */
+@media (hover: hover) { .tcard:hover { border-color: #e6ebf2; } }
+.tcard-opts a:hover { border-color: #dfe4eb; background: #f5f8fb; color: #333; }
+.tcard-opts a[aria-current]:hover { border-color: var(--deep); background: #f3f8fe; color: var(--deep); }
+
+/* Product card v4 — footer accents in brand navy (SGS check + "Get a quote") */
+.tcard-cert circle { fill: var(--navy); }
+.tcard-q { color: var(--navy); font-weight: 700; }
+.tcard-q:hover { color: var(--deep); }
+
+/* ---- About (vision/mission/motto, inside Hoa An) + Careers: line icons were filling black.
+        Stroke icons in white on navy-gloss discs, no hover border on job cards (house style). ---- */
+.vm-ic svg, .job-ic svg, .inside-ic svg { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.vm-ic svg { width: 26px; height: 26px; }
+.vm-ic { background: var(--navy-gloss); box-shadow: var(--navy-gloss-shadow); }
+.vm-card--motto .vm-ic { background: var(--red-gloss); box-shadow: var(--red-gloss-shadow); }
+.vm-card--motto .vm-note { text-wrap: balance; }
+.job-ic { width: 56px; height: 56px; border-radius: 50%; background: var(--navy-gloss); box-shadow: var(--navy-gloss-shadow); }
+.job-ic svg { width: 26px; height: 26px; }
+.job { grid-template-columns: 56px minmax(0, 1fr); align-items: center; }
+.job:hover { border-color: #e6ecf3; box-shadow: 0 14px 28px -22px rgba(18, 61, 115, .5); }
+.inside-ic svg { width: 24px; height: 24px; }
+@media (max-width: 640px) {
+  .job { grid-template-columns: 46px minmax(0, 1fr); align-items: start; }
+  .job-ic { width: 46px; height: 46px; }
+  .job-ic svg { width: 22px; height: 22px; }
+}
+
+/* ---- News + Video, Careers + Why Hoa An: keep the 2-column grid down to tablet; stack only on phones ---- */
+@media (min-width: 761px) and (max-width: 1240px) {
+  .news { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .post { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .news { gap: 24px; }
+  .post { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
+  .post p { -webkit-line-clamp: 3; line-clamp: 3; }
+  .job { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* Product card v4 — compact: no spec chips, title sized to its text, tighter rhythm */
+.tcard-media { padding: 14px 14px 4px; }
+.tcard-body { gap: 6px; padding: 6px 14px 12px; }
+.tcard-t { min-height: 0; }
+.tcard-price { margin-top: 0; }
+.tcard-sub { margin-top: -3px; }
+.tcard-foot { padding-top: 8px; }
+@media (max-width: 760px) {
+  .tcard-media { padding: 8px 8px 2px; }
+  .tcard-body { gap: 5px; padding: 5px 10px 10px; }
+}
+
+/* ---- Inside Hoa An: each activity card leads with a real photo; icon badge sits on the photo edge ---- */
+.inside-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; border-top-width: 1px; border-color: #e3eaf3; }
+.inside-media { position: relative; margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: var(--bg-section); }
+.inside-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.inside-media::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: linear-gradient(90deg, var(--cyan), var(--bright)); }
+.inside-card .inside-ic {
+  position: relative; z-index: 1; width: 52px; height: 52px; margin: -26px 0 0 22px; border-radius: 14px;
+  border: 3px solid #fff; box-shadow: 0 10px 20px -12px rgba(18, 61, 115, .7);
+}
+[dir="rtl"] .inside-card .inside-ic { margin: -26px 22px 0 0; }
+.inside-card h3 { margin: 14px 22px 0; }
+.inside-card p { margin: 8px 22px 24px; }
+@media (max-width: 1000px) { .inside-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .inside-grid { grid-template-columns: 1fr; } .inside-media { aspect-ratio: 16 / 9; } }
+
+/* Resin CTA: slim full-width band under the resin cards (no longer stretched to the height of a product card) */
+.resin-cta { grid-column: 1 / -1; align-self: start; min-height: 0; padding: 18px 24px; border-radius: 12px; }
+.resin-cta-t { gap: 4px; }
+.resin-cta-t b { font-size: 20px; }
+@media (max-width: 1000px) { .resin-cta { padding: 16px 18px; gap: 12px; } }
+
+/* ===== Lightbox close / prev / next: plain white round buttons, centred icons (supersedes glass/red) ===== */
+.lb-close, .lb-nav {
+  background: #fff; color: var(--navy, #123d73); box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.lb-close:hover, .lb-nav:hover { background: #fff; color: var(--red, #d52c32); box-shadow: 0 8px 22px rgba(0, 0, 0, .34); }
+.lb-close:active, .lb-nav:active { background: #fff; transform: scale(.96); box-shadow: 0 4px 12px rgba(0, 0, 0, .28); }
+.lb-close:focus-visible, .lb-nav:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.lb-close svg, .lb-nav svg { display: block; stroke-width: 2.4; }
+@media (max-width: 860px) { .lb-nav { background: #fff; } }
+@media (prefers-reduced-motion: reduce) { .lb-close, .lb-nav { transition: none; } }
+
+/* ===== Homepage product sections: at most two rows of cards, then "View more" to the line's list page ===== */
+.product-grid > .tcard:nth-of-type(n + 9) { display: none; }                                  /* 4 columns */
+@media (max-width: 1100px) { .product-grid > .tcard:nth-of-type(n + 7) { display: none; } }  /* 3 columns */
+@media (max-width: 760px) { .product-grid > .tcard:nth-of-type(n + 5) { display: none; } }   /* 2 columns */
+.cat-more { display: flex; justify-content: center; width: min(var(--container), 100% - 32px); margin: 22px auto 0; }
+.cat-more a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 22px; border-radius: 999px;
+  font: 700 15px/1 var(--f-body); color: var(--navy); background: #eef5fb; transition: background-color .2s ease, color .2s ease;
+}
+.cat-more a svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.cat-more a:hover { background: var(--navy); color: #fff; }
+.cat-more a:hover svg { transform: translateX(3px); }
+[dir="rtl"] .cat-more a svg { transform: scaleX(-1); }
+[dir="rtl"] .cat-more a:hover svg { transform: scaleX(-1) translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .cat-more a, .cat-more a svg { transition: none; } }
+
+/* Virgin plastic resin banner: smooth blue gradient like the other category banners (no dotted "pellets") */
+.cat-hero--resin {
+  --cat-bg:
+    radial-gradient(38% 90% at 26% 8%, rgba(255, 255, 255, .30), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(70% 55% at 78% 112%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(100deg, #49a6de 0%, #3592d6 38%, #2477c6 72%, #17589f 100%);
+}
+
+/* =====================================================================
+   Wave banners (Dec 2026): resin + the catalogue category banners use the same light sky-blue wave art as the
+   Automotive & electronics banner (hero-tooling-bg), each one flipped / cropped / tinted a little so the lines
+   can be told apart. The art sits on .cat-stage::before so the tint never touches the title or the photos.
+   ===================================================================== */
+.cat-hero--resin .cat-stage { --cat-bg: none; background: #5cc0ec; isolation: isolate; }
+.cat-hero--resin .cat-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("../img/hero-tooling-bg.webp") var(--wv-pos, 50% 100%) / var(--wv-size, cover) no-repeat;
+  transform: scaleX(var(--wv-flip, 1)); filter: hue-rotate(var(--wv-hue, 0deg)) saturate(var(--wv-sat, 1)) brightness(var(--wv-bri, 1));
+}
+.cat-hero--resin                       { --wv-flip: -1; --wv-hue: -6deg; }                                         /* virgin resin: mirrored */
+.cat-hero--nhua-cong-nghiep            { --wv-flip: 1;  --wv-hue: 8deg;   --wv-size: 112%; --wv-pos: 100% 100%; }     /* industrial: aqua, waves pulled left */
+.cat-hero--nhua-cong-nghiep-thiet-bi-chan-nuoi-xay-dung { --wv-flip: -1; --wv-hue: -20deg; --wv-size: 140%; --wv-pos: 100% 100%; --wv-sat: 1.1; } /* deeper blue */
+.cat-hero--vo-xo-dau-mo                { --wv-flip: 1;  --wv-hue: 6deg;   --wv-size: 150%; --wv-pos: 45% 100%; --wv-bri: .9; --wv-sat: 1.3; } /* deep sky, big swell */
+.cat-hero--vo-thung-son                { --wv-flip: -1; --wv-hue: -28deg; --wv-size: 115%; --wv-pos: 50% 100%; --wv-sat: .92; }  /* sea teal */
+.cat-hero--products                    { --wv-flip: 1;  --wv-hue: 0deg; }
+
+/* product frame of these banners: a symmetric fan (centre photo square to the viewer and raised, the two sides
+   turned in towards it) instead of the Garden row that all leans one way; same lift on hover */
+.cat-hero--resin .cat-cards li:nth-child(1) { --left: 18;  --top: 16; --w: 292; --h: 178; --ry: 30deg;  z-index: 1; }
+.cat-hero--resin .cat-cards li:nth-child(2) { --left: 284; --top: 0;  --w: 292; --h: 196; --ry: 0deg;   z-index: 3; }
+.cat-hero--resin .cat-cards li:nth-child(3) { --left: 550; --top: 16; --w: 292; --h: 178; --ry: -30deg; z-index: 1; }
+.cat-hero--resin .cat-cards li { transform-origin: 50% 60%; }
+
+/* Homepage product sections: one row of four + "View more" (was two rows); 3 on the 3-column tablet row,
+   four as a 2×2 block on phones */
+.product-grid > .tcard:nth-of-type(n + 5) { display: none; }
+@media (max-width: 1100px) { .product-grid > .tcard:nth-of-type(n + 4) { display: none; } }
+@media (max-width: 760px) { .product-grid > .tcard:nth-of-type(4) { display: flex; } .product-grid > .tcard:nth-of-type(n + 5) { display: none; } }
+
+/* ---- Mission & vision v3 (old-site infographic layout: photo strip, quote card, Vision | Mission columns).
+        Shared by the About page and its homepage copy (build.py mv_body / write_home_mv); moved here from pages.css ---- */
+.mv3-head .ab-head { margin-bottom: 36px; text-align: center; }
+.mv3-photo { position: relative; margin: 0; height: clamp(240px, 26vw, 380px); overflow: hidden; border-radius: 18px; background: #dfe7f0; }
+.mv3-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.mv3-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 43, 85, 0) 55%, rgba(11, 43, 85, .28) 100%); pointer-events: none; }
+.mv3-quote { position: relative; z-index: 1; max-width: 920px; margin: -88px auto 0; padding: 44px 64px 40px; border-radius: 16px; background: #fff;
+  border: 1px solid #e3eaf3; box-shadow: 0 28px 48px -32px rgba(18, 61, 115, .45); text-align: center; }
+.mv3-qm { position: absolute; top: 10px; inset-inline-start: 28px; font: 700 120px/1 var(--f-head); color: #dde5ee; pointer-events: none; }
+.mv3-quote p { position: relative; margin: 0; font: 700 clamp(19px, 1.6vw, 22px)/1.5 var(--f-head); color: var(--navy); text-wrap: balance; }
+.mv3-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 80px; max-width: 1080px; margin: 64px auto 0; }
+.mv3-h { position: relative; margin: 0 0 30px; padding-bottom: 18px; font: 700 clamp(34px, 3.4vw, 46px)/1 var(--f-head); text-transform: uppercase; color: var(--navy); }
+.mv3-h::before, .mv3-h::after { content: ""; position: absolute; bottom: 0; height: 4px; border-radius: 2px; }
+.mv3-h::before { inset-inline-start: 0; width: 64px; background: #c8d1dc; }
+.mv3-h::after { inset-inline-start: 72px; width: 112px; background: var(--navy); }
+.mv3-col p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--body); }
+.mv3-col p + p { margin-top: 14px; }
+.mv3-col strong { font-weight: 700; color: var(--navy); }
+@media (max-width: 1000px) {
+  .mv3-quote { margin: -64px 24px 0; padding: 36px 40px 32px; }
+  .mv3-cols { gap: 48px 48px; margin-top: 52px; }
+}
+@media (max-width: 760px) {
+  .mv3-cols { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 640px) {
+  .mv3-head .ab-head { margin-bottom: 24px; }
+  .mv3-photo { height: 210px; border-radius: 14px; }
+  .mv3-quote { margin: -44px 10px 0; padding: 30px 22px 24px; border-radius: 14px; }
+  .mv3-qm { top: 4px; inset-inline-start: 14px; font-size: 84px; }
+  .mv3-quote p { font-size: 17px; }
+  .mv3-cols { margin-top: 40px; }
+  .mv3-h { margin-bottom: 22px; padding-bottom: 14px; font-size: 32px; }
+  .mv3-h::before { width: 48px; } .mv3-h::after { inset-inline-start: 56px; width: 88px; }
+  .mv3-col p { font-size: 15px; line-height: 1.7; }
+}
+
+/* homepage copy: the About page head (eyebrow + title) on the homepage section-title; .about h3 resets margins */
+.about .mv3-head .ab-head { margin-bottom: 36px; text-align: center; }
+.about .mv3-head .ab-eyebrow { display: inline-block; font: 700 13px/1 var(--f-head); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+.about .mv3-head .section-title { margin-top: 10px; text-transform: uppercase; }
+.about .mv3-h { margin-bottom: 30px; }
+@media (max-width: 640px) { .about .mv3-head .ab-head { margin-bottom: 24px; } .about .mv3-h { margin-bottom: 22px; } }
+
+/* ===== Homepage Mission & vision: smaller column titles, Hoa An navy + red accent (homepage only) ===== */
+.about .mv3-h { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; padding-bottom: 16px;
+  font-size: clamp(24px, 2vw, 30px); line-height: 1.05; letter-spacing: .02em; color: var(--navy); }
+.about .mv3-h::before { content: ""; position: static; flex: none; width: 6px; height: 1em; border-radius: 3px;
+  background: var(--red-gloss); box-shadow: 0 2px 6px rgba(213, 44, 50, .28); }
+.about .mv3-h::after { inset-inline-start: 0; bottom: 0; width: 96px; height: 3px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--navy) 0 64%, transparent 64% 70%, var(--red) 70% 100%); }
+@media (max-width: 640px) {
+  .about .mv3-h { gap: 10px; margin-bottom: 20px; padding-bottom: 12px; font-size: 24px; }
+  .about .mv3-h::before { width: 5px; }
+  .about .mv3-h::after { inset-inline-start: 0; width: 80px; }
+}
+
+/* ===== Homepage Mission & vision titles: no red side bar; the rule under the title runs the full column width
+   (light track) with the navy + red accent at its start ===== */
+.about .mv3-h { display: block; }
+.about .mv3-h::before { content: ""; position: absolute; inset-inline: 0; bottom: 0; width: auto; height: 3px; border-radius: 2px;
+  background: #e3e9f1; box-shadow: none; }
+.about .mv3-h::after { z-index: 1; }
+@media (max-width: 640px) { .about .mv3-h::before { width: auto; } }
+/* Mission & vision titles (homepage): one red rule exactly as wide as the title text — no light track, no navy part */
+.about .mv3-h { width: fit-content; max-width: 100%; }
+.about .mv3-h::before { content: none; }
+.about .mv3-h::after { inset-inline: 0; width: auto; height: 3px; border-radius: 2px; background: var(--red); }
+@media (max-width: 640px) { .about .mv3-h::after { width: auto; } }
+
+/* Mission & vision titles: underline 2/3 navy + 1/3 red (Dec 2026) */
+.about .mv3-h::after { background: linear-gradient(90deg, var(--navy) 0 66.667%, var(--red) 66.667% 100%); }
+
+/* ===== Section mini bar (scroll-spy) =====
+   Desktop: slim rail on the right edge — short dashes, the current section a longer navy dash;
+   hovering the rail opens it into a labelled list, and while scrolling a small pill names the section you are in.
+   Phones/tablets: a thin chip strip pinned under the menu bar, the current chip filled navy and kept in view. */
+.spy {
+  position: fixed; inset-inline-end: 10px; top: 50%; z-index: 45;
+  opacity: 0; visibility: hidden; transform: translateY(-50%) translateX(6px);
+  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+}
+[dir="rtl"] .spy { transform: translateY(-50%) translateX(-6px); }
+.spy.is-shown { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: 0s; }
+.spy-list {
+  list-style: none; margin: 0; padding: 8px 5px; display: flex; flex-direction: column; align-items: stretch;
+  background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4);
+  border-radius: 16px; box-shadow: 0 10px 30px -14px rgba(6, 40, 90, .38), 0 0 0 1px rgba(18, 61, 115, .06);
+  transition: padding .3s ease, box-shadow .3s ease;
+}
+.spy-list li { margin: 0; padding: 0; }
+.spy-a {
+  display: flex; align-items: center; justify-content: flex-end; gap: 0; height: 22px; padding: 0 2px;
+  border-radius: 8px; color: #5b6878; text-decoration: none; outline: none;
+  font: 500 13px/1 var(--f-body); white-space: nowrap; transition: color .2s ease, gap .3s ease;
+}
+.spy-t {
+  display: block; max-width: 0; overflow: hidden; opacity: 0;
+  transition: max-width .32s cubic-bezier(.2, .7, .2, 1), opacity .2s ease;
+}
+.spy-d {
+  flex: none; display: block; width: 8px; height: 2px; border-radius: 2px; background: rgba(18, 61, 115, .26);
+  transition: width .3s cubic-bezier(.2, .7, .2, 1), background-color .25s ease;
+}
+.spy-a:hover .spy-d { width: 13px; background: rgba(18, 61, 115, .6); }
+.spy-a.is-on .spy-d { width: 18px; background: var(--navy); }
+.spy-a.is-on { color: var(--navy); font-weight: 700; }
+.spy-a:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+/* open: labels slide out to the left of the dashes */
+.spy:hover .spy-list, .spy:focus-within .spy-list { padding-inline-start: 14px; box-shadow: 0 14px 36px -14px rgba(6, 40, 90, .45), 0 0 0 1px rgba(18, 61, 115, .06); }
+.spy:hover .spy-a, .spy:focus-within .spy-a { gap: 12px; }
+.spy:hover .spy-t, .spy:focus-within .spy-t { max-width: 240px; opacity: 1; }
+.spy-a:hover { color: var(--navy); }
+/* "you are here" pill, shown briefly while scrolling (hidden once the rail is opened) */
+.spy-now {
+  position: absolute; inset-inline-end: calc(100% + 10px); top: var(--now-y, 50%);
+  padding: 7px 12px; border-radius: 999px; background: var(--navy); color: #fff;
+  font: 600 12.5px/1 var(--f-body); white-space: nowrap; pointer-events: none;
+  box-shadow: 0 8px 20px -10px rgba(6, 40, 90, .6);
+  opacity: 0; transform: translateY(-50%) translateX(6px);
+  transition: opacity .25s ease, transform .25s ease, top .3s cubic-bezier(.2, .7, .2, 1);
+}
+[dir="rtl"] .spy-now { transform: translateY(-50%) translateX(-6px); }
+.spy.is-peek .spy-now { opacity: 1; transform: translateY(-50%); }
+.spy:hover .spy-now, .spy:focus-within .spy-now { opacity: 0; }
+/* too short for the rail: hide it (the menu bar is still there) */
+@media (min-width: 1001px) and (max-height: 520px) { .spy { display: none; } }
+
+@media (max-width: 1000px) {
+  .spy {
+    inset-inline: 0; top: var(--spy-top, 0px); transform: translateY(-8px);
+    transition: opacity .25s ease, transform .25s ease, top .2s ease, visibility 0s linear .25s;
+  }
+  [dir="rtl"] .spy { transform: translateY(-8px); }
+  .spy.is-shown { transform: none; }
+  .spy-list {
+    flex-direction: row; gap: 6px; padding: 7px 12px; overflow-x: auto; scrollbar-width: none;
+    overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+    background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;      /* solid: no live blur on phones */
+    border-radius: 0; box-shadow: 0 6px 14px -10px rgba(6, 40, 90, .35);
+  }
+  .spy-list::-webkit-scrollbar { display: none; }
+  .spy-list li { flex: none; }
+  .spy-a {
+    height: 30px; padding: 0 13px; border-radius: 999px; background: #f1f4f8; color: #3d4a5a;
+    font-size: 13px; font-weight: 500; transition: background-color .2s ease, color .2s ease;
+  }
+  .spy-t, .spy:hover .spy-t, .spy:focus-within .spy-t { max-width: none; opacity: 1; overflow: visible; }
+  .spy-d, .spy-now { display: none; }
+  .spy-a.is-on { background: var(--navy); color: #fff; font-weight: 600; }
+  .spy-a:active { background: #e4eaf2; }
+  .spy-a.is-on:active { background: #0e3260; }
+  .spy-a:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+  .spy:hover .spy-list, .spy:focus-within .spy-list { padding-inline-start: 12px; box-shadow: 0 6px 14px -10px rgba(6, 40, 90, .35); }
+  .spy:hover .spy-a, .spy:focus-within .spy-a { gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spy, .spy-list, .spy-a, .spy-t, .spy-d, .spy-now { transition: none; }
+}
+
+/* Colour dots (product cards + product page): richer tones (tools/catalog.py HEX) with a soft gloss like the button system */
+.tcard-dots a, .tcard-dots span, .pdp-colors i {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dot) 88%, #fff) 0%, var(--dot) 42%, color-mix(in srgb, var(--dot) 84%, #000) 100%);
+}
+
+/* ===== Section mini bar v2: dots instead of dashes (desktop rail only) =====
+   Compact pill of small dots; the current section = navy dot with a soft ring. Hover/focus still opens the labelled list. */
+@media (min-width: 1001px) {
+  .spy { inset-inline-end: 12px; }
+  .spy-list { padding: 8px 4px; border-radius: 999px; }
+  .spy-a { height: 20px; padding: 0 5px; gap: 0; }
+  .spy-d {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(18, 61, 115, .24); transform: scale(.75);
+    transition: transform .25s cubic-bezier(.2, .7, .2, 1), background-color .25s ease, box-shadow .25s ease;
+  }
+  .spy-a:hover .spy-d { width: 8px; background: rgba(18, 61, 115, .55); transform: scale(.9); }
+  .spy-a.is-on .spy-d { width: 8px; background: var(--navy); transform: scale(1); box-shadow: 0 0 0 3px rgba(18, 61, 115, .14); }
+  /* open */
+  .spy:hover .spy-list, .spy:focus-within .spy-list { padding-block: 8px; padding-inline: 14px 6px; border-radius: 16px; }
+  .spy:hover .spy-a, .spy:focus-within .spy-a { gap: 12px; height: 24px; }
+  .spy-a.is-on { font-weight: 700; }
+}
+
+/* ===== Header bg v3 (Dec 2026): white centre behind the company text, clean light-blue edges ===== */
+.site-header,
+.site-header:is(*) {
+  background:
+    radial-gradient(ellipse 46% 92% at 50% 56%, #fff 0%, rgba(255, 255, 255, .94) 38%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(90deg, #dcefff 0%, #f1f8ff 26%, #fbfdff 50%, #eef6ff 74%, #d6e9fd 100%);
+  box-shadow: inset 0 -1px 0 rgba(18, 61, 115, .08);
+}
+@media (max-width: 1000px) {
+  .site-header,
+  .site-header:is(*) {
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 45%, #fff 0%, rgba(255, 255, 255, .9) 45%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(180deg, #e8f4ff 0%, #f8fcff 40%, #eaf4ff 100%);
+  }
+}
+
+/* ===== Header bg v4: no left/right fade — one even, soft tone across the width (light top -> a touch bluer bottom) ===== */
+.site-header,
+.site-header:is(*) { background: linear-gradient(180deg, #fbfdff 0%, #f1f7fd 100%); }
+@media (max-width: 1000px) {
+  .site-header,
+  .site-header:is(*) { background: linear-gradient(180deg, #fbfdff 0%, #f1f7fd 100%); }
+}
+
+/* ===== Header (desktop): long company names never run under the right-hand column.
+   The name block keeps the same free space on both sides as the Quote / Chat column (210px + 16px), so it stays centred;
+   a name that is still too long (German, Russian, French…) wraps onto two balanced lines instead of covering the buttons. ===== */
+@media (min-width: 1001px) {
+  .site-header--center .header-info { box-sizing: border-box; padding-inline: 226px; }
+  .site-header--center .company-head { max-width: 100%; }
+  .site-header--center .company-name { font-size: 32px; max-width: none; min-width: 0; overflow-wrap: anywhere; }
+  .site-header--center .company-tagline,
+  .site-header--center .company-meta { max-width: 100%; text-wrap: balance; }
+  .site-header--center .header-actions :is(.btn-contact, .btn-chat) { min-width: 0; padding-inline: 12px; }
+  .site-header--center .header-actions :is(.btn-contact, .btn-chat) span,
+  .site-header--center .header-actions :is(.btn-contact, .btn-chat) { white-space: normal; line-height: 1.15; text-align: center; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .site-header--center .company-name { font-size: 26px; }
+}
+
+/* ===== Long languages: gallery captions wrap onto a second line instead of ending in "…" (touch screens have no hover) ===== */
+.g-cap b,
+.gallery-grid li:hover .g-cap b { white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; overflow-wrap: anywhere; }
+
+/* ===== Language pill (desktop): long names such as "Bahasa Indonesia" fit in full ===== */
+@media (min-width: 1001px) { .lang-btn { max-width: 200px; } }
+
+/* ===== Company introduction (desktop): title and paragraph share a two-column grid instead of an absolute title over a
+   fixed 406px indent, so a longer translated title (pt "APRESENTAÇÃO DA EMPRESA", ru, fr…) pushes the text aside or wraps
+   instead of running over it. English keeps the same look: the title column is as wide as "INTRODUCTION". ===== */
+@media (min-width: 1001px) {
+  .intro-text {
+    display: grid; grid-template-columns: minmax(340px, max-content) minmax(0, 1fr); column-gap: 32px; align-items: start;
+    padding-block: 17px 20px; padding-inline: 34px 75px;
+  }
+  .intro-title { position: static; inset: auto; max-width: 440px; margin-top: -4px; overflow-wrap: normal; text-wrap: balance; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .intro-text { padding-inline: 28px 30px; column-gap: 24px; grid-template-columns: minmax(280px, max-content) minmax(0, 1fr); }
+  .intro-title { font-size: 42px; line-height: 50px; }
+}
+
+/* ===== Long words in any language (German compounds, Russian, Dutch…): a word wider than its column breaks inside the
+   column instead of running into the next card; narrow card titles also hyphenate by the page language. ===== */
+h1, h2, h3, h4, h5, p, li, dt, dd, figcaption, blockquote, label, legend { overflow-wrap: break-word; }
+.timeline h3, .timeline p, .why-card h3, .inside-card h3, .tcard-t, .job-card h3, .news-card h3 { hyphens: auto; -webkit-hyphens: auto; }
+
+/* ===== Product cards: when "SGS-verified factory" + "Get a quote" don't fit on one line (Italian, German, Russian…),
+   the quote link drops under the badge instead of overlapping it ===== */
+.tcard-foot { flex-wrap: wrap; row-gap: 6px; }
+.tcard-cert { flex: 0 1 auto; }
+
+/* ===== History timeline on phones, right-to-left (ar, he): the line and the milestone dots sit on the start side
+   (right), mirroring the left-hand layout, instead of hanging off the left edge of the screen ===== */
+@media (max-width: 640px) {
+  html[dir="rtl"] .timeline::before { left: auto; right: 9px; }
+  html[dir="rtl"] .timeline li::before { left: auto; right: -28px; }
+}
+
+/* ===== Inside Hoa An v3 (Dec 2026): cards in the brand navy – the photo sits on top and fades into the navy card body,
+   white text below, the icon sits in a soft frosted ring on the fade and turns cyan on hover (no border, no zoom) ===== */
+.inside-grid { gap: 22px; margin-top: 40px; }
+.inside-card {
+  position: relative; display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 20px; overflow: hidden;
+  background: linear-gradient(180deg, var(--navy) 0%, #0d3466 100%); box-shadow: 0 24px 44px -30px rgba(6, 40, 90, .8);
+}
+.inside-media { aspect-ratio: 4 / 3; background: var(--navy); }
+.inside-media::after { inset: 0; height: auto; background: linear-gradient(180deg, rgba(18, 61, 115, 0) 45%, rgba(18, 61, 115, .55) 75%, var(--navy) 100%); }
+.inside-card .inside-ic {
+  width: 50px; height: 50px; margin: -34px 24px 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .55);
+  background: rgba(255, 255, 255, .16); box-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background-color .3s ease, border-color .3s ease;
+}
+[dir="rtl"] .inside-card .inside-ic { margin: -34px 24px 0; }
+.inside-card .inside-ic svg { width: 24px; height: 24px; stroke: #fff; }
+.inside-card h3 { margin: 16px 24px 0; font-size: 21px; color: #fff; }
+.inside-card h3::after { content: ""; display: block; width: 36px; height: 3px; margin-top: 12px; border-radius: 2px; background: var(--bright); }
+.inside-card p { margin: 12px 24px 28px; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, .84); }
+@media (hover: hover) {
+  .inside-card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -28px rgba(6, 40, 90, .85); }
+  .inside-card:hover .inside-ic { background: var(--cyan); border-color: var(--cyan); }
+}
+@media (max-width: 640px) { .inside-grid { gap: 16px; } .inside-media { aspect-ratio: 16 / 9; } }
+
+/* ===== Names are never cut (Dec 2026): product-card titles and phone gallery captions wrap in full, no 2-line clamp / "…"
+   (only teaser paragraphs of news/jobs keep their clamp — the full text is one tap away) ===== */
+.tcard .tcard-t, .tgrid .tcard .tcard-t { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+@media (max-width: 560px) {
+  .g-cap b { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+}
+/* "More" sheet language grid: long names ("Bahasa Indonesia") wrap instead of ending in "…" */
+@media (max-width: 1000px) { .msheet-ln { overflow: visible; white-space: normal; text-overflow: clip; line-height: 1.2; } }
+
+/* ===== Phone tab bar height is measured (main.js / site.js set --mtab-h): page end padding and the back-to-top button follow it ===== */
+@media (max-width: 1000px) {
+  body { padding-bottom: var(--mtab-h, calc(62px + env(safe-area-inset-bottom, 0px))); }
+  .to-top { bottom: calc(var(--mtab-h, calc(62px + env(safe-area-inset-bottom, 0px))) + 14px); }
+}

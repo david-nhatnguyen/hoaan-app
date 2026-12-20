@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /documents/
+Disallow: /tools/
+Disallow: /content/
+
+Sitemap: https://hoaangroup.com/sitemap.xml

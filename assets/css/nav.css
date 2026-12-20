@@ -1,0 +1,243 @@
+/* =====================================================================
+   Hoa An Plastic — main menu (shared by the homepage, inner pages and product.html)
+   One menu everywhere: Home · About ▾ · OEM services ▾ · Products ▾ (mega) · News ▾ · Customer support · Contact.
+   Retail-style: every item has a line icon (Lucide, ISC); the hovered/open item gets a light pill;
+   panels are tiles (photo or icon + label) grouped under a title with "View all ›".
+   Markup: tools/build.py menu_items(); the homepage copy is written by the build between <!-- site-menu --> markers.
+   ===================================================================== */
+.navbar--site .navbar-inner { position: relative; }
+.navbar--site .nav-links { overflow: visible; -webkit-mask-image: none; mask-image: none; gap: 2px; }
+.navbar--site .nav-links > li { position: relative; display: flex; align-items: center; height: 100%; }
+.navbar--site .nav-links > li.has-mega { position: static; }
+
+/* ---- top items: icon + label (+ chevron), light pill on hover / open, bright bar under the current section ---- */
+.nav-hit { position: relative; isolation: isolate; display: flex; align-items: center; height: 100%; padding: 0 4px; }
+.nav-hit::before { content: ""; position: absolute; inset: 8px 0; z-index: -1; border-radius: 10px; background: rgba(255, 255, 255, 0); transition: background-color .18s ease; }
+.nav-hit::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--bright); transform: scaleX(0); transition: transform .2s ease; }
+li:hover > .nav-hit::before, li.is-open > .nav-hit::before { background: rgba(255, 255, 255, .13); }
+.nav-hit:has(> .nav-a[aria-current]):not(:has(> .nav-a[href="#top"]))::after { transform: scaleX(1); }
+.navbar--site .nav-links .nav-a {
+  display: flex; align-items: center; gap: 7px; height: auto; padding: 0 6px 0 8px; white-space: nowrap;
+  font: 600 15px/1 var(--f-body); letter-spacing: .01em; color: #fff;
+}
+.navbar--site .nav-links .nav-a::after { display: none; }
+.navbar--site .nav-links .nav-a:hover, .navbar--site .nav-links .nav-a:not([aria-current="true"]):hover { color: #fff; }
+.navbar--site .nav-links li:not(.has-dd) .nav-a { padding-inline-end: 10px; }
+.nav-ic { flex: none; width: 19px; height: 19px; opacity: .92; }
+.dd-btn { display: grid; place-items: center; width: 22px; height: 34px; margin-inline-end: 4px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .85); cursor: pointer; }
+.dd-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.dd-btn:hover { color: #fff; }
+.has-dd:hover .dd-btn svg, .has-dd.is-open .dd-btn svg { transform: rotate(180deg); }
+
+/* ---- panels ---- */
+.dd {
+  position: absolute; top: 100%; left: 0; z-index: 60; padding: 18px 20px 14px; min-width: 300px;
+  background: #fff; border-radius: 0 0 16px 16px; box-shadow: 0 26px 50px -20px rgba(8, 36, 74, .45), 0 0 0 1px rgba(18, 61, 115, .06);
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .16s ease, transform .16s ease, visibility 0s .16s;
+}
+[dir="rtl"] .dd { left: auto; right: 0; }
+.has-dd:hover > .dd, .has-dd:focus-within > .dd, .has-dd.is-open > .dd { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.dd--tiles { display: grid; gap: 14px; width: max-content; max-width: min(760px, 92vw); }
+.dd--mega { left: 0; right: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 36px; padding: 20px 24px 16px; }
+.dd ul { margin: 0; padding: 0; list-style: none; }
+
+.ddp-group { min-width: 0; }
+.ddp-h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+.navbar--site .dd .ddp-t { display: inline; padding: 0; font: 700 16px/1.3 var(--f-body); color: #1d2a3a; background: none; }
+.navbar--site .dd a.ddp-t:hover { color: var(--deep); background: none; }
+.navbar--site .dd .ddp-all { display: inline-flex; align-items: center; gap: 2px; flex: none; padding: 0; font: 400 13.5px/1.3 var(--f-body); color: #5b6b80; background: none; }
+.navbar--site .dd .ddp-all:hover { color: var(--deep); background: none; }
+.ddp-all .lu { width: 14px; height: 14px; }
+[dir="rtl"] .ddp-all .lu { transform: scaleX(-1); }
+.ddp-tiles { display: grid; grid-template-columns: repeat(auto-fill, 96px); gap: 2px 6px; }
+.navbar--site .dd .ddp-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 10px 4px 9px; border-radius: 12px;
+  font: 400 13.5px/1.3 var(--f-body); color: #1d2a3a; text-align: center; background: none; transition: background-color .15s ease, color .15s ease;
+}
+.navbar--site .dd .ddp-tile:hover { background: #f2f7fc; color: var(--deep); }
+.navbar--site .dd .ddp-tile[aria-current="page"] { background: #eaf3fb; color: var(--deep); font-weight: 600; }
+.ddp-ph, .ddp-ic { display: grid; place-items: center; width: 56px; height: 56px; flex: none; }
+.ddp-ph img { width: 56px; height: 56px; object-fit: contain; border-radius: 8px; transition: transform .2s ease; }
+.ddp-ph--wide { width: 84px; }
+.ddp-ph--wide img { width: 84px; height: 56px; object-fit: cover; border-radius: 10px; }
+.ddp-ic { border-radius: 16px; background: #eef5fb; color: var(--navy); transition: background-color .15s ease, color .15s ease; }
+.ddp-ic .lu { width: 26px; height: 26px; }
+.ddp-tile:hover .ddp-ic { background: var(--navy-gloss); color: #fff; }
+.ddp-l { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; max-width: 100%; }
+.ddp-group--oem .ddp-tiles { grid-template-columns: repeat(auto-fill, 104px); }
+.dd--tiles .ddp-tiles { grid-template-columns: repeat(var(--cols, 4), 96px); }
+.dd--tiles .ddp-group--oem .ddp-tiles { grid-template-columns: repeat(var(--cols, 4), 104px); }
+.dd--tiles .ddp-group + .ddp-group { padding-top: 12px; border-top: 1px solid #eef2f6; }
+
+/* links inside panels never pick up the homepage's dark-bar link rules */
+.navbar--site .dd a { height: auto; white-space: normal; box-shadow: none; outline: 0; }
+.navbar--site .dd a::after { display: none; }
+.navbar--site .dd a:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.navbar--site .nav-a:focus-visible, .dd-btn:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 8px; box-shadow: none; }
+.navbar--site .lang-pick select { max-width: none; }
+.nav-burger { display: none; }
+
+/* homepage: same bar, plus its search box */
+.navbar--home .navbar-inner { gap: 12px; }
+.navbar--home .search { width: 210px; }
+
+@media (min-width: 1001px) and (max-width: 1320px) {
+  .nav-ic { display: none; }
+  .navbar--site .nav-links .nav-a { font-size: 14.5px; padding-inline-start: 6px; }
+  .navbar--home .search { width: 170px; }
+  .navbar--home .lang-pick select { max-width: 110px; }
+}
+
+/* phones/tablets: a burger opens the menu as a sheet; panels open as tile grids (homepage too) */
+@media (max-width: 1000px) {
+  body.inner .navbar, .navbar--home { display: block; }
+  .navbar--home .search { display: none; }
+  .navbar--site .navbar-inner { height: 52px; }
+  .nav-burger {
+    display: grid; place-items: center; width: 42px; height: 42px; margin-inline-start: -8px; padding: 0; border: 0; border-radius: 10px;
+    background: none; color: #fff; cursor: pointer;
+  }
+  .nav-burger svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .navbar--site .nav-links {
+    position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; height: auto;
+    max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px); overflow-y: auto; padding: 6px 16px 28px;
+    background: #fff; box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .5);
+  }
+  .menu-open .navbar--site .nav-links { display: flex; }
+  .navbar--site .nav-links > li { flex-direction: column; align-items: stretch; height: auto; border-bottom: 1px solid #edf1f5; }
+  .nav-hit { height: 54px; padding: 0; }
+  .nav-hit::before, .nav-hit::after { display: none; }
+  .navbar--site .nav-links .nav-a { flex: 1; height: 54px; padding: 0 4px !important; color: #1b2533; font-size: 16px; font-weight: 600; }
+  .navbar--site .nav-links .nav-a:hover { color: var(--deep); }
+  .navbar--site .nav-links .nav-a[aria-current="page"] { color: var(--deep); }
+  .nav-ic { display: block; width: 21px; height: 21px; color: var(--navy); }
+  .dd-btn { width: 48px; height: 54px; margin: 0; color: var(--navy); }
+  .dd-btn:hover { color: var(--deep); }
+  .has-dd:hover .dd-btn svg { transform: none; }
+  .has-dd.is-open .dd-btn svg { transform: rotate(180deg); }
+  .dd, .dd--mega, .dd--tiles {
+    position: static; display: none; width: auto; max-width: none; min-width: 0; padding: 2px 0 14px; box-shadow: none; border-radius: 0;
+    opacity: 1; visibility: visible; transform: none; transition: none; grid-template-columns: 1fr; gap: 12px;
+  }
+  .has-dd.is-open > .dd { display: grid; }
+  .has-dd:hover > .dd:not(:is(.is-open > .dd)) { display: none; }
+  .ddp-tiles, .ddp-group--oem .ddp-tiles, .dd--tiles .ddp-tiles, .dd--tiles .ddp-group--oem .ddp-tiles { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); }
+  .navbar--site .dd .ddp-tile { font-size: 12.5px; padding: 8px 2px; }
+  .ddp-ph, .ddp-ic { width: 48px; height: 48px; }
+  .ddp-ph img { width: 48px; height: 48px; }
+  .ddp-ph--wide, .ddp-ph--wide img { width: 64px; height: 48px; }
+  .menu-open, .menu-open body { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .dd, .nav-hit::before, .dd-btn svg, .ddp-tile, .ddp-ic { transition: none !important; } }
+
+/* the bar gets a wider row than the page content so icon + label items and the homepage search fit on one line */
+.navbar--site .navbar-inner.container { width: min(1360px, 100% - 32px); }
+.navbar--home .search { width: 190px; }
+@media (min-width: 1001px) and (max-width: 1439px) { .navbar--home .nav-ic { display: none; } }
+@media (min-width: 1001px) and (max-width: 1160px) {
+  .navbar--home .search { width: 150px; }
+  .navbar--site .nav-links .nav-a { font-size: 14px; padding-inline: 5px 3px; }
+  .navbar--site .nav-links li:not(.has-dd) .nav-a { padding-inline-end: 6px; }
+}
+@media (max-width: 1000px) {
+  .navbar--home .nav-links { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }   /* clear the bottom tab bar */
+  .navbar--home .lang-pick { margin-inline-start: auto; }
+}
+@media (max-width: 1000px) { .navbar--site .nav-links { left: -16px; right: -16px; padding-inline: 20px; } }   /* sheet spans the full screen width */
+@media (min-width: 1001px) { [dir="rtl"] .dd--mega { left: 0; right: 0; } }
+
+/* ===== Menu v3: plain text bar (no icons); Products mega shows every line in three columns, scrolls if taller than the screen ===== */
+.nav-ic { display: none !important; }
+.navbar--site .nav-links .nav-a { padding-inline-start: 10px; }
+@media (min-width: 1001px) {
+  .dd--mega { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 28px; max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); overflow-y: auto; overscroll-behavior: contain; }
+  .dd--mega .ddp-tiles { grid-template-columns: repeat(auto-fill, 84px); }
+  .dd--mega .ddp-tile { font-size: 13px !important; padding: 8px 2px 8px !important; }
+  .dd--mega .ddp-ph, .dd--mega .ddp-ic, .dd--mega .ddp-ph img { width: 50px; height: 50px; }
+  .dd--mega .ddp-group { padding-bottom: 6px; }
+}
+
+/* ===== Footer link columns (homepage, inner pages, product.html) ===== */
+.ft-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; width: 100%; margin: 36px 0 0; padding: 30px 0 0; border-top: 1px solid rgba(255, 255, 255, .16); text-align: start; }
+.ftl-h { margin: 0 0 12px; font: 700 14px/1.2 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: #fff; }
+.ftl-col ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ftl-col li { margin: 0; }
+.ftl-col a { color: rgba(255, 255, 255, .78); font: 400 14.5px/1.4 var(--f-body); }
+.ftl-col a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .ft-links { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .ftl-col a { font-size: 14px; } }
+
+/* ===== Products mega, compact: smaller tiles and tighter spacing so all nine lines fit on one screen ===== */
+@media (min-width: 1001px) {
+  .dd--mega { gap: 4px 24px; padding: 14px 20px 10px; }
+  .dd--mega .ddp-group { padding-bottom: 4px; }
+  .dd--mega .ddp-h { margin-bottom: 2px; }
+  .navbar--site .dd--mega .ddp-t { font-size: 14.5px; }
+  .navbar--site .dd--mega .ddp-all { font-size: 12.5px; }
+  .dd--mega .ddp-tiles { grid-template-columns: repeat(auto-fill, 70px); gap: 0 4px; }
+  .navbar--site .dd--mega .ddp-tile { gap: 4px; padding: 6px 2px !important; font-size: 12px !important; line-height: 1.25; border-radius: 10px; }
+  .dd--mega .ddp-ph, .dd--mega .ddp-ic, .dd--mega .ddp-ph img { width: 40px; height: 40px; }
+  .dd--mega .ddp-ic { border-radius: 12px; }
+  .dd--mega .ddp-ic .lu { width: 20px; height: 20px; }
+  .dd--tiles { padding: 14px 18px 12px; }
+}
+
+/* ===== Products mega: every line = one row of at most five tiles ("View all" for the rest) ===== */
+.dd--mega .ddp-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+.dd--mega .ddp-l { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+@media (max-width: 1000px) {
+  .dd--mega .ddp-tiles { gap: 0 2px; }
+  .navbar--site .dd--mega .ddp-tile { font-size: 11.5px; padding: 6px 0; }
+  .dd--mega .ddp-ph, .dd--mega .ddp-ic, .dd--mega .ddp-ph img { width: 44px; height: 44px; }
+}
+
+/* ===== OEM services panel (.dd--tiles): smaller tiles, labels always shown in full (no 2-line clamp, no "…") ===== */
+.dd--tiles .ddp-l { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: none; text-wrap: balance; }
+@media (min-width: 1001px) {
+  .dd--tiles { gap: 10px; }
+  .dd--tiles .ddp-tiles { grid-template-columns: repeat(var(--cols, 4), 108px); gap: 0 4px; }
+  .dd--tiles .ddp-group--oem .ddp-tiles { grid-template-columns: repeat(var(--cols, 4), 100px); }
+  .navbar--site .dd--tiles .ddp-tile { gap: 6px; padding: 8px 4px; font-size: 13px; line-height: 1.3; border-radius: 10px; }
+  .dd--tiles .ddp-ic, .dd--tiles .ddp-ph, .dd--tiles .ddp-ph img { width: 44px; height: 44px; }
+  .dd--tiles .ddp-ic { border-radius: 12px; }
+  .dd--tiles .ddp-ic .lu { width: 21px; height: 21px; }
+  .dd--tiles .ddp-ph--wide, .dd--tiles .ddp-ph--wide img { width: 64px; height: 44px; border-radius: 8px; }
+}
+
+/* Menu panel group titles ("Hạt nhựa nguyên sinh", "Thiết bị chăn nuôi & xây dựng"…) in the standard navy */
+.navbar--site .dd .ddp-t { color: var(--navy, #123d73); }
+.navbar--site .dd a.ddp-t:hover { color: var(--deep, #064d8e); }
+
+/* ===== Desktop bar in long languages: nav.js adds nav-fit-1 / nav-fit-2 only while the bar would overflow ===== */
+@media (min-width: 1001px) {
+  .navbar--site.nav-fit-1 .navbar-inner { gap: 10px; }
+  .navbar--site.nav-fit-1 .nav-links .nav-a { font-size: 14px; letter-spacing: 0; padding-inline: 6px 2px; }
+  .navbar--site.nav-fit-1 .nav-links li:not(.has-dd) .nav-a { padding-inline-end: 6px; }
+  .navbar--site.nav-fit-1 .dd-btn { width: 18px; margin-inline-end: 2px; }
+  .navbar--home.nav-fit-1 .search { width: 140px; }
+  .navbar--site.nav-fit-2 .nav-hit { padding: 0 2px; }
+  .navbar--site.nav-fit-2 .nav-links .nav-a { font-size: 13px; padding-inline: 4px 1px; }
+  .navbar--site.nav-fit-2 .nav-links li:not(.has-dd) .nav-a { padding-inline-end: 4px; }
+  .navbar--home.nav-fit-2 .search { width: 112px; }
+}
+/* tightest step: the language pill shows its short code (as on phones), the full name stays for screen readers */
+@media (min-width: 1001px) {
+  .navbar--site.nav-fit-2 .lang-btn { max-width: none; padding-inline: 34px 30px; }
+  .navbar--site.nav-fit-2 .lang-btn-txt { font-size: 0; }
+  .navbar--site.nav-fit-2 .lang-btn-txt::after { content: attr(data-code); font: 600 13px/1 var(--f-body); letter-spacing: .04em; }
+}
+
+/* Phone/tablet menu sheet is white: the desktop hover colour (white) must not reach it.
+   On touch screens :hover sticks after a tap, which made the tapped item ("Sản phẩm") vanish. */
+@media (max-width: 1000px) {
+  .navbar--site .nav-links .nav-a:hover,
+  .navbar--site .nav-links .nav-a:not([aria-current="true"]):hover,
+  .navbar--site .nav-links .nav-a[aria-current="true"] { color: var(--deep, #064d8e); }
+  .navbar--site .nav-links .nav-a::after { display: none; }
+}
+@media (max-width: 1000px) {
+  /* the open sheet always reaches the bottom of the screen (no page peeking out under a short menu) */
+  .menu-open .navbar--site .nav-links { min-height: calc(100vh - 52px); min-height: calc(100dvh - 52px); }
+  /* tile labels shown in full on phones: no 2-line clamp / "…" */
+  .navbar--site .dd .ddp-l { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: none; text-wrap: balance; hyphens: auto; }
+}

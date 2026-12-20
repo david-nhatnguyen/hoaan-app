@@ -1,0 +1,594 @@
+[
+ {
+  "type": "category",
+  "old": "hat-nhua-nguyen-sinh",
+  "slug": "hat-nhua-nguyen-sinh",
+  "parent": null,
+  "name": {
+   "vi": "Hạt nhựa nguyên sinh",
+   "en": "Virgin Plastic Resin"
+  },
+  "intro": {
+   "vi": "Hòa An cung cấp hạt nhựa nguyên sinh các dòng PP, HDPE, PC và ABS cho doanh nghiệp sản xuất. Danh mục gồm các mã PP BJ300Z, PP K8009A, PP 105G, PP 640J, PP P700J, HDPE M200056, PC 1003R, PC 1100U và ABS GP22. Vui lòng liên hệ để nhận báo giá và tình trạng hàng hiện tại.",
+   "en": "Hoa An supplies virgin PP, HDPE, PC and ABS resin to manufacturers. The range covers PP BJ300Z, PP K8009A, PP 105G, PP 640J, PP P700J, HDPE M200056, PC 1003R, PC 1100U and ABS GP22. Contact us for current prices and availability."
+  },
+  "points": [
+   {
+    "vi": "Polypropylene (PP): BJ300Z, K8009A, 105G, 640J, P700J",
+    "en": "Polypropylene (PP): BJ300Z, K8009A, 105G, 640J, P700J"
+   },
+   {
+    "vi": "Polyethylene mật độ cao (HDPE): M200056",
+    "en": "High-density polyethylene (HDPE): M200056"
+   },
+   {
+    "vi": "Polycarbonate (PC): 1003R, 1100U",
+    "en": "Polycarbonate (PC): 1003R, 1100U"
+   },
+   {
+    "vi": "ABS: GP22",
+    "en": "ABS: GP22"
+   }
+  ],
+  "images": [],
+  "seo": {
+   "title": {
+    "vi": "Hạt nhựa nguyên sinh PP, HDPE, PC, ABS | Hòa An",
+    "en": "Virgin PP, HDPE, PC & ABS Resin | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Hạt nhựa nguyên sinh PP BJ300Z, K8009A, 105G, 640J, P700J, HDPE M200056, PC 1003R, PC 1100U, ABS GP22. Liên hệ Hòa An để nhận báo giá.",
+    "en": "Virgin plastic resin from Hoa An: PP BJ300Z, K8009A, 105G, 640J, P700J, HDPE M200056, PC 1003R, PC 1100U and ABS GP22. Ask for prices."
+   }
+  },
+  "notes": "Old category page is a product listing only (9 grades, all 'Liên hệ'); intro written from the listing. No category banner image on the old page."
+ },
+ {
+  "type": "category",
+  "old": "nhua-cong-nghiep",
+  "slug": "nhua-cong-nghiep",
+  "parent": null,
+  "name": {
+   "vi": "Nhựa công nghiệp",
+   "en": "Industrial Plastic Crates & Bins"
+  },
+  "intro": {
+   "vi": "Thùng, khay và sóng nhựa công nghiệp do Hòa An sản xuất, gồm dòng thành đặc và dòng thành rỗng, nhiều kích thước và màu sắc. Thùng đặc kín, chắc chắn, phù hợp đựng linh kiện, vận chuyển và lưu kho; thùng rỗng có thành thoáng khí cho sợi vải, phụ tùng, rau củ và trái cây.",
+   "en": "Industrial plastic crates, bins and trays molded by Hoa An, in solid-wall and ventilated designs and a wide choice of sizes and colors. Solid crates are closed and rigid for parts, shipping and storage; ventilated crates suit textiles, spare parts, vegetables and fruit."
+  },
+  "points": [
+   {
+    "vi": "Thùng đặc: thành dày, kín khít khi đậy nắp, giúp bảo vệ hàng hóa và chống thấm",
+    "en": "Solid crates: thick walls and a tight fit with the lid to protect goods and keep out moisture"
+   },
+   {
+    "vi": "Thùng rỗng: thành có lỗ thoáng, phù hợp hàng cần thông gió",
+    "en": "Ventilated crates: perforated walls for goods that need airflow"
+   },
+   {
+    "vi": "Sản xuất trên dây chuyền hiện đại, chi tiết đồng nhất giữa các sản phẩm",
+    "en": "Made on modern production lines for consistent parts from unit to unit"
+   },
+   {
+    "vi": "Bán sỉ và lẻ, giao hàng nhanh, có bảo hành sản phẩm",
+    "en": "Wholesale and retail supply, fast delivery and product warranty"
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/thung-nhua-dac-va-rong.jpg",
+    "alt": {
+     "vi": "Thùng nhựa đặc và rỗng Hòa An",
+     "en": "Hoa An solid and ventilated plastic crates"
+    }
+   },
+   {
+    "src": "https://hoaangroup.com/upload/images/thung-nhua-dac-18.jpg",
+    "alt": {
+     "vi": "Các mẫu thùng nhựa đặc nhiều kích thước",
+     "en": "Solid plastic crates in several sizes"
+    }
+   },
+   {
+    "src": "https://hoaangroup.com/upload/images/nhua-hoa-an(1).jpg",
+    "alt": {
+     "vi": "Thùng nhựa công nghiệp Hòa An",
+     "en": "Hoa An industrial plastic crates"
+    }
+   },
+   {
+    "src": "local:nhua-cong-nghiep-02",
+    "alt": {
+     "vi": "Nhựa công nghiệp",
+     "en": "Industrial Plastic Crates & Bins"
+    }
+   },
+   {
+    "src": "local:nhua-cong-nghiep-03",
+    "alt": {
+     "vi": "Nhựa công nghiệp",
+     "en": "Industrial Plastic Crates & Bins"
+    }
+   },
+   {
+    "src": "local:nhua-cong-nghiep-07",
+    "alt": {
+     "vi": "Nhựa công nghiệp",
+     "en": "Industrial Plastic Crates & Bins"
+    }
+   },
+   {
+    "src": "local:nhua-cong-nghiep-08",
+    "alt": {
+     "vi": "Nhựa công nghiệp",
+     "en": "Industrial Plastic Crates & Bins"
+    }
+   },
+   {
+    "src": "local:nhua-cong-nghiep-09",
+    "alt": {
+     "vi": "Nhựa công nghiệp",
+     "en": "Industrial Plastic Crates & Bins"
+    }
+   },
+   {
+    "src": "local:nhua-cong-nghiep-11",
+    "alt": {
+     "vi": "Nhựa công nghiệp",
+     "en": "Industrial Plastic Crates & Bins"
+    }
+   },
+   {
+    "src": "local:nhua-cong-nghiep-17",
+    "alt": {
+     "vi": "Nhựa công nghiệp",
+     "en": "Industrial Plastic Crates & Bins"
+    }
+   },
+   {
+    "src": "local:nhua-cong-nghiep-19",
+    "alt": {
+     "vi": "Nhựa công nghiệp",
+     "en": "Industrial Plastic Crates & Bins"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng, khay nhựa công nghiệp đặc và rỗng | Hòa An",
+    "en": "Industrial Plastic Crates & Bins | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Thùng, khay, sóng nhựa công nghiệp thành đặc và thành rỗng do Hòa An sản xuất: nhiều kích thước, màu sắc, bán sỉ lẻ, giao nhanh, có bảo hành.",
+    "en": "Solid-wall and ventilated industrial plastic crates, bins and trays made by Hoa An in Vietnam. Many sizes and colors, wholesale supply, fast delivery."
+   }
+  },
+  "notes": "Intro and points condensed from the long SEO article on the old category page (solid vs ventilated crates, distribution, wholesale/retail, fast delivery, warranty). The article's claim of 'decades of service life' was dropped as unsupported filler."
+ },
+ {
+  "type": "category",
+  "old": "khay-nhua-dac-song-dac",
+  "slug": "khay-nhua-dac-song-dac",
+  "parent": "nhua-cong-nghiep",
+  "name": {
+   "vi": "Khay nhựa đặc, sóng đặc",
+   "en": "Solid-Wall Plastic Crates"
+  },
+  "intro": {
+   "vi": "Dòng thùng, khay nhựa thành đặc của Hòa An, phù hợp đựng linh kiện, vận chuyển và lưu kho. Danh mục gồm các mã A3, B2, B3, B4, B7, B8, B9, B10, HS019 và HS026.",
+   "en": "Hoa An's solid-wall plastic crates and trays for parts handling, shipping and storage. The range includes models A3, B2, B3, B4, B7, B8, B9, B10, HS019 and HS026."
+  },
+  "points": [
+   {
+    "vi": "Thành kín, chắc chắn, bảo vệ hàng hóa bên trong",
+    "en": "Closed, rigid walls that protect the contents"
+   },
+   {
+    "vi": "Nhiều kích thước: A3, B2, B3, B4, B7, B8, B9, B10, HS019, HS026",
+    "en": "Several sizes: A3, B2, B3, B4, B7, B8, B9, B10, HS019, HS026"
+   }
+  ],
+  "images": [],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc, sóng nhựa bít B2–B10, HS026 | Hòa An",
+    "en": "Solid Plastic Crates B2–B10, HS019, HS026 | Hoa An"
+   },
+   "description": {
+    "vi": "Thùng nhựa đặc, sóng nhựa bít Hòa An: các mã A3, B2, B3, B4, B7, B8, B9, B10, HS019, HS026 cho linh kiện, vận chuyển và lưu kho hàng hóa.",
+    "en": "Solid-wall plastic crates from Hoa An: models A3, B2, B3, B4, B7, B8, B9, B10, HS019 and HS026 for parts handling, shipping and warehouse storage."
+   }
+  },
+  "notes": "The description text on the old page is actually about the ventilated crate HS014 (610 x 420 x 250 mm, virgin resin, UV stabilizer), which belongs to khay-nhua-rong-song-nhua, so it was not used. Intro written from the product listing; the solid-crate benefits come from the parent page. Image thung-nhua-rong-hs014.jpg on this page shows HS014 and was left out."
+ },
+ {
+  "type": "category",
+  "old": "khay-nhua-rong-song-nhua",
+  "slug": "khay-nhua-rong-song-nhua",
+  "parent": "nhua-cong-nghiep",
+  "name": {
+   "vi": "Khay nhựa rỗng, sóng nhựa",
+   "en": "Ventilated Plastic Crates"
+  },
+  "intro": {
+   "vi": "Dòng thùng, sóng nhựa thành rỗng của Hòa An, có thành thoáng khí, phù hợp đựng sợi vải, phụ tùng, rau củ và trái cây. Danh mục gồm các mã HS005, HS010, HS012 và HS014.",
+   "en": "Hoa An's ventilated plastic crates with open, perforated walls for textiles, spare parts, vegetables and fruit. The range includes models HS005, HS010, HS012 and HS014."
+  },
+  "points": [
+   {
+    "vi": "Thành có lỗ thoáng, giúp hàng hóa thông gió",
+    "en": "Perforated walls keep goods ventilated"
+   },
+   {
+    "vi": "Các mã HS005, HS010, HS012, HS014",
+    "en": "Models HS005, HS010, HS012, HS014"
+   }
+  ],
+  "images": [],
+  "seo": {
+   "title": {
+    "vi": "Sóng nhựa rỗng, thùng nhựa HS005–HS014 | Hòa An",
+    "en": "Ventilated Plastic Crates HS005–HS014 | Hoa An"
+   },
+   "description": {
+    "vi": "Sóng nhựa rỗng, thùng nhựa thành thoáng Hòa An: các mã HS005, HS010, HS012, HS014 cho sợi vải, phụ tùng, rau củ và trái cây. Liên hệ báo giá.",
+    "en": "Ventilated plastic crates from Hoa An: models HS005, HS010, HS012 and HS014 for textiles, spare parts, vegetables and fruit. Contact us for a quote."
+   }
+  },
+  "notes": "Old page is a product listing only (4 items). Intro written from the listing; the ventilated-crate uses come from the parent page nhua-cong-nghiep."
+ },
+ {
+  "type": "category",
+  "old": "khay-linh-kien",
+  "slug": "khay-linh-kien",
+  "parent": "nhua-cong-nghiep",
+  "name": {
+   "vi": "Khay linh kiện",
+   "en": "Plastic Parts Bins"
+  },
+  "intro": {
+   "vi": "Khay, thùng nhựa đựng linh kiện do Hòa An sản xuất với nhiều kích thước, dùng để phân loại và lưu trữ linh kiện, vật tư trong nhà máy, kho và cửa hàng. Danh mục gồm các mã A2, A3 CT, A4, A5, A6, A8, A9, B1, B12, HA001, YM003 và YM006.",
+   "en": "Plastic parts bins and trays molded by Hoa An in many sizes, for sorting and storing components and supplies in factories, warehouses and shops. The range includes A2, A3 CT, A4, A5, A6, A8, A9, B1, B12, HA001, YM003 and YM006."
+  },
+  "points": [
+   {
+    "vi": "Dòng khay A: A2, A3 CT, A4, A5, A6, A8, A9",
+    "en": "A series: A2, A3 CT, A4, A5, A6, A8, A9"
+   },
+   {
+    "vi": "Các mã khác: B1, B12, HA001, YM003, YM006",
+    "en": "Other models: B1, B12, HA001, YM003, YM006"
+   }
+  ],
+  "images": [
+   {
+    "src": "local:khay-linh-kien-26",
+    "alt": {
+     "vi": "Khay linh kiện",
+     "en": "Plastic Parts Bins"
+    }
+   },
+   {
+    "src": "local:khay-linh-kien-28",
+    "alt": {
+     "vi": "Khay linh kiện",
+     "en": "Plastic Parts Bins"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Khay nhựa linh kiện A2–A9, B1, YM006 | Hòa An",
+    "en": "Plastic Parts Bins A2–A9, B1, YM006 | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Khay nhựa đựng linh kiện Hòa An: các mã A2, A3 CT, A4, A5, A6, A8, A9, B1, B12, HA001, YM003, YM006 để phân loại, lưu trữ linh kiện, vật tư.",
+    "en": "Plastic parts bins from Hoa An: A2, A3 CT, A4, A5, A6, A8, A9, B1, B12, HA001, YM003 and YM006 for sorting and storing parts in factories and warehouses."
+   }
+  },
+  "notes": "Old page is a product listing only (12 items). Intro written from the listing; the use (sorting/storing components) comes from the parent page. One listing item is titled just 'Khay nhựa' with image khay-linh-kien-a5 (assumed A5)."
+ },
+ {
+  "type": "category",
+  "old": "vo-thung-son",
+  "slug": "vo-thung-son",
+  "parent": null,
+  "name": {
+   "vi": "Vỏ thùng sơn",
+   "en": "Plastic Paint Pails"
+  },
+  "intro": {
+   "vi": "Vỏ thùng sơn nhựa do Hòa An sản xuất, với các dung tích 1 L, 4 L, 5 L, 10 L, 12 L, 15 L và 18 L, trong đó có mẫu 15 L dành cho Jotun.",
+   "en": "Plastic paint pails molded by Hoa An in 1 L, 4 L, 5 L, 10 L, 12 L, 15 L and 18 L capacities, including a 15 L pail made for Jotun."
+  },
+  "points": [
+   {
+    "vi": "Dung tích: 1 L, 4 L, 5 L, 10 L, 12 L, 15 L, 18 L",
+    "en": "Capacities: 1 L, 4 L, 5 L, 10 L, 12 L, 15 L, 18 L"
+   },
+   {
+    "vi": "Mẫu 15 L Jotun",
+    "en": "15 L Jotun pail"
+   }
+  ],
+  "images": [
+   {
+    "src": "local:vo-thung-son-22",
+    "alt": {
+     "vi": "Vỏ thùng sơn",
+     "en": "Plastic Paint Pails"
+    }
+   },
+   {
+    "src": "local:vo-thung-son-24",
+    "alt": {
+     "vi": "Vỏ thùng sơn",
+     "en": "Plastic Paint Pails"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Vỏ thùng sơn nhựa 1–18 lít | Hòa An Plastic",
+    "en": "Plastic Paint Pails 1 L to 18 L | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Vỏ thùng sơn nhựa Hòa An dung tích 1 L, 4 L, 5 L, 10 L, 12 L, 15 L (Jotun) và 18 L, sản xuất tại Bắc Ninh. Liên hệ để nhận báo giá vỏ thùng sơn.",
+    "en": "Plastic paint pails from Hoa An in 1 L, 4 L, 5 L, 10 L, 12 L, 15 L (Jotun) and 18 L capacities, molded in Bac Ninh, Vietnam. Contact us for a quote."
+   }
+  },
+  "notes": "Old page is a product listing only (7 items). Intro written from the listing."
+ },
+ {
+  "type": "category",
+  "old": "nhua-cong-nghiep-thiet-bi-chan-nuoi-xay-dung",
+  "slug": "nhua-cong-nghiep-thiet-bi-chan-nuoi-xay-dung",
+  "parent": null,
+  "name": {
+   "vi": "Nhựa công nghiệp, thiết bị chăn nuôi, xây dựng",
+   "en": "Plastic Products for Livestock & Construction"
+  },
+  "intro": {
+   "vi": "Sản phẩm nhựa cho chăn nuôi, nông nghiệp và xây dựng do Hòa An sản xuất, gồm sàn nhựa nuôi heo, khay rổ đựng con giống, rổ đựng hoa quả và khuôn gạch.",
+   "en": "Plastic products for livestock farming, agriculture and construction made by Hoa An, covering plastic pig flooring, baskets for breeding stock, fruit baskets and brick molds."
+  },
+  "points": [
+   {
+    "vi": "Sàn nhựa: sàn nuôi heo",
+    "en": "Plastic flooring: pig flooring"
+   },
+   {
+    "vi": "Khay rổ đựng con giống",
+    "en": "Baskets for breeding stock"
+   },
+   {
+    "vi": "Rổ đựng hoa quả",
+    "en": "Fruit baskets"
+   },
+   {
+    "vi": "Khuôn gạch",
+    "en": "Brick molds"
+   }
+  ],
+  "images": [],
+  "seo": {
+   "title": {
+    "vi": "Sàn nhựa nuôi heo, rổ nhựa, khuôn gạch | Hòa An",
+    "en": "Plastic Pig Flooring, Baskets & Brick Molds | Hoa An"
+   },
+   "description": {
+    "vi": "Sản phẩm nhựa cho chăn nuôi và xây dựng của Hòa An: sàn nhựa nuôi heo, khay rổ đựng con giống, rổ đựng hoa quả, khuôn gạch. Liên hệ báo giá.",
+    "en": "Plastic products for livestock and construction from Hoa An: pig flooring, baskets for breeding stock, fruit baskets and brick molds. Ask for a quote."
+   }
+  },
+  "notes": "Old page lists a single product (Sàn nuôi heo). Intro names the four subcategories from the site menu; three of them are empty on the old site."
+ },
+ {
+  "type": "category",
+  "old": "khay-ro-dung-con-giong",
+  "slug": "khay-ro-dung-con-giong",
+  "parent": "nhua-cong-nghiep-thiet-bi-chan-nuoi-xay-dung",
+  "name": {
+   "vi": "Khay rổ đựng con giống",
+   "en": "Baskets for Breeding Stock"
+  },
+  "intro": {
+   "vi": "Khay, rổ nhựa dùng để đựng và vận chuyển con giống, do Hòa An sản xuất.",
+   "en": "Plastic trays and baskets for holding and transporting breeding stock, made by Hoa An."
+  },
+  "points": [],
+  "images": [],
+  "seo": {
+   "title": {
+    "vi": "Khay rổ nhựa đựng con giống | Hòa An Plastic",
+    "en": "Plastic Baskets for Breeding Stock | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Khay, rổ nhựa đựng con giống do Hòa An sản xuất tại Bắc Ninh. Liên hệ Hòa An để được tư vấn mẫu mã, kích thước và báo giá khay rổ đựng con giống.",
+    "en": "Plastic trays and baskets for breeding stock, made by Hoa An in Bac Ninh, Vietnam. Contact Hoa An for available models, sizes and a price quotation."
+   }
+  },
+  "notes": "Old category page is empty (no text, no products). Intro is a neutral one-sentence description of the category name only; client should supply content and products."
+ },
+ {
+  "type": "category",
+  "old": "ro-dung-hoa-qua",
+  "slug": "ro-dung-hoa-qua",
+  "parent": "nhua-cong-nghiep-thiet-bi-chan-nuoi-xay-dung",
+  "name": {
+   "vi": "Rổ đựng hoa quả",
+   "en": "Plastic Fruit Baskets"
+  },
+  "intro": {
+   "vi": "Rổ nhựa đựng hoa quả do Hòa An sản xuất.",
+   "en": "Plastic fruit baskets made by Hoa An."
+  },
+  "points": [],
+  "images": [],
+  "seo": {
+   "title": {
+    "vi": "Rổ nhựa đựng hoa quả | Hòa An Plastic",
+    "en": "Plastic Fruit Baskets | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Rổ nhựa đựng hoa quả do Hòa An sản xuất tại Bắc Ninh. Liên hệ Hòa An để được tư vấn mẫu mã, kích thước và nhận báo giá rổ nhựa đựng hoa quả.",
+    "en": "Plastic fruit baskets made by Hoa An in Bac Ninh, Vietnam. Contact Hoa An to ask about available models and sizes and to receive a price quotation."
+   }
+  },
+  "notes": "Old category page is empty (no text, no products). Intro is a neutral one-sentence description of the category name only."
+ },
+ {
+  "type": "category",
+  "old": "khuon-gach",
+  "slug": "khuon-gach",
+  "parent": "nhua-cong-nghiep-thiet-bi-chan-nuoi-xay-dung",
+  "name": {
+   "vi": "Khuôn gạch",
+   "en": "Plastic Brick Molds"
+  },
+  "intro": {
+   "vi": "Khuôn gạch bằng nhựa do Hòa An sản xuất.",
+   "en": "Plastic brick molds made by Hoa An."
+  },
+  "points": [],
+  "images": [],
+  "seo": {
+   "title": {
+    "vi": "Khuôn gạch nhựa | Hòa An Plastic",
+    "en": "Plastic Brick Molds | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Khuôn gạch nhựa do Hòa An sản xuất tại Bắc Ninh. Liên hệ Hòa An để được tư vấn mẫu mã, kích thước và nhận báo giá khuôn gạch nhựa phù hợp nhu cầu.",
+    "en": "Plastic brick molds made by Hoa An in Bac Ninh, Vietnam. Contact Hoa An to ask about available models and sizes and to receive a price quotation."
+   }
+  },
+  "notes": "Old category page is empty (no text, no products). Intro is a neutral one-sentence description of the category name only."
+ },
+ {
+  "type": "category",
+  "old": "san-nhua",
+  "slug": "san-nhua",
+  "parent": "nhua-cong-nghiep-thiet-bi-chan-nuoi-xay-dung",
+  "name": {
+   "vi": "Sàn nhựa",
+   "en": "Plastic Flooring"
+  },
+  "intro": {
+   "vi": "Sàn nhựa do Hòa An sản xuất, hiện gồm sàn nhựa nuôi heo.",
+   "en": "Plastic flooring made by Hoa An, currently including plastic pig flooring."
+  },
+  "points": [
+   {
+    "vi": "Sàn nuôi heo",
+    "en": "Pig flooring"
+   }
+  ],
+  "images": [],
+  "seo": {
+   "title": {
+    "vi": "Sàn nhựa nuôi heo | Hòa An Plastic",
+    "en": "Plastic Pig Flooring | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Sàn nhựa nuôi heo do Hòa An sản xuất tại Bắc Ninh, dùng cho chuồng trại chăn nuôi. Liên hệ Hòa An để được tư vấn và nhận báo giá sàn nhựa.",
+    "en": "Plastic pig flooring made by Hoa An in Bac Ninh, Vietnam, for livestock pens and barns. Contact Hoa An for product details and a price quotation."
+   }
+  },
+  "notes": "Old page lists one product (Sàn nuôi heo), no text. Intro written from the listing."
+ },
+ {
+  "type": "category",
+  "old": "vo-xo-dau-mo",
+  "slug": "vo-xo-dau-mo",
+  "parent": null,
+  "name": {
+   "vi": "Vỏ xô dầu, mỡ",
+   "en": "Oil & Grease Pails"
+  },
+  "intro": {
+   "vi": "Vỏ xô, thùng nhựa đựng dầu nhớt và mỡ do Hòa An sản xuất, gồm thùng đựng dầu 20 L và thùng đựng mỡ 20 L.",
+   "en": "Plastic pails for lubricating oil and grease made by Hoa An, including a 20 L oil pail and a 20 L grease pail."
+  },
+  "points": [
+   {
+    "vi": "Thùng đựng dầu 20 L",
+    "en": "20 L oil pail"
+   },
+   {
+    "vi": "Thùng đựng mỡ 20 L",
+    "en": "20 L grease pail"
+   }
+  ],
+  "images": [],
+  "seo": {
+   "title": {
+    "vi": "Vỏ xô nhựa đựng dầu nhớt, mỡ 20 lít | Hòa An",
+    "en": "20 L Plastic Oil & Grease Pails | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Vỏ xô, thùng nhựa đựng dầu nhớt và mỡ 20 lít do Hòa An sản xuất tại Bắc Ninh. Liên hệ Hòa An để được tư vấn và nhận báo giá vỏ xô dầu, mỡ.",
+    "en": "Plastic pails for lubricating oil and grease, 20 L, made by Hoa An in Bac Ninh, Vietnam. Contact Hoa An for product details and a price quotation."
+   }
+  },
+  "notes": "Old page is a product listing only (2 items). Intro written from the listing."
+ },
+ {
+  "type": "category",
+  "old": "vo-xo-dau-nhot",
+  "slug": "vo-xo-dau-nhot",
+  "parent": "vo-xo-dau-mo",
+  "name": {
+   "vi": "Vỏ xô dầu nhớt",
+   "en": "Lubricant Oil Pails"
+  },
+  "intro": {
+   "vi": "Vỏ xô, thùng nhựa đựng dầu nhớt do Hòa An sản xuất, hiện gồm thùng đựng dầu 20 L.",
+   "en": "Plastic pails for lubricating oil made by Hoa An, currently including a 20 L oil pail."
+  },
+  "points": [
+   {
+    "vi": "Thùng đựng dầu 20 L",
+    "en": "20 L oil pail"
+   }
+  ],
+  "images": [],
+  "seo": {
+   "title": {
+    "vi": "Vỏ xô nhựa đựng dầu nhớt 20 lít | Hòa An",
+    "en": "20 L Plastic Lubricant Oil Pails | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Vỏ xô, thùng nhựa đựng dầu nhớt 20 lít do Hòa An sản xuất tại Bắc Ninh. Liên hệ Hòa An để được tư vấn mẫu mã và nhận báo giá vỏ xô dầu nhớt.",
+    "en": "Plastic pails for lubricating oil, 20 L, made by Hoa An in Bac Ninh, Vietnam. Contact Hoa An to ask about available models and to receive a quotation."
+   }
+  },
+  "notes": "Old page lists one product (Thùng đựng dầu 20l), no text. Intro written from the listing."
+ },
+ {
+  "type": "category",
+  "old": "vo-xo-mo",
+  "slug": "vo-xo-mo",
+  "parent": "vo-xo-dau-mo",
+  "name": {
+   "vi": "Vỏ xô mỡ",
+   "en": "Grease Pails"
+  },
+  "intro": {
+   "vi": "Vỏ xô nhựa đựng mỡ do Hòa An sản xuất.",
+   "en": "Plastic grease pails made by Hoa An."
+  },
+  "points": [],
+  "images": [],
+  "seo": {
+   "title": {
+    "vi": "Vỏ xô nhựa đựng mỡ | Hòa An Plastic",
+    "en": "Plastic Grease Pails | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Vỏ xô nhựa đựng mỡ do Hòa An sản xuất tại Bắc Ninh. Liên hệ Hòa An để được tư vấn mẫu mã, dung tích và nhận báo giá vỏ xô mỡ phù hợp nhu cầu.",
+    "en": "Plastic grease pails made by Hoa An in Bac Ninh, Vietnam. Contact Hoa An to ask about available models and capacities and to receive a quotation."
+   }
+  },
+  "notes": "Old category page is empty (no text, no products). Intro is a neutral one-sentence description of the category name only. Note: the 20 L grease pail (thung-dung-mo-20l) is listed only under the parent vo-xo-dau-mo on the old site; it would logically belong here."
+ }
+]

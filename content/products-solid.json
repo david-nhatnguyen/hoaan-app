@@ -1,0 +1,1439 @@
+[
+ {
+  "type": "product",
+  "old": "khay-nhua-a3",
+  "slug": "khay-nhua-a3",
+  "category": "khay-nhua-dac-song-dac",
+  "model": "A3",
+  "name": {
+   "vi": "Thùng nhựa đặc A3",
+   "en": "A3 Solid Plastic Crate"
+  },
+  "summary": {
+   "vi": "Thùng nhựa đặc A3 kích thước 378 × 305 × 153 mm, làm từ 100% nhựa nguyên sinh có phụ gia chống UV, dùng cho nhà máy linh kiện, phụ tùng và cơ khí.",
+   "en": "The A3 solid plastic crate measures 378 × 305 × 153 mm and is moulded from 100% virgin resin with UV stabiliser for electronics, auto-parts and engineering plants."
+  },
+  "specs": [
+   {
+    "k": {
+     "vi": "Kích thước ngoài",
+     "en": "Outer dimensions"
+    },
+    "v": {
+     "vi": "378 × 305 × 153 mm",
+     "en": "378 × 305 × 153 mm"
+    }
+   },
+   {
+    "k": {
+     "vi": "Chất liệu",
+     "en": "Material"
+    },
+    "v": {
+     "vi": "100% hạt nhựa nguyên sinh, có phụ gia chống tia UV",
+     "en": "100% virgin plastic resin with UV stabiliser"
+    }
+   },
+   {
+    "k": {
+     "vi": "Màu sắc",
+     "en": "Colors"
+    },
+    "v": {
+     "vi": "Nhiều màu tươi sáng",
+     "en": "Multiple bright colours"
+    }
+   }
+  ],
+  "highlights": [
+   {
+    "vi": "100% nhựa nguyên sinh, có phụ gia chống tia UV",
+    "en": "100% virgin resin with UV stabiliser"
+   },
+   {
+    "vi": "Thiết kế gọn, thông minh, phù hợp kệ và dây chuyền",
+    "en": "Compact, well-thought-out design for shelving and production lines"
+   },
+   {
+    "vi": "Nhiều lựa chọn màu sắc tươi sáng",
+    "en": "Wide choice of bright colours"
+   },
+   {
+    "vi": "Hỗ trợ tư vấn sản phẩm và bảo hành",
+    "en": "Product advice and warranty support"
+   }
+  ],
+  "applications": [
+   {
+    "vi": "Sản xuất linh kiện điện tử",
+    "en": "Electronic component manufacturing"
+   },
+   {
+    "vi": "Phụ tùng ô tô, xe máy",
+    "en": "Automotive and motorcycle parts"
+   },
+   {
+    "vi": "Cơ khí chính xác, chế tạo",
+    "en": "Precision engineering and fabrication"
+   },
+   {
+    "vi": "Nhà máy FDI trong khu công nghiệp",
+    "en": "FDI factories in industrial parks"
+   }
+  ],
+  "faq": [
+   {
+    "q": {
+     "vi": "Thùng A3 làm từ chất liệu gì?",
+     "en": "What is the A3 made of?"
+    },
+    "a": {
+     "vi": "Thùng được sản xuất từ 100% hạt nhựa nguyên sinh, có phụ gia chống tia UV.",
+     "en": "It is moulded from 100% virgin resin with a UV stabiliser."
+    }
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/a3__1_-removebg-preview.png",
+    "alt": {
+     "vi": "Thùng nhựa đặc A3 Hòa An Plastic",
+     "en": "Hoa An Plastic A3 solid plastic crate"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc A3 378×305×153 mm | Hòa An Plastic",
+    "en": "A3 Solid Plastic Crate 378×305×153 mm | Hoa An"
+   },
+   "description": {
+    "vi": "Thùng nhựa đặc A3 378 × 305 × 153 mm, 100% nhựa nguyên sinh chống UV, nhiều màu. Dùng cho nhà máy linh kiện điện tử, phụ tùng ô tô.",
+    "en": "A3 solid plastic crate, 378 × 305 × 153 mm, 100% virgin resin with UV stabiliser, many colours. Built for electronics and auto-parts factories."
+   }
+  }
+ },
+ {
+  "type": "product",
+  "old": "thung-nhua-b2",
+  "slug": "thung-nhua-b2",
+  "category": "khay-nhua-dac-song-dac",
+  "model": "B2",
+  "name": {
+   "vi": "Thùng nhựa đặc B2",
+   "en": "B2 Solid Plastic Crate"
+  },
+  "summary": {
+   "vi": "Thùng nhựa đặc B2 (sóng nhựa bít B2) kích thước 455 × 270 × 120 mm, có nắp đậy, làm từ 100% nhựa nguyên sinh chống UV với gân tăng cứng chịu lực.",
+   "en": "The B2 solid plastic crate (closed-wall box) measures 455 × 270 × 120 mm, comes with a lid and is moulded from 100% virgin, UV-stabilised resin with reinforcing ribs."
+  },
+  "specs": [
+   {
+    "k": {
+     "vi": "Kích thước ngoài",
+     "en": "Outer dimensions"
+    },
+    "v": {
+     "vi": "455 × 270 × 120 mm",
+     "en": "455 × 270 × 120 mm"
+    }
+   },
+   {
+    "k": {
+     "vi": "Chất liệu",
+     "en": "Material"
+    },
+    "v": {
+     "vi": "100% hạt nhựa nguyên sinh, có phụ gia chống tia UV",
+     "en": "100% virgin plastic resin with UV stabiliser"
+    }
+   },
+   {
+    "k": {
+     "vi": "Nắp",
+     "en": "Lid"
+    },
+    "v": {
+     "vi": "Có nắp đậy",
+     "en": "Lid available"
+    }
+   },
+   {
+    "k": {
+     "vi": "Màu sắc",
+     "en": "Colors"
+    },
+    "v": {
+     "vi": "Nhiều màu",
+     "en": "Multiple colours"
+    }
+   }
+  ],
+  "highlights": [
+   {
+    "vi": "Gân tăng cứng bố trí hợp lý, chịu lực bền bỉ trong môi trường khắc nghiệt",
+    "en": "Strategically placed reinforcing ribs for durable load-bearing in harsh conditions"
+   },
+   {
+    "vi": "100% nhựa nguyên sinh, có phụ gia chống tia UV",
+    "en": "100% virgin resin with UV stabiliser"
+   },
+   {
+    "vi": "Có nắp đậy bảo vệ hàng hóa",
+    "en": "Lid protects the contents"
+   },
+   {
+    "vi": "Nhiều màu sắc tươi sáng; bề mặt bóng, dễ in logo và gắn card",
+    "en": "Wide choice of bright colours; glossy surface ready for logos and label cards"
+   }
+  ],
+  "applications": [
+   {
+    "vi": "Sản xuất linh kiện điện tử",
+    "en": "Electronic component manufacturing"
+   },
+   {
+    "vi": "Phụ tùng ô tô, xe máy",
+    "en": "Automotive and motorcycle parts"
+   },
+   {
+    "vi": "Cơ khí chính xác, chế tạo",
+    "en": "Precision engineering and fabrication"
+   }
+  ],
+  "faq": [
+   {
+    "q": {
+     "vi": "Có thể in logo lên thùng B2 không?",
+     "en": "Can our logo be printed on the B2?"
+    },
+    "a": {
+     "vi": "Có. Bề mặt thùng bóng, dễ in logo, gắn card và ký hiệu theo yêu cầu.",
+     "en": "Yes. The smooth, glossy surface takes custom logos, label cards and markings on request."
+    }
+   },
+   {
+    "q": {
+     "vi": "Thùng B2 làm từ chất liệu gì?",
+     "en": "What is the B2 made of?"
+    },
+    "a": {
+     "vi": "Thùng được sản xuất từ 100% hạt nhựa nguyên sinh, có phụ gia chống tia UV.",
+     "en": "It is moulded from 100% virgin resin with a UV stabiliser."
+    }
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/z3438507714162-f6631f432a3570b4df644ecd9edb744c_(1).jpg",
+    "alt": {
+     "vi": "Thùng nhựa đặc B2 có nắp",
+     "en": "B2 solid plastic crate with lid"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc B2 455×270×120 mm có nắp | Hòa An",
+    "en": "B2 Solid Plastic Crate with Lid 455×270×120 mm"
+   },
+   "description": {
+    "vi": "Thùng nhựa đặc B2 455 × 270 × 120 mm có nắp đậy, 100% nhựa nguyên sinh chống UV, gân tăng cứng, in logo theo yêu cầu. Hòa An Plastic.",
+    "en": "B2 solid plastic crate, 455 × 270 × 120 mm, with lid. 100% virgin UV-stabilised resin, reinforcing ribs, custom logo printing. Hoa An Plastic."
+   }
+  }
+ },
+ {
+  "type": "product",
+  "old": "thung-nhua-b3-",
+  "slug": "thung-nhua-b3",
+  "category": "khay-nhua-dac-song-dac",
+  "model": "B3",
+  "name": {
+   "vi": "Thùng nhựa đặc B3",
+   "en": "B3 Solid Plastic Crate"
+  },
+  "summary": {
+   "vi": "Thùng nhựa đặc B3 kích thước 460 × 330 × 182 mm, làm từ 100% nhựa nguyên sinh chống UV, gân tăng cứng cho độ bền cao trong môi trường khắc nghiệt.",
+   "en": "The B3 solid plastic crate measures 460 × 330 × 182 mm and is moulded from 100% virgin, UV-stabilised resin with reinforcing ribs for long service in tough environments."
+  },
+  "specs": [
+   {
+    "k": {
+     "vi": "Kích thước ngoài",
+     "en": "Outer dimensions"
+    },
+    "v": {
+     "vi": "460 × 330 × 182 mm",
+     "en": "460 × 330 × 182 mm"
+    }
+   },
+   {
+    "k": {
+     "vi": "Chất liệu",
+     "en": "Material"
+    },
+    "v": {
+     "vi": "100% hạt nhựa nguyên sinh, có phụ gia chống tia UV",
+     "en": "100% virgin plastic resin with UV stabiliser"
+    }
+   },
+   {
+    "k": {
+     "vi": "Màu sắc",
+     "en": "Colors"
+    },
+    "v": {
+     "vi": "Nhiều màu tươi sáng",
+     "en": "Multiple bright colours"
+    }
+   }
+  ],
+  "highlights": [
+   {
+    "vi": "Gân tăng cứng bố trí hợp lý, chịu lực bền bỉ trong môi trường khắc nghiệt",
+    "en": "Strategically placed reinforcing ribs for durable load-bearing in harsh conditions"
+   },
+   {
+    "vi": "100% nhựa nguyên sinh, có phụ gia chống tia UV",
+    "en": "100% virgin resin with UV stabiliser"
+   },
+   {
+    "vi": "Nhiều màu sắc tươi sáng; bề mặt bóng, dễ in logo và gắn card",
+    "en": "Wide choice of bright colours; glossy surface ready for logos and label cards"
+   },
+   {
+    "vi": "Hỗ trợ tư vấn sản phẩm và bảo hành",
+    "en": "Product advice and warranty support"
+   }
+  ],
+  "applications": [
+   {
+    "vi": "Sản xuất linh kiện điện tử",
+    "en": "Electronic component manufacturing"
+   },
+   {
+    "vi": "Phụ tùng ô tô, xe máy",
+    "en": "Automotive and motorcycle parts"
+   },
+   {
+    "vi": "Cơ khí chính xác, chế tạo",
+    "en": "Precision engineering and fabrication"
+   }
+  ],
+  "faq": [
+   {
+    "q": {
+     "vi": "Có thể in logo lên thùng B3 không?",
+     "en": "Can our logo be printed on the B3?"
+    },
+    "a": {
+     "vi": "Có. Bề mặt thùng bóng, dễ in logo, gắn card và ký hiệu theo yêu cầu.",
+     "en": "Yes. The smooth, glossy surface takes custom logos, label cards and markings on request."
+    }
+   },
+   {
+    "q": {
+     "vi": "Thùng B3 làm từ chất liệu gì?",
+     "en": "What is the B3 made of?"
+    },
+    "a": {
+     "vi": "Thùng được sản xuất từ 100% hạt nhựa nguyên sinh, có phụ gia chống tia UV.",
+     "en": "It is moulded from 100% virgin resin with a UV stabiliser."
+    }
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/b3__2_-removebg-preview.png",
+    "alt": {
+     "vi": "Thùng nhựa đặc B3 Hòa An Plastic",
+     "en": "Hoa An Plastic B3 solid plastic crate"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc B3 460×330×182 mm | Hòa An Plastic",
+    "en": "B3 Solid Plastic Crate 460×330×182 mm | Hoa An"
+   },
+   "description": {
+    "vi": "Thùng nhựa đặc B3 460 × 330 × 182 mm, 100% nhựa nguyên sinh chống UV, gân tăng cứng, nhiều màu, in logo và gắn card theo yêu cầu.",
+    "en": "B3 solid plastic crate, 460 × 330 × 182 mm, 100% virgin UV-stabilised resin, reinforced ribs, many colours, custom logo and label cards."
+   }
+  }
+ },
+ {
+  "type": "product",
+  "old": "thung-nhua-b4",
+  "slug": "thung-nhua-b4",
+  "category": "khay-nhua-dac-song-dac",
+  "model": "B4",
+  "name": {
+   "vi": "Thùng nhựa đặc B4",
+   "en": "B4 Solid Plastic Crate"
+  },
+  "summary": {
+   "vi": "Thùng nhựa đặc B4 (sóng nhựa bít B4) kích thước 510 × 340 × 170 mm, thành kín có nắp đậy, làm từ 100% nhựa nguyên sinh nhập khẩu, chịu dầu nhớt và hóa chất.",
+   "en": "The B4 solid plastic crate (closed-wall box) measures 510 × 340 × 170 mm, with closed walls and a lid, moulded from 100% imported virgin resin that withstands oil and chemicals."
+  },
+  "specs": [
+   {
+    "k": {
+     "vi": "Kích thước ngoài",
+     "en": "Outer dimensions"
+    },
+    "v": {
+     "vi": "510 × 340 × 170 mm",
+     "en": "510 × 340 × 170 mm"
+    }
+   },
+   {
+    "k": {
+     "vi": "Chất liệu",
+     "en": "Material"
+    },
+    "v": {
+     "vi": "100% hạt nhựa nguyên sinh nhập khẩu, có phụ gia chống tia UV",
+     "en": "100% imported virgin plastic resin with UV stabiliser"
+    }
+   },
+   {
+    "k": {
+     "vi": "Nắp",
+     "en": "Lid"
+    },
+    "v": {
+     "vi": "Có nắp đậy",
+     "en": "Lid available"
+    }
+   },
+   {
+    "k": {
+     "vi": "Màu sắc",
+     "en": "Colors"
+    },
+    "v": {
+     "vi": "Nhiều màu tươi sáng",
+     "en": "Multiple bright colours"
+    }
+   }
+  ],
+  "highlights": [
+   {
+    "vi": "Thành dày, gân tăng cứng; chịu nhiệt độ, dầu nhớt và hóa chất",
+    "en": "Thick walls and ribs resist heat, oil and chemicals"
+   },
+   {
+    "vi": "Thành kín (sóng bít), có nắp đậy giúp hàng hóa tránh bụi và ẩm",
+    "en": "Closed walls and a lid keep contents free of dust and moisture"
+   },
+   {
+    "vi": "Đáy rộng, thành cao, sức chứa lớn",
+    "en": "Wide base and high walls for more capacity"
+   },
+   {
+    "vi": "Đặt vững trên giá kệ, cầm nắm và bưng bê thuận tiện",
+    "en": "Sits firmly on racks and is easy to grip and carry"
+   },
+   {
+    "vi": "Nhiều màu sắc tươi sáng; bề mặt bóng, dễ in logo và gắn card",
+    "en": "Wide choice of bright colours; glossy surface ready for logos and label cards"
+   }
+  ],
+  "applications": [
+   {
+    "vi": "Sản xuất linh kiện điện tử",
+    "en": "Electronic component manufacturing"
+   },
+   {
+    "vi": "Phụ tùng ô tô, xe máy",
+    "en": "Automotive and motorcycle parts"
+   },
+   {
+    "vi": "Cơ khí chính xác, chế tạo",
+    "en": "Precision engineering and fabrication"
+   }
+  ],
+  "faq": [
+   {
+    "q": {
+     "vi": "Có thể in logo lên thùng B4 không?",
+     "en": "Can our logo be printed on the B4?"
+    },
+    "a": {
+     "vi": "Có. Bề mặt thùng bóng, dễ in logo, gắn card và ký hiệu theo yêu cầu.",
+     "en": "Yes. The smooth, glossy surface takes custom logos, label cards and markings on request."
+    }
+   },
+   {
+    "q": {
+     "vi": "Hòa An có giao hàng toàn quốc không?",
+     "en": "Do you deliver nationwide?"
+    },
+    "a": {
+     "vi": "Có, Hòa An Plastic giao hàng trên toàn quốc.",
+     "en": "Yes, Hoa An Plastic delivers throughout Vietnam."
+    }
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/z3436107209360-06f786b78ef4d9c5491863b8ff3f7ddb.jpg",
+    "alt": {
+     "vi": "Thùng nhựa đặc B4 (sóng nhựa bít B4)",
+     "en": "B4 solid plastic crate (closed-wall box)"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc B4 510×340×170 mm có nắp | Hòa An",
+    "en": "B4 Solid Plastic Crate with Lid 510×340×170 mm"
+   },
+   "description": {
+    "vi": "Sóng nhựa bít B4 510 × 340 × 170 mm, có nắp, nhựa nguyên sinh nhập khẩu chống UV, chịu dầu nhớt, hóa chất. Giao hàng toàn quốc.",
+    "en": "B4 closed-wall plastic crate, 510 × 340 × 170 mm, with lid. Imported virgin resin with UV stabiliser, resists oil and chemicals. Nationwide delivery."
+   }
+  }
+ },
+ {
+  "type": "product",
+  "old": "thung-nhua-b7",
+  "slug": "thung-nhua-b7",
+  "category": "khay-nhua-dac-song-dac",
+  "model": "B7",
+  "name": {
+   "vi": "Thùng nhựa đặc B7",
+   "en": "B7 Solid Plastic Crate"
+  },
+  "summary": {
+   "vi": "Thùng nhựa đặc B7 (sóng nhựa bít B7) làm từ 100% nhựa nguyên sinh có phụ gia chống UV, gân tăng cứng chịu lực, dùng cho nhà máy linh kiện, phụ tùng và cơ khí chính xác.",
+   "en": "The B7 solid plastic crate (closed-wall box) is moulded from 100% virgin, UV-stabilised resin with load-bearing ribs, serving electronics, auto-parts and precision engineering plants."
+  },
+  "specs": [
+   {
+    "k": {
+     "vi": "Chất liệu",
+     "en": "Material"
+    },
+    "v": {
+     "vi": "100% hạt nhựa nguyên sinh, có phụ gia chống tia UV",
+     "en": "100% virgin plastic resin with UV stabiliser"
+    }
+   },
+   {
+    "k": {
+     "vi": "Màu sắc",
+     "en": "Colors"
+    },
+    "v": {
+     "vi": "Nhiều màu tươi sáng",
+     "en": "Multiple bright colours"
+    }
+   }
+  ],
+  "highlights": [
+   {
+    "vi": "Gân tăng cứng bố trí hợp lý, chịu lực bền bỉ trong môi trường khắc nghiệt",
+    "en": "Strategically placed reinforcing ribs for durable load-bearing in harsh conditions"
+   },
+   {
+    "vi": "100% nhựa nguyên sinh, có phụ gia chống tia UV",
+    "en": "100% virgin resin with UV stabiliser"
+   },
+   {
+    "vi": "Nhiều màu sắc tươi sáng; bề mặt bóng, dễ in logo và gắn card",
+    "en": "Wide choice of bright colours; glossy surface ready for logos and label cards"
+   },
+   {
+    "vi": "Thiết kế thông minh, linh hoạt",
+    "en": "Smart, flexible design"
+   }
+  ],
+  "applications": [
+   {
+    "vi": "Sản xuất linh kiện điện tử",
+    "en": "Electronic component manufacturing"
+   },
+   {
+    "vi": "Phụ tùng ô tô, xe máy",
+    "en": "Automotive and motorcycle parts"
+   },
+   {
+    "vi": "Cơ khí chính xác, chế tạo",
+    "en": "Precision engineering and fabrication"
+   },
+   {
+    "vi": "Nhà máy FDI trong khu công nghiệp",
+    "en": "FDI factories in industrial parks"
+   }
+  ],
+  "faq": [
+   {
+    "q": {
+     "vi": "Có thể in logo lên thùng B7 không?",
+     "en": "Can our logo be printed on the B7?"
+    },
+    "a": {
+     "vi": "Có. Bề mặt thùng bóng, dễ in logo, gắn card và ký hiệu theo yêu cầu.",
+     "en": "Yes. The smooth, glossy surface takes custom logos, label cards and markings on request."
+    }
+   },
+   {
+    "q": {
+     "vi": "Thùng B7 làm từ chất liệu gì?",
+     "en": "What is the B7 made of?"
+    },
+    "a": {
+     "vi": "Thùng được sản xuất từ 100% hạt nhựa nguyên sinh, có phụ gia chống tia UV.",
+     "en": "It is moulded from 100% virgin resin with a UV stabiliser."
+    }
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/53076464-590713598074604-944180287225462784-n-removebg-preview__1_-removebg-preview.png",
+    "alt": {
+     "vi": "Thùng nhựa đặc B7 Hòa An Plastic",
+     "en": "Hoa An Plastic B7 solid plastic crate"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc B7 – sóng nhựa bít | Hòa An Plastic",
+    "en": "B7 Solid Plastic Crate – Closed-Wall | Hoa An"
+   },
+   "description": {
+    "vi": "Thùng nhựa đặc B7 (sóng nhựa bít B7) từ 100% nhựa nguyên sinh chống UV, gân tăng cứng, nhiều màu, in logo theo yêu cầu cho nhà máy FDI.",
+    "en": "B7 solid plastic crate (closed-wall box) in 100% virgin UV-stabilised resin with reinforcing ribs, many colours and custom logos for FDI factories."
+   }
+  }
+ },
+ {
+  "type": "product",
+  "old": "thung-nhua-dac-b8",
+  "slug": "thung-nhua-dac-b8",
+  "category": "khay-nhua-dac-song-dac",
+  "model": "B8",
+  "name": {
+   "vi": "Thùng nhựa đặc B8",
+   "en": "B8 Solid Plastic Crate"
+  },
+  "summary": {
+   "vi": "Thùng nhựa đặc B8 (sóng nhựa bít B8) làm từ 100% nhựa nguyên sinh, thành kín có nắp đậy, gân tăng cứng chịu lực cho nhà máy linh kiện và cơ khí chính xác.",
+   "en": "The B8 solid plastic crate (closed-wall box) is moulded from 100% virgin resin, with closed walls, a lid and load-bearing ribs for electronics and precision engineering plants."
+  },
+  "specs": [
+   {
+    "k": {
+     "vi": "Chất liệu",
+     "en": "Material"
+    },
+    "v": {
+     "vi": "100% hạt nhựa nguyên sinh",
+     "en": "100% virgin plastic resin"
+    }
+   },
+   {
+    "k": {
+     "vi": "Nắp",
+     "en": "Lid"
+    },
+    "v": {
+     "vi": "Có nắp đậy",
+     "en": "Lid available"
+    }
+   },
+   {
+    "k": {
+     "vi": "Màu sắc",
+     "en": "Colors"
+    },
+    "v": {
+     "vi": "Nhiều màu tươi sáng",
+     "en": "Multiple bright colours"
+    }
+   }
+  ],
+  "highlights": [
+   {
+    "vi": "Thành kín (sóng bít), có nắp đậy giúp hàng hóa tránh bụi và ẩm",
+    "en": "Closed walls and a lid keep contents free of dust and moisture"
+   },
+   {
+    "vi": "Gân tăng cứng bố trí hợp lý, chịu lực bền bỉ trong môi trường khắc nghiệt",
+    "en": "Strategically placed reinforcing ribs for durable load-bearing in harsh conditions"
+   },
+   {
+    "vi": "Nhiều màu sắc tươi sáng; bề mặt bóng, dễ in logo và gắn card",
+    "en": "Wide choice of bright colours; glossy surface ready for logos and label cards"
+   },
+   {
+    "vi": "Thiết kế thông minh, linh hoạt",
+    "en": "Smart, flexible design"
+   }
+  ],
+  "applications": [
+   {
+    "vi": "Sản xuất linh kiện điện tử",
+    "en": "Electronic component manufacturing"
+   },
+   {
+    "vi": "Phụ tùng ô tô, xe máy",
+    "en": "Automotive and motorcycle parts"
+   },
+   {
+    "vi": "Cơ khí chính xác, chế tạo",
+    "en": "Precision engineering and fabrication"
+   },
+   {
+    "vi": "Nhà máy FDI trong khu công nghiệp",
+    "en": "FDI factories in industrial parks"
+   }
+  ],
+  "faq": [
+   {
+    "q": {
+     "vi": "Có thể in logo lên thùng B8 không?",
+     "en": "Can our logo be printed on the B8?"
+    },
+    "a": {
+     "vi": "Có. Bề mặt thùng bóng, dễ in logo, gắn card và ký hiệu theo yêu cầu.",
+     "en": "Yes. The smooth, glossy surface takes custom logos, label cards and markings on request."
+    }
+   },
+   {
+    "q": {
+     "vi": "Thùng B8 làm từ chất liệu gì?",
+     "en": "What is the B8 made of?"
+    },
+    "a": {
+     "vi": "Thùng được sản xuất từ 100% hạt nhựa nguyên sinh.",
+     "en": "It is moulded from 100% virgin resin."
+    }
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/b8__1_-removebg-preview.png",
+    "alt": {
+     "vi": "Thùng nhựa đặc B8 có nắp",
+     "en": "B8 solid plastic crate with lid"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc B8 có nắp – sóng bít | Hòa An Plastic",
+    "en": "B8 Solid Plastic Crate with Lid | Hoa An Plastic"
+   },
+   "description": {
+    "vi": "Thùng nhựa đặc B8 (sóng nhựa bít) có nắp, 100% nhựa nguyên sinh, chống bụi ẩm, gân tăng cứng, in logo theo yêu cầu. Hòa An Plastic.",
+    "en": "B8 solid plastic crate (closed-wall box) with lid, 100% virgin resin, keeps out dust and moisture, reinforcing ribs, custom logo. Hoa An Plastic."
+   }
+  }
+ },
+ {
+  "type": "product",
+  "old": "thung-nhua-dac-b9",
+  "slug": "thung-nhua-dac-b9",
+  "category": "khay-nhua-dac-song-dac",
+  "model": "B9",
+  "name": {
+   "vi": "Thùng nhựa đặc B9",
+   "en": "B9 Solid Plastic Crate"
+  },
+  "summary": {
+   "vi": "Thùng nhựa đặc B9 kích thước 495 × 395 × 125 mm, làm từ 100% nhựa nguyên sinh có phụ gia chống UV, gân tăng cứng bố trí hợp lý.",
+   "en": "The B9 solid plastic crate measures 495 × 395 × 125 mm and is moulded from 100% virgin, UV-stabilised resin with well-placed reinforcing ribs."
+  },
+  "specs": [
+   {
+    "k": {
+     "vi": "Kích thước ngoài",
+     "en": "Outer dimensions"
+    },
+    "v": {
+     "vi": "495 × 395 × 125 mm",
+     "en": "495 × 395 × 125 mm"
+    }
+   },
+   {
+    "k": {
+     "vi": "Chất liệu",
+     "en": "Material"
+    },
+    "v": {
+     "vi": "100% hạt nhựa nguyên sinh, có phụ gia chống tia UV",
+     "en": "100% virgin plastic resin with UV stabiliser"
+    }
+   },
+   {
+    "k": {
+     "vi": "Màu sắc",
+     "en": "Colors"
+    },
+    "v": {
+     "vi": "Nhiều màu",
+     "en": "Multiple colours"
+    }
+   }
+  ],
+  "highlights": [
+   {
+    "vi": "100% nhựa nguyên sinh, có phụ gia chống tia UV",
+    "en": "100% virgin resin with UV stabiliser"
+   },
+   {
+    "vi": "Gân tăng cứng bố trí hợp lý, chịu lực bền bỉ trong môi trường khắc nghiệt",
+    "en": "Strategically placed reinforcing ribs for durable load-bearing in harsh conditions"
+   },
+   {
+    "vi": "Nhiều lựa chọn màu sắc",
+    "en": "Wide choice of colours"
+   },
+   {
+    "vi": "Giá cạnh tranh từ nhà máy",
+    "en": "Competitive factory pricing"
+   }
+  ],
+  "applications": [
+   {
+    "vi": "Sản xuất linh kiện điện tử",
+    "en": "Electronic component manufacturing"
+   },
+   {
+    "vi": "Phụ tùng ô tô, xe máy",
+    "en": "Automotive and motorcycle parts"
+   },
+   {
+    "vi": "Cơ khí chính xác, chế tạo",
+    "en": "Precision engineering and fabrication"
+   }
+  ],
+  "faq": [
+   {
+    "q": {
+     "vi": "Thùng B9 làm từ chất liệu gì?",
+     "en": "What is the B9 made of?"
+    },
+    "a": {
+     "vi": "Thùng được sản xuất từ 100% hạt nhựa nguyên sinh, có phụ gia chống tia UV.",
+     "en": "It is moulded from 100% virgin resin with a UV stabiliser."
+    }
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/b9__1_-removebg-preview.png",
+    "alt": {
+     "vi": "Thùng nhựa đặc B9 Hòa An Plastic",
+     "en": "Hoa An Plastic B9 solid plastic crate"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc B9 495×395×125 mm | Hòa An Plastic",
+    "en": "B9 Solid Plastic Crate 495×395×125 mm | Hoa An"
+   },
+   "description": {
+    "vi": "Thùng nhựa đặc B9 495 × 395 × 125 mm, 100% nhựa nguyên sinh chống UV, gân tăng cứng, nhiều màu, giá cạnh tranh từ nhà máy Hòa An.",
+    "en": "B9 solid plastic crate, 495 × 395 × 125 mm, 100% virgin UV-stabilised resin, reinforcing ribs, many colours, competitive factory pricing."
+   }
+  }
+ },
+ {
+  "type": "product",
+  "old": "thung-nhua-hs019",
+  "slug": "thung-nhua-hs019",
+  "category": "khay-nhua-dac-song-dac",
+  "model": "HS019",
+  "name": {
+   "vi": "Thùng nhựa đặc HS019",
+   "en": "HS019 Solid Plastic Crate"
+  },
+  "summary": {
+   "vi": "Thùng nhựa đặc HS019 (còn gọi HA019, sóng nhựa bít HS019) kích thước 610 × 420 × 310 mm, thành kín có nắp, làm từ 100% nhựa nguyên sinh nhập khẩu chống UV.",
+   "en": "The HS019 solid plastic crate (also known as HA019) measures 610 × 420 × 310 mm, with closed walls and a lid, moulded from 100% imported virgin resin with UV stabiliser."
+  },
+  "specs": [
+   {
+    "k": {
+     "vi": "Kích thước ngoài",
+     "en": "Outer dimensions"
+    },
+    "v": {
+     "vi": "610 × 420 × 310 mm",
+     "en": "610 × 420 × 310 mm"
+    }
+   },
+   {
+    "k": {
+     "vi": "Chất liệu",
+     "en": "Material"
+    },
+    "v": {
+     "vi": "100% hạt nhựa nguyên sinh nhập khẩu, có phụ gia chống tia UV",
+     "en": "100% imported virgin plastic resin with UV stabiliser"
+    }
+   },
+   {
+    "k": {
+     "vi": "Nắp",
+     "en": "Lid"
+    },
+    "v": {
+     "vi": "Có nắp đậy",
+     "en": "Lid available"
+    }
+   },
+   {
+    "k": {
+     "vi": "Màu sắc",
+     "en": "Colors"
+    },
+    "v": {
+     "vi": "Nhiều màu tươi sáng",
+     "en": "Multiple bright colours"
+    }
+   }
+  ],
+  "highlights": [
+   {
+    "vi": "Thành kín (sóng bít), có nắp đậy giúp hàng hóa tránh bụi và ẩm",
+    "en": "Closed walls and a lid keep contents free of dust and moisture"
+   },
+   {
+    "vi": "Đáy rộng, thành cao, sức chứa lớn",
+    "en": "Wide base and high walls for more capacity"
+   },
+   {
+    "vi": "Gân tăng cứng bố trí hợp lý, chịu lực bền bỉ trong môi trường khắc nghiệt",
+    "en": "Strategically placed reinforcing ribs for durable load-bearing in harsh conditions"
+   },
+   {
+    "vi": "Nhiều màu sắc tươi sáng; bề mặt bóng, dễ in logo và gắn card",
+    "en": "Wide choice of bright colours; glossy surface ready for logos and label cards"
+   }
+  ],
+  "applications": [
+   {
+    "vi": "Sản xuất linh kiện điện tử",
+    "en": "Electronic component manufacturing"
+   },
+   {
+    "vi": "Phụ tùng ô tô, xe máy",
+    "en": "Automotive and motorcycle parts"
+   },
+   {
+    "vi": "Cơ khí chính xác",
+    "en": "Precision engineering"
+   },
+   {
+    "vi": "May mặc xuất khẩu",
+    "en": "Export garment manufacturing"
+   }
+  ],
+  "faq": [
+   {
+    "q": {
+     "vi": "Có thể in logo lên thùng HS019 không?",
+     "en": "Can our logo be printed on the HS019?"
+    },
+    "a": {
+     "vi": "Có. Bề mặt thùng bóng, dễ in logo, gắn card và ký hiệu theo yêu cầu.",
+     "en": "Yes. The smooth, glossy surface takes custom logos, label cards and markings on request."
+    }
+   },
+   {
+    "q": {
+     "vi": "Hòa An có giao hàng toàn quốc không?",
+     "en": "Do you deliver nationwide?"
+    },
+    "a": {
+     "vi": "Có, Hòa An Plastic giao hàng trên toàn quốc.",
+     "en": "Yes, Hoa An Plastic delivers throughout Vietnam."
+    }
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/ha019-removebg-preview.png",
+    "alt": {
+     "vi": "Thùng nhựa đặc HS019 có nắp",
+     "en": "HS019 solid plastic crate with lid"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc HS019 610×420×310 mm | Hòa An Plastic",
+    "en": "HS019 Solid Plastic Crate 610×420×310 mm | Hoa An"
+   },
+   "description": {
+    "vi": "Thùng nhựa đặc HS019 610 × 420 × 310 mm có nắp, nhựa nguyên sinh nhập khẩu chống UV, đáy rộng thành cao. Giao hàng toàn quốc.",
+    "en": "HS019 solid plastic crate, 610 × 420 × 310 mm, with lid. Imported virgin resin with UV stabiliser, wide base and high walls. Nationwide delivery."
+   }
+  }
+ },
+ {
+  "type": "product",
+  "old": "khay-nhua-b10",
+  "slug": "khay-nhua-b10",
+  "category": "khay-nhua-dac-song-dac",
+  "model": "B10",
+  "name": {
+   "vi": "Thùng nhựa đặc B10",
+   "en": "B10 Solid Plastic Crate"
+  },
+  "summary": {
+   "vi": "Thùng nhựa đặc B10 (sóng nhựa bít B10) kích thước 495 × 395 × 235 mm, làm từ 100% nhựa nguyên sinh nhập khẩu chống UV, chịu dầu nhớt và hóa chất.",
+   "en": "The B10 solid plastic crate (closed-wall box) measures 495 × 395 × 235 mm and is moulded from 100% imported virgin resin with UV stabiliser, resistant to oil and chemicals."
+  },
+  "specs": [
+   {
+    "k": {
+     "vi": "Kích thước ngoài",
+     "en": "Outer dimensions"
+    },
+    "v": {
+     "vi": "495 × 395 × 235 mm",
+     "en": "495 × 395 × 235 mm"
+    }
+   },
+   {
+    "k": {
+     "vi": "Chất liệu",
+     "en": "Material"
+    },
+    "v": {
+     "vi": "100% hạt nhựa nguyên sinh nhập khẩu, có phụ gia chống tia UV",
+     "en": "100% imported virgin plastic resin with UV stabiliser"
+    }
+   },
+   {
+    "k": {
+     "vi": "Màu sắc",
+     "en": "Colors"
+    },
+    "v": {
+     "vi": "Nhiều màu tươi sáng",
+     "en": "Multiple bright colours"
+    }
+   }
+  ],
+  "highlights": [
+   {
+    "vi": "Thành dày, gân tăng cứng; chịu nhiệt độ, dầu nhớt và hóa chất",
+    "en": "Thick walls and ribs resist heat, oil and chemicals"
+   },
+   {
+    "vi": "Đặt vững trên giá kệ, cầm nắm và bưng bê thuận tiện",
+    "en": "Sits firmly on racks and is easy to grip and carry"
+   },
+   {
+    "vi": "Nhiều màu sắc tươi sáng; bề mặt bóng, dễ in logo và gắn card",
+    "en": "Wide choice of bright colours; glossy surface ready for logos and label cards"
+   },
+   {
+    "vi": "Giá gốc từ nhà máy",
+    "en": "Factory-direct pricing"
+   }
+  ],
+  "applications": [
+   {
+    "vi": "Sản xuất linh kiện điện tử",
+    "en": "Electronic component manufacturing"
+   },
+   {
+    "vi": "Phụ tùng ô tô, xe máy",
+    "en": "Automotive and motorcycle parts"
+   },
+   {
+    "vi": "Cơ khí chính xác, chế tạo",
+    "en": "Precision engineering and fabrication"
+   },
+   {
+    "vi": "Nhà máy FDI trong khu công nghiệp",
+    "en": "FDI factories in industrial parks"
+   }
+  ],
+  "faq": [
+   {
+    "q": {
+     "vi": "Có thể in logo lên thùng B10 không?",
+     "en": "Can our logo be printed on the B10?"
+    },
+    "a": {
+     "vi": "Có. Bề mặt thùng bóng, dễ in logo, gắn card và ký hiệu theo yêu cầu.",
+     "en": "Yes. The smooth, glossy surface takes custom logos, label cards and markings on request."
+    }
+   },
+   {
+    "q": {
+     "vi": "Hòa An có giao hàng toàn quốc không?",
+     "en": "Do you deliver nationwide?"
+    },
+    "a": {
+     "vi": "Có, Hòa An Plastic giao hàng trên toàn quốc.",
+     "en": "Yes, Hoa An Plastic delivers throughout Vietnam."
+    }
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/b10.jpg",
+    "alt": {
+     "vi": "Thùng nhựa đặc B10 Hòa An Plastic",
+     "en": "Hoa An Plastic B10 solid plastic crate"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc B10 495×395×235 mm | Hòa An Plastic",
+    "en": "B10 Solid Plastic Crate 495×395×235 mm | Hoa An"
+   },
+   "description": {
+    "vi": "Sóng nhựa bít B10 495 × 395 × 235 mm, nhựa nguyên sinh nhập khẩu chống UV, chịu dầu nhớt, hóa chất. Giá gốc nhà máy, giao toàn quốc.",
+    "en": "B10 closed-wall plastic crate, 495 × 395 × 235 mm, imported virgin resin with UV stabiliser, oil and chemical resistant. Factory-direct pricing."
+   }
+  }
+ },
+ {
+  "type": "product",
+  "old": "thung-nhua-dac-hs026",
+  "slug": "thung-nhua-dac-hs026",
+  "category": "khay-nhua-dac-song-dac",
+  "model": "HS026",
+  "name": {
+   "vi": "Thùng nhựa đặc HS026",
+   "en": "HS026 Solid Plastic Crate"
+  },
+  "summary": {
+   "vi": "Thùng nhựa đặc HS026 (sóng bít 39T) kích thước 610 × 420 × 390 mm, nhựa HDPE, có nắp rời đóng khít, sức chứa lớn cho lưu kho và vận chuyển.",
+   "en": "The HS026 solid plastic crate (also called 39T closed-wall crate) measures 610 × 420 × 390 mm, is made of HDPE and has a tight-fitting separate lid for storage and transport."
+  },
+  "specs": [
+   {
+    "k": {
+     "vi": "Kích thước ngoài",
+     "en": "Outer dimensions"
+    },
+    "v": {
+     "vi": "610 × 420 × 390 mm (D × R × C)",
+     "en": "610 × 420 × 390 mm (L × W × H)"
+    }
+   },
+   {
+    "k": {
+     "vi": "Chất liệu",
+     "en": "Material"
+    },
+    "v": {
+     "vi": "Nhựa HDPE",
+     "en": "HDPE"
+    }
+   },
+   {
+    "k": {
+     "vi": "Màu sắc",
+     "en": "Colors"
+    },
+    "v": {
+     "vi": "Xanh dương, xanh lá, vàng, đỏ",
+     "en": "Blue, green, yellow, red"
+    }
+   },
+   {
+    "k": {
+     "vi": "Nắp",
+     "en": "Lid"
+    },
+    "v": {
+     "vi": "Nắp rời, đóng khít với thân thùng",
+     "en": "Separate, tight-fitting lid"
+    }
+   }
+  ],
+  "highlights": [
+   {
+    "vi": "Thân thùng thành dày, đáy sâu và rộng, có gờ gia cường xung quanh",
+    "en": "Thick walls, deep and wide base, reinforcing ridges all round"
+   },
+   {
+    "vi": "HDPE bền, chịu lực tốt, không nứt vỡ khi va đập",
+    "en": "Durable HDPE takes heavy impacts without cracking"
+   },
+   {
+    "vi": "Nắp đậy kín khít bảo vệ hàng hóa, kể cả hàng dễ vỡ",
+    "en": "Tight lid protects contents, including fragile goods"
+   },
+   {
+    "vi": "Sức chứa lớn",
+    "en": "Large capacity"
+   }
+  ],
+  "applications": [
+   {
+    "vi": "Lưu kho và vận chuyển hàng hóa",
+    "en": "Warehousing and goods transport"
+   },
+   {
+    "vi": "Bảo quản hàng dễ vỡ",
+    "en": "Storing fragile items"
+   },
+   {
+    "vi": "Bảo quản đồ khô",
+    "en": "Dry goods storage"
+   },
+   {
+    "vi": "Lưu trữ vật dụng gia đình",
+    "en": "Household storage"
+   }
+  ],
+  "faq": [
+   {
+    "q": {
+     "vi": "Thùng HS026 có những màu nào?",
+     "en": "What colours does the HS026 come in?"
+    },
+    "a": {
+     "vi": "Bốn màu cơ bản: xanh dương, xanh lá, vàng và đỏ.",
+     "en": "Four standard colours: blue, green, yellow and red."
+    }
+   },
+   {
+    "q": {
+     "vi": "Thùng HS026 làm từ chất liệu gì?",
+     "en": "What is the HS026 made of?"
+    },
+    "a": {
+     "vi": "Thân và nắp đều làm từ nhựa HDPE cao cấp, bền và chịu lực tốt.",
+     "en": "Both body and lid are made of high-grade HDPE for strength and durability."
+    }
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/thung-nhua--dac-hs026-1.jpg",
+    "alt": {
+     "vi": "Thùng nhựa đặc HS026 có nắp",
+     "en": "HS026 solid plastic crate with lid"
+    }
+   },
+   {
+    "src": "https://hoaangroup.com/upload/images/thung-nhua--dac-hs026-3.jpg",
+    "alt": {
+     "vi": "Thùng nhựa đặc HS026 – ảnh 2",
+     "en": "HS026 solid plastic crate – view 2"
+    }
+   },
+   {
+    "src": "https://hoaangroup.com/upload/images/thung-nhua--dac-hs026-4.jpg",
+    "alt": {
+     "vi": "Thùng nhựa đặc HS026 – ảnh 3",
+     "en": "HS026 solid plastic crate – view 3"
+    }
+   },
+   {
+    "src": "https://hoaangroup.com/upload/images/thung-nhua--dac-hs026-2.jpg",
+    "alt": {
+     "vi": "Thùng nhựa HS026 (sóng bít 39T) – ảnh 4",
+     "en": "HS026 crate (39T closed-wall box) – view 4"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc HS026 610×420×390 mm | Hòa An Plastic",
+    "en": "HS026 Solid HDPE Crate 610×420×390 mm | Hoa An"
+   },
+   "description": {
+    "vi": "Thùng nhựa đặc HS026 (sóng bít 39T) 610 × 420 × 390 mm, nhựa HDPE, nắp rời kín khít, 4 màu xanh dương, xanh lá, vàng, đỏ.",
+    "en": "HS026 solid crate (39T closed-wall box), 610 × 420 × 390 mm, HDPE with tight-fitting lid, in blue, green, yellow or red. Hoa An Plastic, Vietnam."
+   }
+  }
+ },
+ {
+  "type": "product",
+  "old": "thung-nhua-dac-5-banh-xe",
+  "slug": "thung-nhua-dac-5-banh-xe",
+  "category": "khay-nhua-dac-song-dac",
+  "name": {
+   "vi": "Thùng nhựa đặc 5 bánh xe",
+   "en": "5-Wheel Solid Plastic Container"
+  },
+  "summary": {
+   "vi": "Thùng nhựa đặc 5 bánh xe kích thước 778 × 496 × 457 mm, nhựa HDPE, thể tích lớn và có bánh xe để di chuyển dễ dàng trong nhà xưởng.",
+   "en": "The 5-wheel solid plastic container measures 778 × 496 × 457 mm, is made of HDPE and rolls on castors, offering large capacity and easy movement around the plant."
+  },
+  "specs": [
+   {
+    "k": {
+     "vi": "Kích thước ngoài",
+     "en": "Outer dimensions"
+    },
+    "v": {
+     "vi": "778 × 496 × 457 mm",
+     "en": "778 × 496 × 457 mm"
+    }
+   },
+   {
+    "k": {
+     "vi": "Chất liệu",
+     "en": "Material"
+    },
+    "v": {
+     "vi": "Nhựa HDPE",
+     "en": "HDPE"
+    }
+   },
+   {
+    "k": {
+     "vi": "Màu sắc",
+     "en": "Colors"
+    },
+    "v": {
+     "vi": "Xanh dương, trắng, vàng, đỏ",
+     "en": "Blue, white, yellow, red"
+    }
+   },
+   {
+    "k": {
+     "vi": "Bánh xe",
+     "en": "Wheels"
+    },
+    "v": {
+     "vi": "5 bánh xe",
+     "en": "5 castors"
+    }
+   },
+   {
+    "k": {
+     "vi": "Độ dày thành",
+     "en": "Wall thickness"
+    },
+    "v": {
+     "vi": "Đến 10 mm",
+     "en": "Up to 10 mm"
+    }
+   },
+   {
+    "k": {
+     "vi": "Nắp",
+     "en": "Lid"
+    },
+    "v": {
+     "vi": "Theo yêu cầu",
+     "en": "On request"
+    }
+   }
+  ],
+  "highlights": [
+   {
+    "vi": "Bánh xe giúp di chuyển dễ dàng, giảm sức lao động",
+    "en": "Castors make moving loads easy and reduce manual handling"
+   },
+   {
+    "vi": "Thể tích lớn, thành cao, kín khít",
+    "en": "Large volume, high and fully closed walls"
+   },
+   {
+    "vi": "Lớp phủ chống bạc màu, hạn chế trầy xước",
+    "en": "Anti-fade coating that also limits scratches"
+   },
+   {
+    "vi": "Có thể làm vách ngăn, gắn card, thêm nắp theo yêu cầu",
+    "en": "Dividers, label cards and lid available on request"
+   },
+   {
+    "vi": "HDPE không mùi, an toàn cho người dùng",
+    "en": "Odourless HDPE, safe for users"
+   }
+  ],
+  "applications": [
+   {
+    "vi": "May mặc, da giày",
+    "en": "Garment and footwear"
+   },
+   {
+    "vi": "Thủy hải sản",
+    "en": "Seafood processing"
+   },
+   {
+    "vi": "Chế biến thực phẩm",
+    "en": "Food processing"
+   },
+   {
+    "vi": "Nông sản",
+    "en": "Agricultural produce"
+   }
+  ],
+  "faq": [
+   {
+    "q": {
+     "vi": "Thùng 5 bánh xe có những màu nào?",
+     "en": "What colours are available?"
+    },
+    "a": {
+     "vi": "Xanh dương, trắng, vàng và đỏ.",
+     "en": "Blue, white, yellow and red."
+    }
+   },
+   {
+    "q": {
+     "vi": "Có thể đặt thêm nắp hoặc vách ngăn không?",
+     "en": "Can I order a lid or dividers?"
+    },
+    "a": {
+     "vi": "Có. Thùng có thể làm vách ngăn, gắn card và thiết kế nắp đậy theo yêu cầu.",
+     "en": "Yes. Dividers, label cards and a lid can be supplied to your requirements."
+    }
+   }
+  ],
+  "images": [
+   {
+    "src": "https://hoaangroup.com/upload/images/thung-nhua-dac-5-banh-xe-4.jpg",
+    "alt": {
+     "vi": "Thùng nhựa đặc 5 bánh xe Hòa An Plastic",
+     "en": "Hoa An Plastic 5-wheel solid plastic container"
+    }
+   },
+   {
+    "src": "https://hoaangroup.com/upload/images/thung-nhua-dac-5-banh-xe-1.jpg",
+    "alt": {
+     "vi": "Thùng nhựa đặc 5 bánh xe – ảnh 2",
+     "en": "5-wheel solid plastic container – view 2"
+    }
+   },
+   {
+    "src": "https://hoaangroup.com/upload/images/thung-nhua-dac-5-banh-xe-2.jpg",
+    "alt": {
+     "vi": "Thùng nhựa đặc 5 bánh xe – ảnh 3",
+     "en": "5-wheel solid plastic container – view 3"
+    }
+   },
+   {
+    "src": "https://hoaangroup.com/upload/images/thung-nhua-dac-5-banh-xe-3.jpg",
+    "alt": {
+     "vi": "Thùng nhựa đặc 5 bánh xe – ảnh 4",
+     "en": "5-wheel solid plastic container – view 4"
+    }
+   }
+  ],
+  "seo": {
+   "title": {
+    "vi": "Thùng nhựa đặc 5 bánh xe 778×496×457 mm | Hòa An",
+    "en": "5-Wheel Solid Plastic Container 778×496×457 mm"
+   },
+   "description": {
+    "vi": "Thùng nhựa đặc 5 bánh xe 778 × 496 × 457 mm, nhựa HDPE, thành dày đến 10 mm, chống bạc màu. Dùng cho may mặc, thủy sản, thực phẩm.",
+    "en": "5-wheel solid HDPE container, 778 × 496 × 457 mm, walls up to 10 mm, anti-fade coating. For garment, seafood and food processing plants."
+   }
+  }
+ }
+]
