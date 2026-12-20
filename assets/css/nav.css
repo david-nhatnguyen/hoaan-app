@@ -241,3 +241,8 @@ li:hover > .nav-hit::before, li.is-open > .nav-hit::before { background: rgba(25
   /* tile labels shown in full on phones: no 2-line clamp / "…" */
   .navbar--site .dd .ddp-l { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: none; text-wrap: balance; hyphens: auto; }
 }
+
+/* Scroll lock while the phone menu is open: only <html> hides overflow. overflow:hidden on <body> too made the body a scroll
+   container, so the sticky bar lost the viewport and jumped back to the page top when the menu was opened further down. */
+@media (max-width: 1000px) { html.menu-open body { overflow: visible; } }
+@media (max-width: 1000px) { html.menu-open .to-top { opacity: 0; visibility: hidden; pointer-events: none; } }

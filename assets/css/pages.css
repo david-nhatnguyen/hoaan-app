@@ -1428,3 +1428,6 @@ h1, h2, h3, h4, h5, p, li, dt, dd, figcaption, blockquote, label, legend, th, td
 /* filter tiles: long compound words (de "Kunststoffkisten") break inside their own tile instead of touching the next one */
 .pl-opt--tile { min-width: 0; }
 .pl-opt--tile .pl-opt-l { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+
+/* filter panel scroll lock: <html> only, so the sticky bar keeps its place (see nav.css menu-open) */
+html.pl-open body { overflow: visible; }

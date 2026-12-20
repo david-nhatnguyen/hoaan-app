@@ -29,7 +29,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'content')
 SITE = 'https://hoaangroup.com'
-VERSION = '20261230h'          # cache-busting query for css/js
+VERSION = '20261230j'          # cache-busting query for css/js
 TODAY = date.today().isoformat()
 
 LANGS = ['vi', 'en', 'de', 'pt', 'es', 'fr', 'it', 'ru', 'ko', 'ja', 'ar', 'th', 'tr', 'nl', 'id', 'he', 'hi']

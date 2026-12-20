@@ -5030,3 +5030,6 @@ h1, h2, h3, h4, h5, p, li, dt, dd, figcaption, blockquote, label, legend { overf
   body { padding-bottom: var(--mtab-h, calc(62px + env(safe-area-inset-bottom, 0px))); }
   .to-top { bottom: calc(var(--mtab-h, calc(62px + env(safe-area-inset-bottom, 0px))) + 14px); }
 }
+
+/* "More" sheet scroll lock: <html> only (see nav.css menu-open: body overflow broke the sticky bars) */
+html.msheet-lock body { overflow: visible; }

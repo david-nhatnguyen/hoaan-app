@@ -193,3 +193,6 @@ html.hs-open, html.hs-open body { overflow: hidden; }
 /* search dialog input: navy border (brand #123D73) instead of cyan */
 .hs-in { border-color: var(--navy, #123d73); box-shadow: 0 0 0 4px rgba(18, 61, 115, .1); }
 @media (max-width: 640px) { .hs-in { box-shadow: none; } }
+
+/* search dialog scroll lock: <html> only, so sticky bars keep their place (see nav.css menu-open) */
+html.hs-open body { overflow: visible; }
