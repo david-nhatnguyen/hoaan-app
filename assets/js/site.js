@@ -48,12 +48,17 @@
     '<button class="lb-prev" type="button" aria-label="' + lab('prev', 'Previous') + '">' + svg(rtl ? R : L) + '</button>' +
     '<figure class="lb-fig"><img alt=""><figcaption></figcaption></figure>' +
     '<button class="lb-next" type="button" aria-label="' + lab('next', 'Next') + '">' + svg(rtl ? L : R) + '</button>';
-  var img = lb.querySelector('img'), cap = lb.querySelector('figcaption'), list = [], at = 0, last = null;
+  var img = lb.querySelector('img'), cap = lb.querySelector('figcaption'), list = [], at = 0, last = null, turn = 0;
   function show(i) {
     at = (i + list.length) % list.length;
     var el = list[at];
-    img.src = el.getAttribute('data-full') || el.currentSrc || el.src;
+    // load first, then swap: the previous photo must never stay on screen under the new caption
+    var full = el.getAttribute('data-full') || el.currentSrc || el.src, my = ++turn, pre = new Image();
+    var put = function () { if (my !== turn) return; img.src = full; img.classList.remove('is-wait'); };
+    pre.src = full;
     img.alt = el.alt;
+    if (pre.complete && pre.naturalWidth) put();
+    else { img.classList.add('is-wait'); pre.onload = pre.onerror = put; }
     cap.textContent = el.alt + (list.length > 1 ? '  ·  ' + (at + 1) + ' / ' + list.length : '');
   }
   function open(el) {
@@ -74,7 +79,7 @@
     show(at < 0 ? 0 : at);
     lb.querySelector('.lb-x').focus();
   }
-  function close() { lb.hidden = true; root.classList.remove('lb-open'); if (last) last.focus(); }
+  function close() { turn++; lb.hidden = true; root.classList.remove('lb-open'); if (last) last.focus(); }
   D.addEventListener('click', function (ev) {
     var el = ev.target.closest('[data-lightbox] img');
     if (el && !el.closest('.gal-thumb') && !el.closest('a')) { ev.preventDefault(); open(el); }

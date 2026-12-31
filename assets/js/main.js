@@ -95,7 +95,7 @@
   var elFig = box.querySelector('.lb-figure'), elImg = box.querySelector('.lb-img');
   var elCap = box.querySelector('.lb-caption'), elThumbs = box.querySelector('.lb-thumbs');
   var btnPrev = box.querySelector('.lb-nav.prev'), btnNext = box.querySelector('.lb-nav.next');
-  var items = [], cur = 0, opener = null, loadToken = 0;
+  var items = [], cur = 0, opener = null, loadToken = 0, closeTimer = 0;
 
   function captionFor(img) {
     var card = img.closest('.p-card, .steps li');
@@ -159,6 +159,7 @@
   }
 
   function open(img) {
+    clearTimeout(closeTimer); // opened again while the last one is still fading out
     opener = img;
     items = collect(img);
     elThumbs.innerHTML = '';
@@ -172,6 +173,7 @@
       elThumbs.appendChild(b);
     });
     box.hidden = false;
+    box.style.pointerEvents = '';
     document.body.classList.add('lb-lock');
     requestAnimationFrame(function () { box.classList.add('is-open'); });
     show(items.indexOf(img));
@@ -179,8 +181,11 @@
   }
   function close() {
     box.classList.remove('is-open');
+    box.style.pointerEvents = 'none'; // while it fades out, a tap already reaches the next photo
     document.body.classList.remove('lb-lock');
-    setTimeout(function () { box.hidden = true; elImg.removeAttribute('src'); }, reduceMotion ? 0 : 250);
+    loadToken++; // a photo still loading must not show up after closing
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () { box.hidden = true; elImg.removeAttribute('src'); }, reduceMotion ? 0 : 250);
     if (opener) opener.focus({ preventScroll: true });
   }
 
@@ -227,18 +232,21 @@
     var vl = dict['View larger'] || 'View larger';
     zoomables.forEach(function (img) { img.setAttribute('aria-label', vl + ': ' + (img.getAttribute('alt') || '')); });
   });
-  document.querySelectorAll('[data-lightbox] img, img[data-zoom]').forEach(function (img) {
-    if (img.closest('.lightbox')) return;
+  function zoomable(img) {
+    if (img.closest('.lightbox') || img.classList.contains('zoomable')) return;
     img.classList.add('zoomable');
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
-    img.setAttribute('aria-label', 'View larger: ' + (img.getAttribute('alt') || 'image'));
+    var zl = (window.HA_I18N || {})[document.documentElement.lang] || {};
+    img.setAttribute('aria-label', (zl['View larger'] || 'View larger') + ': ' + (img.getAttribute('alt') || 'image'));
     zoomables.push(img);
     img.addEventListener('click', function () { open(img); });
     img.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
     });
-  });
+  }
+  document.querySelectorAll('[data-lightbox] img, img[data-zoom]').forEach(zoomable);
+  window.HA_ZOOM = zoomable; // product.js adds photos when a colour/size pill is picked
 
   /* ---------------- Header: company profile dropdown ---------------- */
   var pToggle = document.querySelector('.profile-toggle');
@@ -713,7 +721,7 @@
   var TABS = [
     { key: 'top', icon: 'home', href: HOME + '#top', ids: ['top'] },
     { key: 'main-products', icon: 'box', href: HOME + '#main-products', ids: ['main-products'] },
-    { key: 'company', icon: 'org', href: HOME + '#company', ids: ['company'] },
+    { key: 'company', icon: 'org', href: HOME + '#about', ids: ['about'] },
     { key: 'certificates', icon: 'cert', href: HOME + '#certificates', ids: ['certificates'] },
     { key: 'more', icon: 'more', ids: ['mold-shop', 'news', 'careers', 'contact'] }
   ];

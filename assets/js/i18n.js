@@ -146,7 +146,12 @@
   var FIT = [
     ['.hero-title, .hero-sub', function (el) { return el.closest('.hero-stage').clientWidth * 0.92; }],
     ['.steps h3, .steps p', function (el) { return 250 * unitOf(el); }],
-    ['.years-oem, .years-pm, .years-facts', function (el) { return 560 * unitOf(el); }],
+    ['.years-oem, .years-pm', function (el) { return 560 * unitOf(el); }],
+    // the machines line also has to stop short of the arrow beside the photos (arrow centre 540 units in, at least 44px wide)
+    ['.years-facts', function (el) {
+      var u = unitOf(el), line = el.children[1], lim = 540 * u - Math.max(28 * u, 22) - 8 * u;
+      return Math.min(560 * u, lim * textWidth(el) / (textWidth(line) + parseFloat(getComputedStyle(line).paddingLeft)));
+    }],
     ['.years-label', function (el) { return 330 * unitOf(el); }],
     ['.cat-hero--garden .cat-title', function (el) { return 1100 * unitOf(el); }],
     ['.cat-hero--automotive .cat-title, .cat-hero--packaging .cat-title', function (el) { return 620 * unitOf(el); }],
@@ -165,8 +170,8 @@
   }
   function fit() {
     clearFit();
-    if (current === 'en') return;
     FIT.forEach(function (row) {
+      if (current === 'en' && row[0].indexOf('.years-facts') < 0) return; // the English layout is drawn to size, except the facts list
       [].forEach.call(D.querySelectorAll(row[0]), function (el) {
         if (fitted.indexOf(el) > -1) return;
         var cs = getComputedStyle(el);
@@ -257,7 +262,11 @@
     if (!init || !NAMES[init]) { init = browserLang(); auto = true; }
   } catch (e) {}
   if (init !== 'en' && NAMES[init]) setLang(init, { initial: true, silent: auto });
-  else { sync('en', false); root.classList.remove('i18n-pending'); }
+  else {
+    sync('en', false); root.classList.remove('i18n-pending');
+    fit();
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(refit);
+  }
 
   // Diagnostics for QA (no UI): HA_I18N_DEBUG.missing() lists English keys absent from the active dictionary.
   window.HA_I18N_DEBUG = {

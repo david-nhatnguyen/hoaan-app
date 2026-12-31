@@ -1431,3 +1431,17 @@ h1, h2, h3, h4, h5, p, li, dt, dd, figcaption, blockquote, label, legend, th, td
 
 /* filter panel scroll lock: <html> only, so the sticky bar keeps its place (see nav.css menu-open) */
 html.pl-open body { overflow: visible; }
+
+/* ===== Header (client revision, 30 Dec 2026): logo left / name centred / buttons right, as on the homepage, a touch slimmer ===== */
+@media (min-width: 1001px) {
+  .site-header--inner .header-inner { min-height: 194px; padding: 14px 0; }
+  .site-header--inner .header-logo { width: 136px; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) { .site-header--inner .header-logo { width: 120px; } }
+@media (min-width: 561px) and (max-width: 1000px) { .site-header--inner .header-logo { width: 88px; } }
+@media (max-width: 560px) { .site-header--inner .header-logo { width: 70px; } .site-header--inner .company-name { font-size: 18px; } }
+
+/* photo viewer: hide the last photo while the next one loads */
+.lb-fig img { transition: opacity .18s ease; }
+.lb-fig img.is-wait { opacity: 0; transition: none; }
+@media (prefers-reduced-motion: reduce) { .lb-fig img { transition: none; } }

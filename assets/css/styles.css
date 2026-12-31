@@ -798,7 +798,7 @@ body.lb-lock { overflow: hidden; }
   content: ""; position: absolute; inset: 10px; border-radius: calc(var(--v-radius) - 6px); pointer-events: none;
   border: 1px solid rgba(255, 255, 255, .28);
 }
-.visit-logo-mark { width: 47%; aspect-ratio: 640 / 582; background: url("../img/logo.png") center / contain no-repeat; filter: drop-shadow(0 6px 14px rgba(0, 50, 90, .25)); }
+.visit-logo-mark { width: 47%; aspect-ratio: 640 / 582; background: url("../img/logo.png?v=3") center / contain no-repeat; filter: drop-shadow(0 6px 14px rgba(0, 50, 90, .25)); }
 @media (prefers-reduced-motion: reduce) {
   .visit-grid li, .visit-grid img, .visit-cap { transition: none; }
   .visit-grid li:hover, .visit-grid li:hover img, .visit-grid li:hover .visit-cap { transform: none !important; }
@@ -2467,7 +2467,7 @@ html[dir="rtl"] .lang-pick select { padding: 0 34px 0 32px; }
   .cat-hero--garden .cat-title { width: max-content; left: calc(960 * var(--u)); transform: translateX(-50%); }
   .cat-hero--garden .cat-title::before {
     content: ""; position: absolute; right: calc(100% + 30 * var(--u)); top: 50%; transform: translateY(-50%);
-    width: calc(96 * var(--u)); height: calc(87 * var(--u)); background: url("../img/logo.png") center / contain no-repeat;
+    width: calc(96 * var(--u)); height: calc(87 * var(--u)); background: url("../img/logo.png?v=3") center / contain no-repeat;
   }
 }
 
@@ -2598,7 +2598,7 @@ html[dir="rtl"] .lang-check { right: auto; left: 9px; }
 /* ===== Visit-grid logo tile: same crisp hi-res logo with white keyline as the banners (padding 16/640 kept => same mark size) ===== */
 .visit-logo-mark {
   width: calc(47% * 672 / 640); aspect-ratio: 672 / 614;
-  background-image: url("../img/logo-banner.png?v=2");
+  background-image: url("../img/logo-banner.png?v=3");
   filter: drop-shadow(0 1px 3px rgba(0, 35, 80, .22)) drop-shadow(0 6px 12px rgba(0, 40, 80, .12));
 }
 
@@ -3544,10 +3544,10 @@ html[dir="rtl"] .search input { padding: 0; padding-inline: 40px 36px; }
 /* ===== Logo: crisp vector (logo.svg, traced from the client's original artwork), no white keyline.
    The SVG is cropped tight to the mark, so no oversize/pull-back is needed. ===== */
 .header-logo img { width: 100%; margin: 0; filter: drop-shadow(0 2px 4px rgba(0, 35, 80, .16)); }
-.visit-logo-mark { width: 47%; aspect-ratio: 706 / 641; background-image: url("../img/logo.svg?v=1"); }
+.visit-logo-mark { width: 47%; aspect-ratio: 706 / 601; background-image: url("../img/logo.svg?v=3"); }
 .ft3-logo { filter: drop-shadow(0 4px 14px rgba(255, 255, 255, .85)) drop-shadow(0 2px 5px rgba(8, 40, 80, .16)); }
 @media (min-width: 1001px) {
-  .cat-hero--garden .cat-title::before { background-image: url("../img/logo.svg?v=1"); }
+  .cat-hero--garden .cat-title::before { background-image: url("../img/logo.svg?v=3"); }
 }
 
 /* ===== Product category tiles + company intro block: rounded like the why-cards (14px; 12px on mobile) ===== */
@@ -5033,3 +5033,137 @@ h1, h2, h3, h4, h5, p, li, dt, dd, figcaption, blockquote, label, legend { overf
 
 /* "More" sheet scroll lock: <html> only (see nav.css menu-open: body overflow broke the sticky bars) */
 html.msheet-lock body { overflow: visible; }
+
+/* =====================================================================
+   Client revision, 30 Dec 2026
+   ===================================================================== */
+/* ===== 1 + 3. Header: logo on the left, company name centred, credentials + buttons on the right.
+   Both side columns sit 38px (about 10mm) from the window edge; the name block keeps equal room on both sides. ===== */
+.site-header--center { --hd-edge: 38px; --hd-logo: 156px; --hd-side: 230px; }
+@media (min-width: 1001px) {
+  .site-header--center .header-inner {
+    width: auto; margin-inline: var(--hd-edge); min-height: 218px; padding: 18px 0; justify-content: center;
+  }
+  .site-header--center .header-logo {
+    position: absolute; left: 0; top: 0; bottom: 0; width: var(--hd-logo); height: fit-content; margin: auto 0;
+  }
+  .site-header--center .header-info { padding-inline: var(--hd-side); }
+  .site-header--center .company-head { margin-top: 0; }
+  .site-header--center .header-actions { bottom: 20px; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .site-header--center { --hd-edge: 24px; --hd-logo: 128px; --hd-side: 222px; }
+}
+/* tablets: same letterhead, logo beside the centred name */
+@media (min-width: 561px) and (max-width: 1000px) {
+  .site-header--center .header-logo { position: absolute; left: 0; top: 20px; width: 96px; }
+  .site-header--center .header-info { box-sizing: border-box; min-height: 90px; justify-content: center; padding-inline: 112px; }
+  .site-header--center .company-head { margin-top: 0; }
+}
+/* phones: logo left, name beside it, red toggle at the end of the row */
+@media (max-width: 560px) {
+  .site-header--center .header-logo { position: absolute; inset-inline-start: 0; top: 16px; width: 74px; }
+  .site-header--center .header-inner { padding-top: 16px; }
+  .site-header--center .company-head {
+    box-sizing: border-box; min-height: 68px; margin-top: 0; padding-inline-start: 88px; justify-content: space-between; align-items: center;
+  }
+  .site-header--center .company-name { flex: 1 1 auto; text-align: start; text-wrap: balance; }
+  .site-header--center .company-tagline { margin-top: 10px; }
+}
+
+/* ===== 5. Banner 2: the new headline runs on one line, like banner 1 (phones still break after the dash) ===== */
+@media (min-width: 1001px) {
+  .hero--products:not(.hero--lines) { --title-top: 158; --title-size: 56; --title-lh: 62; }
+  .hero--products:not(.hero--lines) .hero-title .red { display: inline; }
+}
+
+/* ===== 7. "Why choose us" takes the place of the company introduction, above the factory photo ===== */
+.intro--why .intro-text {
+  display: block; height: auto; padding: 30px 24px 26px; text-align: center;
+}
+.intro--why .section-title {
+  color: #fff; font-size: 44px; line-height: 1.12; -webkit-text-stroke: 2px var(--navy); paint-order: stroke fill;
+  text-shadow: 0 2px 8px rgba(0, 40, 80, .18);
+}
+.intro--why .intro-text .why-sub {
+  max-width: 900px; margin: 10px auto 0; font: 500 17px/1.5 var(--f-body); letter-spacing: normal; text-align: center; color: #fff;
+  -webkit-text-stroke: 0;
+}
+.why--cards { height: auto; padding: 78px 36px 40px; }
+.why--cards .why-grid { position: static; margin: 0; }
+@media (max-width: 1000px) {
+  .intro--why .intro-text { padding: 24px 18px 22px; }
+  .intro--why .section-title { font-size: clamp(28px, 7.4vw, 40px); -webkit-text-stroke-width: 1.6px; }
+  .intro--why .intro-text .why-sub { font-size: 15.5px; }
+  .why--cards { padding: 78px 16px 36px; }
+}
+
+/* ===== 8. History: seven milestones (2026 added) ===== */
+@media (min-width: 1241px) {
+  .timeline { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+  .timeline::before { left: 7%; right: 7%; }
+  .timeline li { padding-inline: 11px; }
+  .timeline .tl-year { font-size: 22px; }
+  .timeline h3 { text-wrap: balance; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 8px; }
+  .timeline::before { display: none; }
+}
+
+/* ===== 9. Mission & vision: whole-site aerial, the factory stays above the quote card ===== */
+.mv3-photo { height: clamp(260px, 31vw, 440px); }
+.mv3-photo img { object-position: 50% 54%; }
+@media (max-width: 640px) { .mv3-photo { height: 230px; } }
+
+/* ===== 10. Our people: the two charity photos keep the faces in the wide tiles ===== */
+.visit-grid--staff img[src*="people-11"], .visit-grid--staff img[src*="people-12"] { object-position: 50% 0; }
+.visit-grid--staff .visit-cap b { text-wrap: balance; }
+
+/* header: the name row starts below the hanging credentials card, so a long name (any language) never runs into it */
+@media (min-width: 1001px) {
+  .site-header--center .header-inner { justify-content: flex-start; }
+  .site-header--center .header-info { padding-top: 60px; }
+}
+/* phones + tablets: a fact that needs two lines splits evenly instead of leaving one word behind */
+@media (max-width: 1000px) { .years-facts li { text-wrap: balance; } }
+/* company profile panel opens under the name block, so the name and its red toggle stay visible */
+@media (min-width: 1001px) { .site-header--center .company-profile { top: 100%; } }
+
+
+/* =====================================================================
+   Blue palette (client, 31 Dec 2026): red words and red buttons are now brand blue.
+   The --red* names are kept because every rule already reads them; only their values change.
+   Red stays in the logo, the national flags, the two-tone icons, the product colours and the map's head-office pin.
+   ===================================================================== */
+:root {
+  --red: #123d73; --red-hot: #123d73; --red-head: #123d73;
+  --red-hot-deep: #064d8e; --red-hot-press: #0b2d57; --btn-red-ink: #123d73;
+  /* buttons: one sweep from the banner blue to the navy bar (white text 4.9:1 at the lightest end) */
+  --red-gloss: linear-gradient(100deg, #1278ba 0%, #0b5b9f 45%, #123d73 100%);
+  --red-gloss-hover: linear-gradient(100deg, #0f6aa8 0%, #064d8e 45%, #0e325f 100%);
+  --red-gloss-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .3), 0 4px 10px -4px rgba(6, 40, 90, .5);
+  --red-gloss-shadow-hi: inset 0 1.5px 0 rgba(255, 255, 255, .3), 0 6px 14px -5px rgba(6, 40, 90, .6);
+}
+.btn-learn, .cat-btn, .btn-primary, .btn-contact, .btn-primary.cp-btn, .faq-help .btn-contact { text-shadow: 0 1px 1px rgba(6, 30, 70, .35); }
+.faq-help .btn-contact { background: var(--red-gloss); box-shadow: var(--red-gloss-shadow); }
+.faq-help .btn-contact:hover { background: var(--red-gloss-hover); }
+.new-badge { background: var(--red-gloss); box-shadow: inset 0 calc(1.5 * var(--u)) 0 rgba(255, 255, 255, .3), inset 0 calc(-2 * var(--u)) 0 rgba(6, 30, 70, .2); }
+@media (hover: hover) { .new-row li:hover .new-badge { box-shadow: inset 0 calc(1.5 * var(--u)) 0 rgba(255, 255, 255, .3), 0 6px 14px -6px rgba(6, 40, 90, .55); } }
+.years-facts li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 25.5'%3E%3Ccircle cx='11.3' cy='14.3' r='10.6' fill='%23123d73'/%3E%3Cpath d='M6.2 13.2l4.9 4.9L24.6 3.2' fill='none' stroke='%23fff' stroke-width='6.6' stroke-linecap='square'/%3E%3Cpath d='M6.2 13.2l4.9 4.9L24.6 3.2' fill='none' stroke='%23123d73' stroke-width='3.8' stroke-linecap='square'/%3E%3C/svg%3E"); }
+.years-plus { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.5 -1.5 35.5 37' preserveAspectRatio='none'%3E%3Cpath d='M12.25 0H20.25V13H32.5V21H20.25V34H12.25V21H0V13H12.25Z' fill='%23123d73' stroke='%23fff' stroke-width='3' stroke-linejoin='miter' paint-order='stroke fill'/%3E%3C/svg%3E"); }
+@media (max-width: 1000px) { .years-plus { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.8 -0.8 23.6 23.6' preserveAspectRatio='none'%3E%3Cpath d='M8 0H14V8H22V14H14V22H8V14H0V8H8Z' fill='%23123d73' stroke='%23fff' stroke-width='1.6' stroke-linejoin='miter' paint-order='stroke fill'/%3E%3C/svg%3E"); } }
+.cp-certs dd span::before { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 2px 4px -2px rgba(6, 40, 90, .5); }
+.cap-count { color: rgba(18, 61, 115, .78); }
+.timeline li:last-child::before { box-shadow: 0 0 0 4px rgba(18, 61, 115, .14); }
+.about .mv3-h::after { background: linear-gradient(90deg, var(--navy) 0 66.667%, var(--cyan) 66.667% 100%); }
+.mold-panel { background-image: url("../img/mold-panel-1.svg?v=2"); }
+.mold-row + .mold-row .mold-panel { background-image: url("../img/mold-panel-2.svg?v=2"); }
+/* the map keeps its red head-office pin (legend: factory = red, markets = navy) */
+.map-pin--hq .map-pin-ic { color: #d52c32; }
+.map-lg--hq { background: #d52c32; }
+/* pressed / keyboard-focus shadows in the same blue */
+.btn-learn:active, .cat-btn:active, .profile-toggle:active, .faq-item summary:active .faq-ic,
+.btn-primary.cp-btn:active, .btn-outline.cp-btn:active, .faq-help .btn-contact:active,
+:is(.btn-primary, .btn-contact, .btn-outline, .btn-chat):active { background: var(--red-hot-press); box-shadow: inset 0 2px 4px rgba(4, 20, 50, .45); }
+.btn-learn:focus-visible, .cat-btn:focus-visible { box-shadow: 0 0 0 var(--ring-gap) var(--ring-halo), 0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(6, 40, 90, .35); }

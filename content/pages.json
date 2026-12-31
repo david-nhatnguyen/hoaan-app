@@ -350,8 +350,8 @@
    },
    {
     "heading": {
-     "vi": "2024 – nay – Mở rộng và xuất khẩu",
-     "en": "2024 – today – Expansion and export"
+     "vi": "2024 – Nhà máy số 2 (giai đoạn 2)",
+     "en": "2024 – Factory No. 2, phase 2"
     },
     "paragraphs": [
      {
@@ -359,8 +359,20 @@
       "en": "Phase 2 of Factory No. 2 brings production and warehouse space to 20,000 m² on a 45,000 m² site. Hoa An is recruiting experienced injection mold designers, toolmakers and molding engineers to make its mold center and molding shop the spearhead of the business."
      },
      {
-      "vi": "Năm 2024, Hòa An phát triển mảng xuất khẩu sang Canada, Israel và xây dựng nhà máy số 3 với diện tích 15.000 m².",
-      "en": "In 2024 Hoa An expanded exports to Canada and Israel and began building Factory No. 3, covering 15,000 m²."
+      "vi": "Giai đoạn 2 gồm xưởng số 3 và khu trung tâm khuôn. Năm 2024, Hòa An cũng phát triển mảng xuất khẩu sang Canada, Israel.",
+      "en": "Phase 2 includes Workshop No. 3 and the mold center. In 2024 Hoa An also expanded exports to Canada and Israel."
+     }
+    ]
+   },
+   {
+    "heading": {
+     "vi": "2026 – Mở rộng Nhà máy số 2",
+     "en": "2026 – Factory No. 2 expansion"
+    },
+    "paragraphs": [
+     {
+      "vi": "Kế hoạch xây dựng xưởng ép nhựa số 4 tại Nhà máy số 2, dự kiến hoàn thành vào năm 2027.",
+      "en": "Injection molding workshop No. 4 is planned at Factory No. 2, with completion expected in 2027."
      }
     ]
    }
@@ -371,8 +383,8 @@
     "en": "Our History Since 2006 | Hoa An Plastic"
    },
    "description": {
-    "vi": "Lịch sử Hòa An từ 2006: xưởng đầu tiên 2008, nhà máy số 1 năm 2014, nhà máy số 2 rộng 45.000 m², nhà máy số 3 và xuất khẩu sang Canada, Israel.",
-    "en": "Hoa An's history since 2006: first workshop in 2008, Factory No. 1 in 2014, a 45,000 m² Factory No. 2, Factory No. 3 and exports to Canada and Israel."
+    "vi": "Lịch sử Hòa An từ 2006: xưởng đầu tiên 2008, nhà máy số 1 năm 2014, nhà máy số 2 rộng 45.000 m² và xuất khẩu sang Canada, Israel.",
+    "en": "Hoa An's history since 2006: first workshop in 2008, Factory No. 1 in 2014, a 45,000 m² Factory No. 2 and exports to Canada and Israel."
    }
   },
   "notes": "The 2021-2023 entry is duplicated on the old page (merged). Typo 'Isarel' corrected to Israel. Date conflict with thong-diep-ceo (CEO message says Factory 1 in 2011, Factory 2 in 2014) - client should confirm. 'máy CNC V1- Mitsubishi' kept as written (may be a Mitsubishi EDM/wire machine). No images on the old page."
@@ -1245,12 +1257,12 @@
      {
       "src": "https://hoaangroup.com/upload/images/nhua-hdpe-3.jpg",
       "alt": {
-       "vi": "Sản phẩm gia dụng bằng nhựa HDPE nhiều màu sắc",
-       "en": "Colorful HDPE household products"
+       "vi": "Ống nhựa HDPE",
+       "en": "HDPE pipes"
       },
       "caption": {
-       "vi": "Sản phẩm gia dụng HDPE đa dạng màu sắc",
-       "en": "HDPE household products in many colors"
+       "vi": "Ống nhựa HDPE",
+       "en": "HDPE pipes"
       }
      }
     ]
@@ -1598,8 +1610,8 @@
     },
     "bullets": [
      {
-      "vi": "Nhà máy số 2 có 20.000 m² nhà xưởng và kho trên tổng diện tích 45.000 m²; nhà máy số 3 rộng 15.000 m²",
-      "en": "Factory No. 2 offers 20,000 m² of production and warehouse space on a 45,000 m² site; Factory No. 3 covers 15,000 m²"
+      "vi": "Nhà máy số 2 có 20.000 m² nhà xưởng và kho trên tổng diện tích 45.000 m²",
+      "en": "Factory No. 2 offers 20,000 m² of production and warehouse space on a 45,000 m² site"
      },
      {
       "vi": "Máy móc hiện đại nhập khẩu từ Nhật Bản, Đài Loan, Hàn Quốc; cánh tay robot và băng chuyền khép kín",

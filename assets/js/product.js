@@ -11,15 +11,17 @@
   if (!st && (!C || !main)) return;
 
   var EMAIL = 'partners@hoaangroup.com', WA = 'https://wa.me/84347277288', PHONE = '+84 347 277 288';
-  /* ================= behaviour (shared by product.html and the static catalogue product pages) ================= */
-  function bind(main, nameFn) {
-    /* gallery */
+  // asked at every move: i18n.js sets the direction after this file has run, and the language can change later
+  function rtl() { return D.documentElement.dir === 'rtl'; }
+
+  /* photo gallery: thumbs, arrows, swipe. Runs again when a colour/size pill swaps the photos. */
+  function bindGallery(main) {
     var track = main.querySelector('.pdp-track'), slides = [].slice.call(main.querySelectorAll('.pdp-slide')),
-      thumbs = [].slice.call(main.querySelectorAll('.pdp-thumb')), cnt = main.querySelector('.pdp-count b'), at = 0;
-    var rtl = D.documentElement.dir === 'rtl';
+      thumbs = [].slice.call(main.querySelectorAll('.pdp-thumb')), cnt = main.querySelector('.pdp-count b'), at = 0, stage = main.querySelector('.pdp-stage');
     function go(i) {
       at = (i + slides.length) % slides.length;
-      track.style.transform = 'translateX(' + (rtl ? 1 : -1) * at * 100 + '%)';
+      track.style.transform = 'translateX(' + (rtl() ? 1 : -1) * at * 100 + '%)';
+      if (stage) stage.scrollLeft = 0;
       slides.forEach(function (s, k) { if (k === at) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
       thumbs.forEach(function (t, k) { if (k === at) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
       if (thumbs[at]) {
@@ -32,13 +34,26 @@
     if (pv) pv.addEventListener('click', function () { go(at - 1); });
     if (nx) nx.addEventListener('click', function () { go(at + 1); });
     thumbs.forEach(function (t, k) { t.addEventListener('click', function () { go(k); }); });
-    var sx = null, stage = main.querySelector('.pdp-stage');
+    // the browser scrolls the frame sideways when a photo outside it gets the focus (Tab key): show that photo instead
+    if (stage) stage.addEventListener('scroll', function () { stage.scrollLeft = 0; });
+    if (track) track.addEventListener('focusin', function (e) {
+      var k = slides.indexOf(e.target.closest('.pdp-slide'));
+      if (k >= 0 && k !== at) go(k);
+    });
+    D.addEventListener('ha:langchange', function () { if (track.isConnected && at) go(at); });
+    var sx = null;
     if (stage) stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
     if (stage) stage.addEventListener('touchend', function (e) {
       if (sx === null) return;
       var d = e.changedTouches[0].clientX - sx; sx = null;
-      if (Math.abs(d) > 40 && slides.length > 1) go(at + ((d < 0) !== rtl ? 1 : -1));
+      if (Math.abs(d) > 40 && slides.length > 1) go(at + ((d < 0) !== rtl() ? 1 : -1));
     });
+    return go;
+  }
+
+  /* ================= behaviour (shared by product.html and the static catalogue product pages) ================= */
+  function bind(main, nameFn) {
+    var go = bindGallery(main);
 
     /* tabs */
     var tabs = [].slice.call(main.querySelectorAll('[role="tab"]'));
@@ -99,7 +114,7 @@
     var rail = main.querySelector('.pdp-rail-track');
     if (rail) {
       var rp = main.querySelector('.pdp-rail-nav.prev'), rn = main.querySelector('.pdp-rail-nav.next');
-      var step = function (dir) { rail.scrollBy({ left: dir * rail.clientWidth * 0.8 * (rtl ? -1 : 1), behavior: 'smooth' }); };
+      var step = function (dir) { rail.scrollBy({ left: dir * rail.clientWidth * 0.8 * (rtl() ? -1 : 1), behavior: 'smooth' }); };
       rp.addEventListener('click', function () { step(-1); });
       rn.addEventListener('click', function () { step(1); });
       var upd = function () {
@@ -121,7 +136,7 @@
         [].forEach.call(bar.querySelectorAll('a'), function (a) { a.tabIndex = show ? 0 : -1; });
       }).observe(buy);
     }
-    return { go: go, q: q };
+    return { q: q };
   }
 
   if (st) { bind(st, function () { return st.getAttribute('data-name') || ''; }); return; }
@@ -188,9 +203,27 @@
   if (md) md.setAttribute('content', (resin ? P.extra.summary : cat.about[0]) || '');
 
   /* ---------- gallery images ---------- */
-  var imgs = [{ src: P.full, alt: P.name }];
-  (P.extra.gallery || []).forEach(function (s) { imgs.push({ src: s, alt: P.name }); });
-  (cat.gallery || []).forEach(function (g) { imgs.push({ src: g[0], alt: g[1] || P.name }); });
+  // only photos of this very product: its own photo, then the extra ones listed for it in tools/catalog.py
+  function photosOf(p, d) {
+    var nm = nameOf(p, d), x = p.extra || {}, a = [{ src: p.full, alt: nm }];
+    (x.gallery || []).forEach(function (s) { a.push({ src: s, alt: nm }); });
+    (x.photos || []).forEach(function (g) { a.push({ src: g[0], alt: tx(g[1], d) }); });
+    return a;
+  }
+  function galleryHTML(imgs, d) {
+    var many = imgs.length > 1;
+    return '<div class="pdp-stage"><div class="pdp-track" data-lightbox="' + esc(imgs[0].alt) + '">' +
+      imgs.map(function (im, i) { return '<figure class="pdp-slide"' + (i ? ' aria-hidden="true"' : '') + '><img src="' + esc(im.src) + '" data-full="' + esc(im.src) + '" alt="' + esc(im.alt) + '"' + (i ? ' loading="lazy"' : '') + '></figure>'; }).join('') +
+      '</div>' + (many ? '<button type="button" class="pdp-nav prev" aria-label="' + esc(tx('Previous image', d)) + '">' + ic('chevl') + '</button><button type="button" class="pdp-nav next" aria-label="' + esc(tx('Next image', d)) + '">' + ic('chevr') + '</button>' : '') +
+      (many ? '<span class="pdp-count" data-no-i18n><b>1</b>/' + imgs.length + '</span>' : '') + '</div>' +
+      (many ? '<div class="pdp-thumbs">' + imgs.map(function (im, i) { return '<button type="button" class="pdp-thumb"' + (i === 0 ? ' aria-current="true"' : '') + ' aria-label="' + (i + 1) + ' / ' + imgs.length + '" data-no-i18n><img src="' + esc(im.src) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '');
+  }
+  function figsHTML(p, d) {
+    return ((p.extra && p.extra.photos) || []).map(function (g) {
+      var c = esc(tx(g[1], d));
+      return '<figure class="pdp-desc-fig"><img src="' + esc(g[0]) + '" alt="' + c + '" loading="lazy"><figcaption>' + c + '</figcaption></figure>';
+    }).join('');
+  }
 
   var h = '';
   /* breadcrumb + title row */
@@ -205,11 +238,7 @@
   /* ---------- left column ---------- */
   var L = '';
   L += '<section class="pdp-box pdp-gallery" aria-label="' + esc(P.name) + '">' +
-    '<div class="pdp-stage"><div class="pdp-track" data-lightbox="' + esc(P.name) + '">' +
-    imgs.map(function (im, i) { return '<figure class="pdp-slide"' + (i ? ' aria-hidden="true"' : '') + '><img src="' + esc(im.src) + '" data-full="' + esc(im.src) + '" alt="' + esc(im.alt) + '"' + (i ? ' loading="lazy"' : '') + '></figure>'; }).join('') +
-    '</div>' + (imgs.length > 1 ? '<button type="button" class="pdp-nav prev" aria-label="Previous image">' + ic('chevl') + '</button><button type="button" class="pdp-nav next" aria-label="Next image">' + ic('chevr') + '</button>' : '') +
-    '<span class="pdp-count" data-no-i18n><b>1</b>/' + imgs.length + '</span></div>' +
-    (imgs.length > 1 ? '<div class="pdp-thumbs">' + imgs.map(function (im, i) { return '<button type="button" class="pdp-thumb"' + (i === 0 ? ' aria-current="true"' : '') + ' aria-label="' + (i + 1) + ' / ' + imgs.length + '" data-no-i18n><img src="' + esc(im.src) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
+    galleryHTML(photosOf(P, {}), {}) +
     '</section>';
 
   L += '<section class="pdp-box pdp-commit"><h2 class="pdp-h">Hoa An commits</h2><ul>' +
@@ -237,7 +266,7 @@
     cat.about.forEach(function (t) { desc += '<p>' + esc(t) + '</p>'; });
     desc += '<ul class="pdp-ticks">' + ['Your colors, logo and packaging', 'Samples and trials before mass production',
       'Product-specific quality plan, documented end to end', 'Export packing for container shipping'].map(function (x) { return '<li>' + ic('check') + '<span>' + x + '</span></li>'; }).join('') + '</ul>';
-    (cat.gallery || []).forEach(function (g) { desc += '<figure class="pdp-desc-fig"><img src="' + esc(g[0]) + '" alt="' + esc(g[1] || P.name) + '" loading="lazy">' + (g[1] ? '<figcaption>' + esc(g[1]) + '</figcaption>' : '') + '</figure>'; });
+    desc += '<div class="pdp-desc-figs">' + figsHTML(P, {}) + '</div>';
   }
   L += '<section class="pdp-box pdp-tabs" id="pdp-tabs"><div class="pdp-tablist" role="tablist">' +
     '<button type="button" role="tab" id="tab-desc" aria-controls="panel-desc" aria-selected="true">Description</button>' +
@@ -309,7 +338,7 @@
 
   main.innerHTML = h;
 
-  var B = bind(main, function () { return P.name; }), go = B.go, q = B.q;
+  var B = bind(main, function () { return P.name; }), q = B.q;
 
   /* ---------- variant switch in place (colour / size): no page reload ----------
    * i18n.js indexes the page text once at load, so the page is not re-rendered: only the parts that differ between
@@ -324,6 +353,10 @@
     var grid = main.querySelector('.pdp-spec-grid'), tb = main.querySelector('.pdp-table tbody');
     if (grid) grid.innerHTML = P.specs.slice(0, 6).map(function (s) { return '<div><dt>' + esc(tx(s[0], d)) + '</dt><dd>' + esc(tx(s[1], d)) + '</dd></div>'; }).join('');
     if (tb) tb.innerHTML = P.specs.map(function (s) { return '<tr><th scope="row">' + esc(tx(s[0], d)) + '</th><td>' + esc(tx(s[1], d)) + '</td></tr>'; }).join('');
+    var track = main.querySelector('.pdp-track'), im = photosOf(P, d), figs = main.querySelector('.pdp-desc-figs');
+    track.setAttribute('data-lightbox', nm);
+    [].forEach.call(track.querySelectorAll('img'), function (el, i) { if (im[i]) el.alt = im[i].alt; });
+    if (figs) figs.innerHTML = figsHTML(P, d);
     document.title = nm + ' | Hoa An Plastic';
   }
   function setImg(img, src, alt) {
@@ -338,16 +371,15 @@
     pre.onload = pre.onerror = function () {
       P = Q;
       var d = dict(), nm = nameOf(Q, d);
-      var stage = main.querySelector('.pdp-stage');
+      var gal = main.querySelector('.pdp-gallery');
+      gal.innerHTML = galleryHTML(photosOf(Q, d), d);
+      bindGallery(main);
+      if (window.HA_ZOOM) [].forEach.call(gal.querySelectorAll('.pdp-slide img'), window.HA_ZOOM);
+      var stage = gal.querySelector('.pdp-stage');
       stage.classList.add('is-swapping');
-      setImg(main.querySelector('.pdp-slide img'), Q.full, nm);
-      var th = main.querySelector('.pdp-thumb img');
-      if (th) th.src = Q.full;
       setImg(main.querySelector('.pdp-desc-hero img'), Q.full, nm);
       setImg(main.querySelector('.pdp-bar img'), Q.img);
-      main.querySelector('.pdp-gallery').setAttribute('aria-label', nm);
-      main.querySelector('.pdp-track').setAttribute('data-lightbox', nm);
-      go(0);
+      gal.setAttribute('aria-label', nm);
       requestAnimationFrame(function () { stage.classList.remove('is-swapping'); });
       [].forEach.call(main.querySelectorAll('.pdp-opts a, .pdp-colors a'), function (a) {
         if (a.getAttribute('data-id') === Q.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');

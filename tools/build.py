@@ -29,7 +29,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'content')
 SITE = 'https://hoaangroup.com'
-VERSION = '20261230j'          # cache-busting query for css/js
+VERSION = '20261231m'          # cache-busting query for css/js
 TODAY = date.today().isoformat()
 
 LANGS = ['vi', 'en', 'de', 'pt', 'es', 'fr', 'it', 'ru', 'ko', 'ja', 'ar', 'th', 'tr', 'nl', 'id', 'he', 'hi']
@@ -463,7 +463,7 @@ def head(lang, node, title, desc, image=None, jsonld=None):
 <meta property="og:image" content="{e(og_img)}">
 <meta property="og:locale" content="{OG_LOCALE[lang]}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/img/logo.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/assets/img/logo.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&family=Roboto:wght@300;400;500;700;900{font}&display=swap" rel="stylesheet">
@@ -479,7 +479,7 @@ def head(lang, node, title, desc, image=None, jsonld=None):
 def header(lang):
     return f'''<header class="site-header site-header--center site-header--inner">
   <div class="container header-inner">
-    <a class="header-logo" href="{home_path(lang)}" aria-label="Hoa An Plastic"><img src="/assets/img/logo.svg?v=1" alt="Hoa An Plastic" width="706" height="641"></a>
+    <a class="header-logo" href="{home_path(lang)}" aria-label="Hoa An Plastic"><img src="/assets/img/logo.svg?v=3" alt="Hoa An Plastic" width="706" height="601"></a>
     <div class="header-info">
       <div class="company-head"><p class="company-name">{e(tr(lang, 'HOA AN IMPORT EXPORT JOINT STOCK COMPANY', 'CÔNG TY CỔ PHẦN XUẤT NHẬP KHẨU HÒA AN'))}</p></div>
       <p class="company-tagline">{e(ui(lang, 'Vietnamese manufacturer providing OEM & ODM services'))}</p>
@@ -1014,7 +1014,7 @@ def footer_links(lang, home=False):
 def footer(lang):
     links = footer_links(lang)
     return f'''<footer class="site-footer ft3" id="contact">
-  <div class="ft3-visual"><img class="ft3-logo" src="/assets/img/logo.svg?v=1" width="706" height="641" alt="Hoa An Plastic" loading="lazy"></div>
+  <div class="ft3-visual"><img class="ft3-logo" src="/assets/img/logo.svg?v=3" width="706" height="601" alt="Hoa An Plastic" loading="lazy"></div>
   <div class="ft3-band">
     <div class="ft3-in">
       <p class="ft3-name">{e(tr(lang, 'HOA AN IMPORT EXPORT JOINT STOCK COMPANY', 'CÔNG TY CỔ PHẦN XUẤT NHẬP KHẨU HÒA AN'))}</p>
@@ -1876,7 +1876,7 @@ CONTACTS = [
 
 
 # ---------------------------------------------------------------- mission & vision block (About page + homepage)
-MV_ALT = ('Hoa An mission and vision', 'Sứ mệnh và tầm nhìn của Hòa An')
+MV_ALT = ('Aerial view of Hoa An plastic factory, ISO 9001:2015', 'Toàn cảnh nhà máy nhựa Hòa An từ trên cao, ISO 9001:2015')
 
 
 def mv_parts(lang):
@@ -1894,7 +1894,7 @@ def mv_body(lang, img):
     quote, secs = mv_parts(lang)
     cols = ''.join(f'<article class="mv3-col"><h3 class="mv3-h">{e(h)}</h3>' + ''.join(f'<p>{rich(x)}</p>' for x in ps) + '</article>'
                    for h, ps in secs)
-    return (f'<figure class="mv3-photo"><img src="{img}" width="1600" height="900" loading="lazy" decoding="async" alt="{e(tr(lang, *MV_ALT))}"></figure>'
+    return (f'<figure class="mv3-photo"><img src="{img}" width="2000" height="1125" loading="lazy" decoding="async" alt="{e(tr(lang, *MV_ALT))}"></figure>'
             + (f'<blockquote class="mv3-quote"><span class="mv3-qm" aria-hidden="true">“</span><p>{rich(quote)}</p></blockquote>' if quote else '')
             + f'<div class="mv3-cols">{cols}</div>')
 
@@ -1910,7 +1910,7 @@ def write_home_mv():
              '      <div class="about-block mv3" aria-labelledby="vm-title">\n'
              '        <div class="mv3-head"><div class="ab-head"><span class="ab-eyebrow">What drives us</span>'
              '<h2 class="section-title" id="vm-title">Mission &amp; vision</h2></div></div>\n'
-             '        ' + mv_body('en', 'assets/img/full/gallery-03.webp') + '\n      </div>\n      <!-- home-mv:end -->')
+             '        ' + mv_body('en', 'assets/img/full/about-aerial.webp') + '\n      </div>\n      <!-- home-mv:end -->')
     if '<!-- home-mv:start' in s:
         s = re.sub(r'<!-- home-mv:start.*?<!-- home-mv:end -->', lambda m: block, s, count=1, flags=re.S)
     else:
@@ -1949,12 +1949,10 @@ def write_home_mv():
 
 
 def home_intro_block(lang):
-    """The homepage "COMPANY INTRODUCTION" block (index.html section.intro), translated for a static page:
-    text runs and alt text through the homepage dictionaries, image paths made absolute."""
-    m = re.search(r'<section class="container intro"[^>]*>(.*?)</section>', _HOME_SRC, re.S)
-    if not m:
-        return ''
-    body = re.sub(r'>([^<>]*\S[^<>]*)<', lambda x: '>' + e(tr(lang, html.unescape(re.sub(r'\s+', ' ', x.group(1)).strip()))) + '<', m.group(1))
+    """The "COMPANY INTRODUCTION" block (content/about-intro.html; it left the homepage in Dec 2026, client request), translated
+    for a static page: text runs and alt text through the homepage dictionaries, image paths made absolute."""
+    src = re.sub(r'<!--.*?-->', '', open(os.path.join(CONTENT, 'about-intro.html'), encoding='utf-8').read(), flags=re.S)
+    body = re.sub(r'>([^<>]*\S[^<>]*)<', lambda x: '>' + e(tr(lang, html.unescape(re.sub(r'\s+', ' ', x.group(1)).strip()))) + '<', src)
     body = re.sub(r' alt="([^"]*)"', lambda x: f' alt="{e(tr(lang, html.unescape(x.group(1))))}"', body)
     body = re.sub(r'src="(?!/|https?:)', 'src="/', body)
     return f'<div class="container intro">{body}</div>'
@@ -1966,7 +1964,7 @@ def render_about(lang, n):
     intro, ceo, mv, org, hist, prof = (P(o) for o in ('gioi-thieu', 'thong-diep-ceo', 'su-menh-tam-nhin', 'so-do-to-chuc',
                                                        'lich-su-hinh-thanh', 'ho-so-nang-luc'))
     stats = ''.join(f'<li><b data-no-i18n>{v}</b><span>{e(ui(lang, k))}</span></li>' for v, k in
-                    [('2006', 'Founded in Bac Ninh'), ('45.000 m²' if lang in ('vi', 'de', 'es', 'pt', 'it', 'nl', 'id', 'tr') else '45,000 m²', 'Factory site'),
+                    [('2006', 'Founded in Bac Ninh'), ('50.000 m²' if lang in ('vi', 'de', 'es', 'pt', 'it', 'nl', 'id', 'tr') else '50,000 m²', 'Factory site'),
                      ('ISO 9001:2015', 'Quality management')])
     hero_html, bc_ld = hero(lang, n, ui(lang, 'About Hoa An'), t(lang, intro.get('lead')), f'<ul class="ab-stats">{stats}</ul>')
     secs = [('overview', ui(lang, 'Overview'))] + [(NODES[i].anchor, t(lang, NODES[i].short)) for i in ABOUT_ANCHORS]
@@ -2013,7 +2011,7 @@ def render_about(lang, n):
                 f'<div class="ab-copy ab-ceo-body">{c_cols}</div>{c_sig}</div></section>')
     # mission & vision v3 (layout of the old site's infographic): mv_body() is shared with the homepage (write_home_mv)
     mv_html = (f'<section class="ab-sec mv3" id="mission-vision"><div class="container"><div class="mv3-head">{head2("mission-vision", ui(lang, "What drives us"), label["mission-vision"])}</div>'
-               + mv_body(lang, '/assets/img/full/gallery-03.webp') + '</div></section>')
+               + mv_body(lang, '/assets/img/full/about-aerial.webp') + '</div></section>')
     # organization chart
     o_imgs = imgs_of(org)
     org_html = (f'<section class="ab-sec ab-sec--tint" id="organization"><div class="container">{head2("organization", ui(lang, "How we are organized"), label["organization"])}'
@@ -2134,12 +2132,26 @@ def lp_stats(lang):
         ('ISO 9001:2015', 'Quality management')]) + '</ul>'
 
 
+_HOME_ALT = {}
+
+
+def home_alt(lang, src):
+    """Caption of a homepage photo (same file, thumb or full), translated – used where build.py reuses that photo."""
+    if not _HOME_ALT:
+        for tag in re.findall(r'<img\b[^>]*>', _HOME_SRC):
+            alt = re.search(r' alt="([^"]+)"', tag)
+            for u in re.findall(r' (?:src|data-full)="([^"]+)"', tag) if alt else []:
+                _HOME_ALT.setdefault(os.path.basename(u.split('?')[0]), html.unescape(alt.group(1)))
+    en = _HOME_ALT.get(os.path.basename(src.split('?')[0]))
+    return tr(lang, en) if en else ''
+
+
 def mosaic(lang, imgs, label):
     """imgs: content image dicts or local '/assets/...' paths (up to 3)."""
     out = ''
     for i, im in enumerate(imgs[:3]):
         if isinstance(im, str):
-            out += f'<figure><img src="{e(im)}" data-full="{e(im)}" alt="" loading="lazy" width="800" height="600"></figure>'
+            out += f'<figure><img src="{e(im)}" data-full="{e(im)}" alt="{e(home_alt(lang, im))}" loading="lazy" width="800" height="600"></figure>'
         else:
             out += figure(lang, im, size='full' if i == 0 else 'thumb', caption=False)
     return f'<div class="ab-mosaic" data-lightbox="{e(label)}">{out}</div>' if out else ''
@@ -2187,7 +2199,7 @@ SERVICE_GALLERY = {
     'services': ['cap-inj-1', 'cap-cnc-1', 'cap-robot-1', 'cap-asm-1', 'cap-inj-3', 'cap-cnc-3', 'cap-robot-3', 'cap-asm-3', 'garden-card-1', 'construction-2'],
     'page:gia-cong-san-xuat-nhua': ['cap-inj-1', 'cap-inj-2', 'cap-robot-1', 'cap-inj-3', 'cap-robot-2', 'cap-inj-5', 'cap-robot-3', 'cap-robot-4', 'cap-asm-2', 'cap-inj-4'],
     'page:san-pham-oem': ['cap-asm-1', 'garden-card-1', 'construction-2', 'cap-asm-2', 'garden-card-3', 'construction-3', 'cap-asm-3', 'garden-card-2', 'construction-1', 'cap-asm-4'],
-    'page:thiet-ke-che-tao-khuon-mau': ['cap-cnc-1', 'cap-cnc-2', 'cap-cnc-3', 'cap-cnc-4', 'cap-cnc-5', 'cap-robot-5', 'cap-inj-2', 'cap-asm-5'],
+    'page:thiet-ke-che-tao-khuon-mau': ['cap-cnc-1', 'cap-cnc-2', 'cap-cnc-3', 'mosaic-3-tl', 'cap-cnc-5', 'gallery-01', 'gallery-05', 'step-6'],
 }
 
 
@@ -2196,7 +2208,8 @@ def photo_wall(lang, nid, label):
     out = ''
     for i, k in enumerate(SERVICE_GALLERY.get(nid, [])):
         full = f'/assets/img/full/{k}.webp' if os.path.exists(os.path.join(ROOT, 'assets', 'img', 'full', k + '.webp')) else f'/assets/img/{k}.webp'
-        out += f'<figure><img src="/assets/img/{k}.webp" data-full="{full}" width="960" height="540" alt="" loading="lazy"></figure>'
+        thumb = f'/assets/img/{k}.webp' if re.match(r'cap-|garden-|construction-', k) else full   # the other thumbs are small shaped crops
+        out += f'<figure><img src="{thumb}" data-full="{full}" width="960" height="540" alt="{e(home_alt(lang, full))}" loading="lazy"></figure>'
     return f'<div class="pwall" data-lightbox="{e(label)}">{out}</div>' if out else ''
 
 
@@ -2211,7 +2224,7 @@ def mold_rows(lang):
         src = re.search(r'data-full="([^"]+)"', img).group(1)
         out += (f'<article class="mold-row"><div class="mold-panel"><h2>{e(tr(lang, html.unescape(h2)))}</h2>'
                 f'<p><span>{e(tr(lang, html.unescape(span)))}</span> {e(tr(lang, key).replace(chr(10), " "))}</p></div>'
-                f'<img class="mold-photo" src="/{e(src)}" data-full="/{e(src)}" width="1600" height="900" alt="" loading="lazy"></article>')
+                f'<img class="mold-photo" src="/{e(src)}" data-full="/{e(src)}" width="1600" height="900" alt="{e(home_alt(lang, src))}" loading="lazy"></article>')
     return f'<section class="container mold mold--page" data-lightbox="{e(tr(lang, "MOLD SHOP"))}">{out}</section>'
 
 
@@ -2236,7 +2249,7 @@ def service_card(lang, nid):
     p = n.data or {}
     ic, photos, _ = SERVICE_META[nid]
     imgs = [im for s_ in p.get('sections') or [] for im in s_.get('images') or []]
-    src = img_src(imgs[0]['src'], 'thumb') if imgs else photos[0]
+    src = img_src(imgs[0]['src'], 'thumb') if imgs and nid != MOLDING_ID else photos[0]   # molding: the old article opens with a 3D printer
     return (f'<article class="svc-card"><a class="svc-media" href="{e(n.path(lang))}" tabindex="-1" aria-hidden="true"><img src="{e(src)}" alt="" loading="lazy" width="640" height="420"></a>'
             f'<div class="svc-body"><span class="lp-ic">{lu(ic)}</span><h3><a href="{e(n.path(lang))}">{e(t(lang, n.short or n.title))}</a></h3>'
             f'<p>{e(t(lang, p.get("lead")))}</p><a class="more-link" href="{e(n.path(lang))}">{e(ui(lang, "Learn more"))}{icon("arrow")}</a></div></article>')
